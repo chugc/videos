@@ -42,3 +42,43 @@ python -m venv .venv && .venv/bin/pip install -r requirements.txt
 
 The soundtrack (`write_audio()` in `render.py`) is synthesised: sub drone, pad,
 riser, impact and glass bells, muxed with ffmpeg.
+
+## Cosmic Transformation II — 60 s (river portrait)
+
+Deliverable: **`cosmic_transformation_60s.mp4`** (H.264, 1080x1920, 30 fps, 60.0 s, with score).
+
+Built from `assets/hero2.jpg` (the river portrait). Same procedural approach, but the
+subject is composited to *sit inside* the scene rather than on top of it:
+
+* soft-edged matte (`segment6.py`, Chaikin-smoothed trace + 2.6 px feather)
+* multiplicative light wrap + highlight rolloff (his pale shirt never clips)
+* ambient occlusion — he blocks the cosmic light behind him
+* colour-matched rim light that is noise-modulated and direction-aware
+* a thin cosmic haze passes over the whole frame, plus foreground bokeh
+* the dissolve boundary is a gnawed, particle-rich burn rather than a cut line
+* his lower body is out of frame, so the "cut" never reads as a scissor edge;
+  the river of stars grows from the bottom of frame to take over
+
+Beat sheet (60 s)
+| time | beat |
+|------|------|
+| 0-3 s | the river, real and still; slow push in; first sparks |
+| 3-11 s | a wavefront of stardust sweeps down, night falls into nebula |
+| 11-20 s | energy ribbons spiral around him, orbiting motes, rim light |
+| 20-30 s | the river turns to a flow of stars; he begins to rise |
+| 30-42 s | the galaxy portal opens; stardust streams into his body |
+| 42-46 s | shockwave burst, camera kick, his lower body starts to go |
+| 46-54 s | he turns into a being of light, galaxies swirl, light rays |
+| 54-60 s | peak radiance, then full-frame nebula finale |
+
+Renderer: `render2.py` (timeline-driven, `--part i --nparts n` renders segments in
+parallel; `--preview` writes a contact sheet for `--times a,b,c`).
+
+```bash
+.venv/bin/python segment6.py
+.venv/bin/python render2.py --res 1920 --part 0 --nparts 2 --out work/seg0.mp4
+.venv/bin/python render2.py --res 1920 --part 1 --nparts 2 --out work/seg1.mp4
+# concat + score
+ffmpeg -f concat -safe 0 -i segs.txt -c copy work/video.mp4
+ffmpeg -i work/video.mp4 -i work/score2.wav -c:v copy -c:a aac -b:a 192k -shortest out.mp4
+```
