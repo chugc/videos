@@ -85,3 +85,28 @@ parallel; `--preview` writes a contact sheet for `--times a,b,c`).
 ffmpeg -f concat -safe 0 -i segs.txt -c copy work/video.mp4
 ffmpeg -i work/video.mp4 -i work/score2.wav -c:v copy -c:a aac -b:a 192k -shortest out.mp4
 ```
+
+## Cosmic Transformation III — 60 s, with the vision and a spoken line
+
+Deliverable: **`cosmic_transformation_60s_two.mp4`** (H.264, 1080x1920, 30 fps, 60.0 s).
+
+Same river portrait as II, plus a second subject: at ~13 s a luminous *vision* of
+her appears in the nebula above him (soft oval of light, feathered by a radial
+falloff, bright indoor background suppressed — no cut-out edge anywhere), prays,
+and dissolves into stardust at ~33 s. He speaks one line at 16.4 s:
+
+> বড়দের সম্মান করো।
+
+`girlmatte.py` builds the feathered oval (`assets/girl_a.png`), `render2.vision()`
+composites it (violet grade, rim, bloom, starburst, rising column of light, motes),
+and `mix_voice.py` mixes the synthesised line into the procedural score with a
+music duck. The camera push-in was reduced and the final flash softened so the
+transformation itself stays readable.
+
+```bash
+.venv/bin/python girlmatte.py
+.venv/bin/python mix_voice.py
+.venv/bin/python render2.py --res 1920 --part 0 --nparts 2 --out work/segA.mp4
+.venv/bin/python render2.py --res 1920 --part 1 --nparts 2 --out work/segB.mp4
+# concat -> work/vidC.mp4, then mux work/score_voice.wav
+```

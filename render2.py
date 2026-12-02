@@ -138,6 +138,21 @@ class Assets:
         neb = cv2.cvtColor(cv2.imread('assets/nebula_plate.png'), cv2.COLOR_BGR2RGB).astype(np.float32) / 255.0
         self.neb_a = cv2.resize(neb, (int(W * 1.5), int(H * 1.5)), interpolation=cv2.INTER_CUBIC)
         self.neb_b = cv2.resize(neb, (int(W * 1.02), int(H * 1.02)), interpolation=cv2.INTER_AREA)
+        # ---- the girl: a vision in the nebula, feathered oval (no cut-out edge)
+        gimg = cv2.cvtColor(cv2.imread('assets/girl_s.jpg'), cv2.COLOR_BGR2RGB).astype(np.float32) / 255.0
+        ga = cv2.imread('assets/girl_a.png', cv2.IMREAD_GRAYSCALE).astype(np.float32) / 255.0
+        gs = self.gs = (W * 0.33) / 1000.0
+        gw, gh = int(gimg.shape[1] * gs), int(gimg.shape[0] * gs)
+        gs_img = cv2.resize(gimg, (gw, gh), interpolation=cv2.INTER_CUBIC)
+        gs_a = np.clip(cv2.resize(ga, (gw, gh), interpolation=cv2.INTER_CUBIC), 0, 1)
+        self.gcx, self.gcy = W * 0.655, H * 0.235
+        gox, goy = int(self.gcx - 770 * gs), int(self.gcy - 950 * gs)
+        self.gcan = np.zeros((H, W, 3), np.float32)
+        self.gcan_a = np.zeros((H, W), np.float32)
+        x0, y0 = max(0, gox), max(0, goy)
+        x1, y1 = min(W, gox + gw), min(H, goy + gh)
+        self.gcan[y0:y1, x0:x1] = gs_img[y0 - goy:y1 - goy, x0 - gox:x1 - gox]
+        self.gcan_a[y0:y1, x0:x1] = gs_a[y0 - goy:y1 - goy, x0 - gox:x1 - gox]
         por = cv2.cvtColor(cv2.imread('assets/portal_ring.png'), cv2.COLOR_BGR2RGB).astype(np.float32) / 255.0
         self.portal = cv2.resize(por, (int(W * 1.9), int(W * 1.9)), interpolation=cv2.INTER_CUBIC) * 1.2
 
@@ -289,7 +304,7 @@ class Scene:
 
         base = neb * grow * 0.92 + neb2 * (0.04 + 0.20 * u)
         end = float(ss(56.0, 60.0, t))
-        base *= 1.0 + 0.18 * end
+        base *= 1.0 + 0.11 * end
 
         # the real world burning away, from the top down
         if t < 15.0:
@@ -347,6 +362,69 @@ class Scene:
         return base
 
     # ------------------------------------------------ subject
+    # ------------------------------------------------ the girl: a vision
+    def vision(self, t, base):
+        """She emerges from the nebula as light above him, prays, and dissolves."""
+        A, W, H, sc = self.A, self.W, self.H, self.sc
+        ap = float(ss(12.6, 16.4, t)) * (1.0 - float(ss(29.8, 33.4, t)))
+        if ap <= 0.004:
+            return base
+        cx, cy = A.gcx, A.gcy
+        drift = -26 * sc * float(ease_io(ss(12.6, 33.4, t)))
+        br = 1.0 + 0.015 * math.sin(t * 0.85)
+        M = cv2.getRotationMatrix2D((cx, cy), math.sin(t * 0.42) * 0.7, br)
+        M[0, 2] += math.sin(t * 0.5) * 3 * sc
+        M[1, 2] += drift
+        g = cv2.warpAffine(A.gcan, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
+        a = cv2.warpAffine(A.gcan_a, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
+        a = np.clip(a, 0, 1)
+        # she fades away below the chin: a vision, not a floating head
+        vf = np.clip(1.0 - (A.yy - (cy + 0.09 * H)) / (0.16 * H), 0, 1)
+        a = a * (0.10 + 0.90 * vf ** 0.7)
+        # breathing shimmer of the light body
+        a = a * (0.80 + 0.20 * (0.5 + 0.5 * np.sin(t * 1.6 + A.yy / (90 * sc))))
+        g = blur(g, 1.1 * sc)
+
+        lum = g.mean(2, keepdims=True)
+        gt = g * np.array([0.88, 0.90, 1.04], np.float32)
+        gt = gt * (0.55 + 0.55 * np.clip(lum, 0, 1.2))
+        gt = gt + (np.clip(1 - lum * 1.9, 0, 1) ** 1.5) * np.array([0.42, 0.30, 0.85], np.float32) * 0.65
+        gt = gt * 1.12
+        gt = gt / (1.0 + 0.22 * np.clip(gt, 0, None))
+        rim = np.clip(a - blur(a, 6 * sc), 0, 1) * 2.2
+        glow_col = 0.45 * np.array([0.62, 0.72, 1.0], np.float32) + 0.55 * np.array([0.85, 0.55, 1.0], np.float32)
+        gt = gt + rim[..., None] * glow_col * 0.55
+
+        k = ap
+        # a starburst of rays blooms behind the vision
+        ang = np.arctan2(A.yy - cy, (A.xx - cx) * 1.15)
+        rad = np.sqrt(((A.xx - cx) / (0.42 * W)) ** 2 + ((A.yy - cy) / (0.36 * H)) ** 2)
+        rays = np.clip(np.cos(ang * 11.0 + t * 0.5), 0, 1) ** 6
+        rays = rays * np.clip(1.25 - rad, 0, 1) ** 1.6
+        base += (rays * (0.10 * k))[..., None] * np.array([0.58, 0.62, 1.0], np.float32)
+        base *= (1 - 0.22 * blur(a * k, 70 * sc))[..., None]     # she sits in front of a soft shadow
+        base = base * (1 - 0.80 * (a * k)[..., None]) + gt * (a * k)[..., None]
+        # soft bloom around her
+        base += (blur(a * k, 34 * sc) * 0.26)[..., None] * glow_col * 0.6
+        base += (blur(rim * k, 46 * sc) * 0.85)[..., None] * glow_col * 0.42
+
+        # light rising from her hands: a soft column under the vision
+        hx = cx
+        colw = 0.085 * W
+        col = np.exp(-((A.xx - hx) / colw) ** 2) * np.clip((A.yy - (cy + 0.10 * H)) / (0.42 * H), 0, 1)
+        col = col * (1 - np.clip((A.yy - (cy + 0.10 * H)) / (0.42 * H), 0, 1) ** 2)
+        base += (col * (0.16 * k))[..., None] * np.array([0.55, 0.78, 1.0], np.float32)
+        # motes of light drifting off her
+        ph = t * 1.4
+        for i in range(26):
+            aa = i * 2.399 + ph
+            rr = (0.10 + 0.16 * ((i * 7) % 10) / 10.0) * H
+            px = cx + math.cos(aa) * rr * 0.62
+            py = cy + 0.06 * H + math.sin(aa * 1.1) * rr * 0.30 - ((t * 26 + i * 37) % (0.30 * H))
+            if 0 <= px < W and 0 <= py < H:
+                base[int(py):int(py) + 3, int(px):int(px) + 3] += np.array([0.85, 0.90, 1.0], np.float32) * (0.55 * k)
+        return base
+
     def person(self, t, base, st):
         A, W, H, sc = self.A, self.W, self.H, self.sc
 
@@ -754,13 +832,14 @@ class Scene:
         st = {}
         img = self.background(t)
         img = self.portal_layer(t, img)
+        img = self.vision(t, img)
         img = self.particles(t, img, st, 'back')
         img = self.person(t, img, st)
         img = self.particles(t, img, st, 'front')
         img = self.post(t, img)
 
         # camera: slow push, gentle orbit, crane up, impact shake
-        z = 1.0 + 0.10 * float(ease_io(t / self.dur)) + 0.05 * float(ss(48, 60, t))
+        z = 1.0 + 0.055 * float(ease_io(t / self.dur)) + 0.035 * float(ss(48, 60, t))
         rot = -1.6 * float(ss(22, 52, t)) + 0.8 * float(ss(52, 60, t))
         M = cv2.getRotationMatrix2D((W / 2, H * 0.52), rot, z)
         M[0, 2] += math.sin(t * 0.21) * 5 * sc
