@@ -55,6 +55,9 @@ subject is composited to *sit inside* the scene rather than on top of it:
 * ambient occlusion — he blocks the cosmic light behind him
 * colour-matched rim light that is noise-modulated and direction-aware
 * a thin cosmic haze passes over the whole frame, plus foreground bokeh
+* light *through* him: his shadow side is mixed with the cosmos behind him, and a
+  veil of air passes in front, so he sits inside the nebula instead of on top
+* his edges get the same optical softness as the cosmos (1.4 px boundary defocus)
 * the dissolve boundary is a gnawed, particle-rich burn rather than a cut line
 * his lower body is out of frame, so the "cut" never reads as a scissor edge;
   the river of stars grows from the bottom of frame to take over

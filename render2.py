@@ -302,6 +302,8 @@ class Scene:
             tint = np.array([0.46, 0.36, 0.78], np.float32)
             ph = ph * (1 - 0.50 * uu) * (1 - 0.22 * uu)
             ph = ph * (1 - 0.40 * uu) + (g * tint) * (0.62 * uu)
+            # night falls: the daylight plate loses its glare before it burns away
+            ph = ph * (1.0 - 0.34 * float(ss(3.4, 7.2, t)))
             base = base * (1 - wgt) + ph * wgt
             eg = blur(np.abs(cv2.Laplacian(wgt[..., 0], cv2.CV_32F)), 6 * sc)[..., None]
             base += eg * np.array([0.85, 0.45, 1.0], np.float32) * (1.1 * uu * (1 - uu) * 4)
@@ -394,6 +396,7 @@ class Scene:
         alpha *= 1 - 0.95 * fade
 
         # ---------------- grade into the scene (multiplicative: never blows out)
+        bg0 = base.copy()                     # the cosmos behind him (before occlusion)
         e = float(ss(10.0, 40.0, t))          # integration with the cosmos
         fin = float(ss(51.0, 59.2, t))        # "becoming light" at the climax
         lum = pm.mean(2, keepdims=True)
@@ -410,13 +413,17 @@ class Scene:
         # c) violet/blue light pooling in his shadows
         shadow = np.clip(1.0 - lum * 2.0, 0, 1)
         pm2 = pm2 + (shadow[..., 0] * (0.20 * e))[..., None] * np.array([0.34, 0.20, 0.62], np.float32)
+        # c2) through-light: his shadow side lets the cosmos show *through* him,
+        #     so he reads as standing inside the nebula, not pasted onto it
+        thr = (np.clip(1.0 - lum * 2.4, 0, 1) ** 2.2) * (0.03 + 0.08 * e)
+        pm2 = pm2 * (1 - thr) + bg0 * thr
         # d) hot rim + inward glow around the silhouette (coloured, never white-hot)
         rim = ed * (0.10 + 0.55 * float(ss(8, 30, t)))
         rim = rim * (0.55 + 0.55 * A.diss2) * (0.45 + 0.65 * np.clip(
             1.0 - np.abs(A.xx - (W * 0.5 + dx)) / (W * 0.62), 0, 1))
         rim_col = 0.34 * PALETTE[3] + 0.34 * PALETTE[1] + 0.32 * PALETTE[2]
         # e) luminous envelope: a halo that bleeds ~20px past the edge
-        base += (blur(rim, 22 * sc) * (0.55 + 0.55 * fin))[..., None] * rim_col * 1.15
+        base += (blur(rim, 30 * sc) * (0.55 + 0.55 * fin))[..., None] * rim_col * 1.15
         base += (au * (0.05 + 0.14 * e))[..., None] * np.array([0.45, 0.34, 0.9], np.float32) * 0.55
         pm2 = pm2 + (rim * 0.55)[..., None] * rim_col * 0.9
 
@@ -428,6 +435,10 @@ class Scene:
                         0.22 * np.array([1.0, 0.42, 0.85], np.float32) +
                         0.18 * np.array([0.45, 0.85, 1.0], np.float32))
             pm2 = pm2 * (1 - 0.55 * fin) + (hot[..., 0] * 0.55 * fin)[..., None] * glow_col
+
+        # edge defocus: match the optical softness of the cosmos around him
+        bw = np.clip(ed * 2.6, 0, 1)[..., None]
+        pm2 = pm2 * (1 - bw * 0.85) + blur(pm2, 1.4 * sc) * (bw * 0.85)
 
         # ---------------- occlusion: he blocks the light behind him
         occ = blur(pa, 34 * sc)
@@ -441,6 +452,9 @@ class Scene:
         # so he sits *inside* the scene instead of on top of it
         hz = (0.05 + 0.13 * e + 0.06 * float(ss(30, 50, t))) * (0.45 + 0.55 * A.mist)
         base = base * (1 - hz[..., None]) + blur(base, 34 * sc) * (hz[..., None] * 1.25)
+        # a veil of air directly in front of him: the atmosphere crosses his body
+        veil = a3 * (0.03 + 0.05 * e)
+        base = base * (1 - veil) + blur(base, 12 * sc) * veil
 
         # conversion edge where flesh turns to stardust
         if 20.0 < t < 52.0:
