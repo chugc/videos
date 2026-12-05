@@ -1,0 +1,1847 @@
+<!-- ================================================================
+     Prompt Video Generator v3 — HTML PANEL (perchance.org)
+     ৮ ট্যাব: AI Video | AI Image | AI Text | Voice & Audio |
+     Pattern Maker | Real AI Video | Abstract | Tools & Feedback
+     ================================================================ -->
+
+<style>
+.pv-wrap { font-family: ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif; max-width: 860px; margin: 10px auto; color: #17141f; }
+.pv-wrap * { box-sizing: border-box; }
+.pv-head { text-align: center; padding: 14px 6px 4px; }
+.pv-head h2 { margin: 0 0 6px; font-size: 27px; letter-spacing: -0.5px; }
+.pv-head p { margin: 0; color: #6b6577; font-size: 14.5px; }
+.pv-card { background: #fff; border: 1.5px solid #e8e4f0; border-radius: 16px; padding: 20px; margin: 14px 0; box-shadow: 0 6px 24px rgba(60,30,120,.06); }
+.pv-lbl { display: block; font-weight: 700; font-size: 12.5px; letter-spacing: .6px; text-transform: uppercase; color: #6b6577; margin: 15px 0 7px; }
+.pv-lbl:first-child { margin-top: 0; }
+.pv-dim { color: #6b6577; font-weight: 400; text-transform: none; letter-spacing: 0; }
+.pv-wrap textarea, .pv-wrap input, .pv-wrap select {
+  width: 100%; border: 1.5px solid #e8e4f0; border-radius: 10px; padding: 10px 12px;
+  font-size: 15px; font-family: inherit; background: #fdfcff; resize: vertical;
+}
+.pv-wrap textarea:focus, .pv-wrap input:focus, .pv-wrap select:focus {
+  outline: none; border-color: #7c3aed; box-shadow: 0 0 0 3px rgba(124,58,237,.13);
+}
+.pv-tabs { display: flex; gap: 8px; margin: 16px 0 0; flex-wrap: wrap; }
+.pv-tab {
+  border: 1.5px solid #e8e4f0; background: #fdfcff; border-radius: 12px 12px 0 0;
+  padding: 10px 15px; font-size: 14px; cursor: pointer; font-family: inherit; font-weight: 700;
+  border-bottom: none; color: #6b6577;
+}
+.pv-tab.pv-on { background: #7c3aed; border-color: #7c3aed; color: #fff; }
+.pv-pane { border: 1.5px solid #e8e4f0; border-radius: 0 16px 16px 16px; padding: 20px; background: #fff; }
+.pv-pane.pv-hidden { display: none; }
+.pv-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.pv-chip {
+  border: 1.5px solid #e8e4f0; background: #fdfcff; border-radius: 999px;
+  padding: 7px 13px; font-size: 13.5px; cursor: pointer; font-family: inherit; transition: all .15s;
+}
+.pv-chip:hover { border-color: #7c3aed; transform: translateY(-1px); }
+.pv-chip.pv-on { background: #7c3aed; border-color: #7c3aed; color: #fff; font-weight: 700; }
+.pv-row { display: flex; gap: 18px; flex-wrap: wrap; }
+.pv-row > div { flex: 1; min-width: 150px; }
+.pv-seedrow { display: flex; gap: 7px; }
+.pv-btn {
+  border: none; border-radius: 12px; padding: 13px 22px; font-size: 16px; font-weight: 700;
+  cursor: pointer; font-family: inherit; display: inline-block; text-align: center; text-decoration: none;
+}
+.pv-primary {
+  background: linear-gradient(135deg, #7c3aed, #ec4899); color: #fff; width: 100%; margin-top: 18px;
+  box-shadow: 0 8px 20px rgba(124,58,237,.25); transition: transform .12s;
+}
+.pv-primary:hover { transform: translateY(-2px); }
+.pv-primary:disabled { opacity: .55; cursor: wait; transform: none; }
+.pv-ghost { background: #f3f0fa; border: 1.5px solid #e8e4f0; padding: 8px 12px; font-size: 15px; }
+.pv-check { display: flex; align-items: center; gap: 8px; margin-top: 14px; font-size: 14.5px; cursor: pointer; }
+.pv-check input { width: 17px; height: 17px; accent-color: #7c3aed; }
+.pv-status { margin-top: 11px; font-size: 13px; color: #6b6577; font-family: ui-monospace, Menlo, monospace; min-height: 18px; }
+.pv-error { background: #fff1f2; color: #be123c; border: 1px solid #fecdd3; border-radius: 10px; padding: 10px 13px; font-size: 13.5px; margin-top: 10px; }
+.pv-canvas-box { border-radius: 12px; overflow: hidden; background: #000; }
+.pv-canvas-box canvas { width: 100%; height: auto; display: block; }
+.pv-foot { text-align: center; color: #6b6577; font-size: 12.5px; padding: 2px 10px 20px; }
+.pv-dlrow { display: flex; gap: 12px; align-items: center; justify-content: space-between; margin-top: 12px; flex-wrap: wrap; }
+.pv-dl { background: #111827; color: #fff; }
+.pv-thumbrow { display: flex; gap: 12px; align-items: center; margin-top: 8px; }
+.pv-thumb { max-width: 150px; max-height: 90px; border-radius: 8px; border: 1.5px solid #e8e4f0; }
+.pv-note { background: #f5f3ff; border: 1px solid #ddd6fe; border-radius: 10px; padding: 10px 13px; font-size: 13px; color: #5b21b6; margin-top: 12px; }
+.pv-frame { width: 100%; height: 560px; border: 1.5px solid #e8e4f0; border-radius: 12px; background: #0b0b12; }
+.pv-out-img { max-width: 100%; border-radius: 12px; border: 1.5px solid #e8e4f0; margin-top: 12px; }
+.pv-out-box { width: 100%; min-height: 180px; border: 1.5px solid #e8e4f0; border-radius: 12px; padding: 14px; margin-top: 12px; background: #faf9fd; font-size: 15px; white-space: pre-wrap; }
+.pv-embed-out { min-height: 120px; }
+</style>
+
+<div class="pv-wrap">
+  <div class="pv-head">
+    <h2>🎬 prompt video generator <span style="font-size:15px;color:#7c3aed;">v3 studio</span></h2>
+    <p>এক জায়গা থেকে ভিডিও, ছবি, লেখা, ভয়েস, মিউজিক, প্যাটার্ন — সব বানান</p>
+  </div>
+
+  <div class="pv-tabs" id="pv-tabs">
+    <button class="pv-tab pv-on" data-pane="pv-pane-ai">🎬 AI Video</button>
+    <button class="pv-tab" data-pane="pv-pane-img">🖼️ AI Image</button>
+    <button class="pv-tab" data-pane="pv-pane-txt">💬 AI Text</button>
+    <button class="pv-tab" data-pane="pv-pane-aud">🔊 Voice &amp; Music</button>
+    <button class="pv-tab" data-pane="pv-pane-pat">🎨 Pattern</button>
+    <button class="pv-tab" data-pane="pv-pane-real">🎥 Real AI Video</button>
+    <button class="pv-tab" data-pane="pv-pane-abs">✨ Abstract</button>
+    <button class="pv-tab" data-pane="pv-pane-tools">🧩 Tools</button>
+  </div>
+
+  <!-- ================= 1. AI VIDEO ================= -->
+  <div class="pv-pane" id="pv-pane-ai">
+    <label class="pv-lbl" for="pv-prompt">your prompt — যে দৃশ্যটা ভিডিওতে চান</label>
+    <textarea id="pv-prompt" rows="2" placeholder="e.g. a lone astronaut walking on mars at sunset, cinematic">a lone astronaut walking on mars at sunset</textarea>
+
+    <label class="pv-lbl" for="pv-photo">আপনার ছবি দিন (optional) — ছবিটা অ্যানিমেট করে ভিডিও বানাবে</label>
+    <input type="file" id="pv-photo" accept="image/*">
+    <div class="pv-thumbrow">
+      <img id="pv-photo-preview" class="pv-thumb pv-hidden" alt="">
+      <span id="pv-photo-name" class="pv-dim"></span>
+    </div>
+
+    <div class="pv-row">
+      <div>
+        <label class="pv-lbl">look / আর্ট স্টাইল</label>
+        <select id="pv-look">
+          <option value="cinematic">🎬 Cinematic</option>
+          <option value="dreamy">🌸 Dreamy</option>
+          <option value="energetic">⚡ Energetic</option>
+          <option value="minimal">◻️ Minimal</option>
+          <option value="anime">🎨 Anime</option>
+          <option value="photoreal">📷 Photoreal</option>
+        </select>
+      </div>
+      <div>
+        <label class="pv-lbl">camera motion</label>
+        <select id="pv-motion">
+          <option value="auto">🎥 Auto (mixed)</option>
+          <option value="zoomin">🔍 Zoom In</option>
+          <option value="zoomout">🔎 Zoom Out</option>
+          <option value="pan">↔️ Pan</option>
+          <option value="drift">🌊 Drift</option>
+        </select>
+      </div>
+      <div>
+        <label class="pv-lbl">aspect</label>
+        <select id="pv-aspect">
+          <option value="16:9">16:9 landscape</option>
+          <option value="9:16">9:16 vertical</option>
+          <option value="1:1">1:1 square</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="pv-row">
+      <div>
+        <label class="pv-lbl">AI কীফ্রেম</label>
+        <select id="pv-keys">
+          <option value="1">1 — দ্রুত</option>
+          <option value="2" selected>2 — সুন্দর</option>
+          <option value="3">3 — সেরা</option>
+        </select>
+      </div>
+      <div>
+        <label class="pv-lbl">প্রতি দৃশ্যের দৈর্ঘ্য</label>
+        <select id="pv-secs">
+          <option value="2.5">2.5s</option>
+          <option value="3.5" selected>3.5s</option>
+          <option value="5">5s</option>
+        </select>
+      </div>
+      <div>
+        <label class="pv-lbl" for="pv-title">title overlay</label>
+        <input type="text" id="pv-title" maxlength="60" placeholder="optional">
+      </div>
+    </div>
+
+    <label class="pv-check"><input type="checkbox" id="pv-audio" checked> generated soundtrack 🎵</label>
+    <button class="pv-btn pv-primary" id="pv-go">⚡ generate video</button>
+    <div class="pv-status" id="pv-status"></div>
+    <div class="pv-error pv-hidden" id="pv-error"></div>
+  </div>
+
+  <!-- ================= 2. AI IMAGE ================= -->
+  <div class="pv-pane pv-hidden" id="pv-pane-img">
+    <label class="pv-lbl" for="pv-img-prompt">prompt — কী ছবি চান</label>
+    <textarea id="pv-img-prompt" rows="2" placeholder="e.g. a magical forest with glowing mushrooms, highly detailed">a magical forest with glowing mushrooms</textarea>
+    <div class="pv-row">
+      <div>
+        <label class="pv-lbl">style</label>
+        <select id="pv-img-style">
+          <option value="">none</option>
+          <option value="photographic, photorealistic">📷 Photoreal</option>
+          <option value="anime style, detailed illustration">🎨 Anime</option>
+          <option value="oil painting, artistic">🖌️ Painting</option>
+          <option value="3d render, octane, detailed">🧊 3D Render</option>
+          <option value="cinematic film still, dramatic lighting">🎬 Cinematic</option>
+          <option value="pixel art, retro game style">👾 Pixel Art</option>
+        </select>
+      </div>
+      <div>
+        <label class="pv-lbl">size</label>
+        <select id="pv-img-size">
+          <option value="768x512">Landscape 3:2</option>
+          <option value="512x768">Portrait 2:3</option>
+          <option value="512x512">Square</option>
+        </select>
+      </div>
+      <div>
+        <label class="pv-lbl">seed</label>
+        <div class="pv-seedrow">
+          <input type="number" id="pv-img-seed" placeholder="random">
+          <button class="pv-btn pv-ghost" id="pv-img-dice">🎲</button>
+        </div>
+      </div>
+    </div>
+    <label class="pv-lbl" for="pv-img-neg">negative prompt — যা চান না <span class="pv-dim">(optional)</span></label>
+    <input type="text" id="pv-img-neg" placeholder="e.g. blurry, low quality, text">
+    <button class="pv-btn pv-primary" id="pv-img-go">🖼️ generate image</button>
+    <div class="pv-status" id="pv-img-status"></div>
+    <div class="pv-error pv-hidden" id="pv-img-error"></div>
+    <img id="pv-img-out" class="pv-out-img pv-hidden" alt="">
+    <div class="pv-dlrow">
+      <span></span>
+      <a id="pv-img-dl" class="pv-btn pv-dl pv-hidden" download="ai-image.png">⬇ download image</a>
+    </div>
+  </div>
+
+  <!-- ================= 3. AI TEXT ================= -->
+  <div class="pv-pane pv-hidden" id="pv-pane-txt">
+    <label class="pv-lbl">কী লিখে দিতে বলবেন?</label>
+    <div class="pv-chips" id="pv-txt-types">
+      <button class="pv-chip pv-on" data-val="Write a short creative story about">📖 Story</button>
+      <button class="pv-chip" data-val="Write a beautiful poem about">🌸 Poem</button>
+      <button class="pv-chip" data-val="Write a YouTube video script about">🎬 Script</button>
+      <button class="pv-chip" data-val="Write catchy social media captions about">📱 Captions</button>
+      <button class="pv-chip" data-val="Brainstorm 10 creative ideas about">💡 Ideas</button>
+      <button class="pv-chip" data-val="Write a professional email about">✉️ Email</button>
+    </div>
+    <label class="pv-lbl" for="pv-txt-instr">topic / instruction</label>
+    <textarea id="pv-txt-instr" rows="2" placeholder="e.g. a robot learning to paint">a robot learning to paint</textarea>
+    <div class="pv-row">
+      <div>
+        <label class="pv-lbl" for="pv-txt-start">start with <span class="pv-dim">(optional)</span></label>
+        <input type="text" id="pv-txt-start" placeholder="e.g. Once upon a time">
+      </div>
+    </div>
+    <button class="pv-btn pv-primary" id="pv-txt-go">💬 generate text</button>
+    <div class="pv-status" id="pv-txt-status"></div>
+    <div class="pv-error pv-hidden" id="pv-txt-error"></div>
+    <div class="pv-out-box" id="pv-txt-out">এখানে লেখা আসবে...</div>
+    <div class="pv-dlrow">
+      <button class="pv-btn pv-ghost" id="pv-txt-copy">📋 copy</button>
+      <a id="pv-txt-dl" class="pv-btn pv-dl" download="ai-text.txt">⬇ download .txt</a>
+    </div>
+  </div>
+
+  <!-- ================= 4. VOICE & MUSIC ================= -->
+  <div class="pv-pane pv-hidden" id="pv-pane-aud">
+    <label class="pv-lbl">🔊 Text to Speech (কণ্ঠে পড়ে শোনাবে)</label>
+    <textarea id="pv-tts-text" rows="2" placeholder="যে লেখাটা শুনতে চান...">Welcome to my video generator!</textarea>
+    <button class="pv-btn pv-primary" id="pv-tts-go">🔊 speak</button>
+    <div class="pv-status" id="pv-tts-status"></div>
+    <div id="pv-tts-out"></div>
+
+    <label class="pv-lbl">🎵 Music Studio (ব্যাকগ্রাউন্ড মিউজিক বানান — ডাউনলোড করা যাবে)</label>
+    <div class="pv-row">
+      <div>
+        <label class="pv-lbl">mood</label>
+        <select id="pv-mus-mood">
+          <option value="calm">🌙 Calm</option>
+          <option value="epic">⛰️ Epic</option>
+          <option value="dark">🌑 Dark</option>
+          <option value="upbeat">🎉 Upbeat</option>
+        </select>
+      </div>
+      <div>
+        <label class="pv-lbl">duration</label>
+        <select id="pv-mus-dur">
+          <option value="8">8s</option>
+          <option value="15" selected>15s</option>
+          <option value="30">30s</option>
+        </select>
+      </div>
+      <div>
+        <label class="pv-lbl">seed</label>
+        <div class="pv-seedrow">
+          <input type="number" id="pv-mus-seed" placeholder="random">
+          <button class="pv-btn pv-ghost" id="pv-mus-dice">🎲</button>
+        </div>
+      </div>
+    </div>
+    <button class="pv-btn pv-primary" id="pv-mus-go">🎵 generate music</button>
+    <div class="pv-status" id="pv-mus-status"></div>
+    <div class="pv-error pv-hidden" id="pv-mus-error"></div>
+    <div id="pv-mus-out"></div>
+  </div>
+
+  <!-- ================= 5. PATTERN MAKER ================= -->
+  <div class="pv-pane pv-hidden" id="pv-pane-pat">
+    <div class="pv-note" style="margin-top:0;">
+      🎨 একটা ছবির URL দিন — সেই ছবির ধরন মিলিয়ে আলোচ্য প্যাটার্ন বানাবে
+      (Maxim Gumin-এর অ্যালগরিদম)। ছবি আপলোড করতে
+      <a href="https://imgur.com/upload" target="_blank" rel="noopener">imgur.com/upload</a> -এ
+      ছবি দিয়ে সরাসরি লিংক (.png/.jpg) নিন — সেই লিংক এখানে বসান।
+    </div>
+    <label class="pv-lbl" for="pv-pat-url">input image URL (imgur সরাসরি লিংক)</label>
+    <input type="text" id="pv-pat-url" placeholder="https://i.imgur.com/xxxxxxx.png">
+    <div class="pv-row">
+      <div>
+        <label class="pv-lbl">chunk size (n) — <span id="pv-pat-n-val">3</span></label>
+        <input type="range" id="pv-pat-n" min="2" max="6" step="1" value="3">
+      </div>
+      <div>
+        <label class="pv-lbl">symmetry — <span id="pv-pat-sym-val">8</span></label>
+        <input type="range" id="pv-pat-sym" min="1" max="16" step="1" value="8">
+      </div>
+      <div>
+        <label class="pv-lbl">pattern size</label>
+        <select id="pv-pat-size">
+          <option value="50">50 × 50</option>
+          <option value="32">32 × 32</option>
+          <option value="72">72 × 72</option>
+        </select>
+      </div>
+    </div>
+    <button class="pv-btn pv-primary" id="pv-pat-go">🎨 generate pattern</button>
+    <div class="pv-status" id="pv-pat-status"></div>
+    <div class="pv-error pv-hidden" id="pv-pat-error"></div>
+    <img id="pv-pat-out" class="pv-out-img pv-hidden" alt="">
+    <div class="pv-dlrow">
+      <span></span>
+      <a id="pv-pat-dl" class="pv-btn pv-dl pv-hidden" download="pattern.png">⬇ download pattern</a>
+    </div>
+  </div>
+
+  <!-- ================= 6. REAL AI VIDEO ================= -->
+  <div class="pv-pane pv-hidden" id="pv-pane-real">
+    <div class="pv-note" style="margin-top:0;">
+      🎥 এখানে সত্যিকারের AI ভিডিও মডেল চলে — <b>LTX-Video</b> (টেক্সট/ছবি → ভিডিও) আর
+      <b>Wan 2.2</b> (ছবি → ভিডিও)। ফ্রি, তবে Hugging Face-এর দৈনিক GPU সীমা আছে।
+      না চললে <b>new tab</b> লিংকে খুলুন।
+    </div>
+    <div class="pv-row" style="margin:12px 0;">
+      <div><a class="pv-btn pv-ghost" href="https://huggingface.co/spaces/Lightricks/LTX-Video" target="_blank" rel="noopener">↗ LTX-Video — new tab</a></div>
+      <div><a class="pv-btn pv-ghost" href="https://huggingface.co/spaces/Wan-AI/Wan2.2" target="_blank" rel="noopener">↗ Wan 2.2 — new tab</a></div>
+    </div>
+    <iframe class="pv-frame" id="pv-ltx" src="https://huggingface.co/spaces/Lightricks/LTX-Video" allow="camera; microphone; fullscreen" loading="lazy"></iframe>
+  </div>
+
+  <!-- ================= 7. ABSTRACT ================= -->
+  <div class="pv-pane pv-hidden" id="pv-pane-abs">
+    <label class="pv-lbl" for="pv-prompt2">prompt (রং/থিম বেছে নেয়)</label>
+    <textarea id="pv-prompt2" rows="2">dream beyond the stars</textarea>
+    <label class="pv-lbl">style</label>
+    <div class="pv-chips" id="pv-styles"></div>
+    <label class="pv-lbl">theme</label>
+    <div class="pv-chips" id="pv-themes"></div>
+    <div class="pv-row">
+      <div>
+        <label class="pv-lbl">aspect</label>
+        <select id="pv-aspect2">
+          <option value="16:9">16:9</option>
+          <option value="9:16">9:16</option>
+          <option value="1:1">1:1</option>
+        </select>
+      </div>
+      <div>
+        <label class="pv-lbl">duration — <span id="pv-durval">8</span>s</label>
+        <input type="range" id="pv-dur" min="4" max="12" step="1" value="8">
+      </div>
+      <div>
+        <label class="pv-lbl">seed</label>
+        <div class="pv-seedrow">
+          <input type="number" id="pv-seed" placeholder="random">
+          <button class="pv-btn pv-ghost" id="pv-dice">🎲</button>
+        </div>
+      </div>
+    </div>
+    <button class="pv-btn pv-primary" id="pv-go2">⚡ generate abstract video</button>
+  </div>
+
+  <!-- ================= 8. TOOLS ================= -->
+  <div class="pv-pane pv-hidden" id="pv-pane-tools">
+    <label class="pv-lbl">🧩 যেকোনো perchance জেনারেটর এখানে এম্বেড করুন</label>
+    <div class="pv-row">
+      <div><input type="text" id="pv-embed-name" placeholder="generator name — যেমন character-generator"></div>
+      <div style="flex:0;"><button class="pv-btn pv-ghost" id="pv-embed-go">▶ load</button></div>
+    </div>
+    <div class="pv-status" id="pv-embed-status"></div>
+    <div class="pv-out-box pv-embed-out" id="pv-embed-out"></div>
+
+    <label class="pv-lbl">⚄ ডাইস রোলার</label>
+    <div class="pv-out-box" id="pv-dice-out">[dice("2d6")]</div>
+    <button class="pv-btn pv-ghost" onclick="update(document.getElementById('pv-dice-out'))">🎲 roll again</button>
+
+    <label class="pv-lbl">💬 মতামত / কমেন্ট (দর্শকরা এখানে লিখতে পারবেন)</label>
+    [commentsPlugin(commentOptions)]
+  </div>
+
+  <!-- ================= shared video preview ================= -->
+  <div class="pv-card">
+    <div class="pv-canvas-box"><canvas id="pv-canvas" width="960" height="540"></canvas></div>
+    <div class="pv-dlrow">
+      <div class="pv-status" id="pv-info">ভিডিও প্রিভিউ এখানে দেখা যাবে</div>
+      <button class="pv-btn pv-dl" id="pv-dl">⬇ download video</button>
+    </div>
+  </div>
+
+  <div class="pv-foot">
+    সব কিছু ফ্রি। AI ফিচার ব্যবহারে লগইন না করলে নিচে একটা বিজ্ঞাপন দেখাতে পারে (perchance-এর শর্ত)।
+    ভিডিও ডাউনলোডে সেরা ফল: Chrome / Firefox।
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ================= utils ================= */
+  function $(id) { return document.getElementById(id); }
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function hInt() {
+    var h = 2166136261;
+    for (var a = 0; a < arguments.length; a++) {
+      var s = String(arguments[a]);
+      for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+    }
+    return h >>> 0;
+  }
+  function h01() { return hInt.apply(null, arguments) / 4294967296; }
+  function hexRgb(hex) {
+    var s = hex.replace('#', '');
+    return [parseInt(s.slice(0, 2), 16), parseInt(s.slice(2, 4), 16), parseInt(s.slice(4, 6), 16)];
+  }
+  function rgba(hex, a) {
+    var c = hexRgb(hex);
+    return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')';
+  }
+  function lerpRgb(c1, c2, t) {
+    return [c1[0] + (c2[0] - c1[0]) * t, c1[1] + (c2[1] - c1[1]) * t, c1[2] + (c2[2] - c1[2]) * t];
+  }
+  function makeOff(w, h) {
+    var c = document.createElement('canvas');
+    c.width = w; c.height = h;
+    return c;
+  }
+  function easeOut(x) { x = Math.max(0, Math.min(1, x)); return 1 - Math.pow(1 - x, 3); }
+  function easeInOut(x) { x = Math.max(0, Math.min(1, x)); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+
+  /* ================= themes ================= */
+  var THEMES = {
+    cosmic: ['#8b5cf6', '#ec4899', '#22d3ee', '#f9a8d4'],
+    fire:   ['#ff9a3c', '#ff5722', '#ffd166', '#ff1744'],
+    ocean:  ['#22d3ee', '#3b82f6', '#a5f3fc', '#0ea5e9'],
+    neon:   ['#ff00ff', '#00ffff', '#39ff14', '#ffe600'],
+    sunset: ['#ff7e5f', '#feb47b', '#ff6a88', '#ffd670'],
+    forest: ['#34d399', '#a7f3d0', '#059669', '#d9f99d'],
+    mono:   ['#f5f5f5', '#cfcfcf', '#9e9e9e', '#ffffff'],
+    gold:   ['#f6d365', '#fda085', '#ffe29a', '#ff8c42'],
+    candy:  ['#ff9ff3', '#feca57', '#48dbfb', '#ff6b81']
+  };
+  var THEME_KEYS = {
+    fire:   'fire burn flame lava volcano dragon hot'.split(' '),
+    ocean:  'ocean sea water rain ice aqua wave blue'.split(' '),
+    cosmic: 'cosmic space galaxy nebula star moon astro universe'.split(' '),
+    neon:   'neon cyber matrix glitch city tokyo tech digital'.split(' '),
+    sunset: 'sunset dawn dusk warm romantic orange'.split(' '),
+    forest: 'forest jungle leaf nature green moss garden'.split(' '),
+    mono:   'mono black white grey gray minimal noir'.split(' '),
+    gold:   'gold golden desert royal luxury sun'.split(' '),
+    candy:  'candy pink sweet pastel kawaii cute'.split(' ')
+  };
+  function themeFromPrompt(prompt, explicit) {
+    if (explicit && explicit !== 'auto') return explicit;
+    var low = ' ' + (prompt || '').toLowerCase() + ' ';
+    var best = 'cosmic', hits = 0;
+    for (var th in THEME_KEYS) {
+      var n = 0;
+      for (var i = 0; i < THEME_KEYS[th].length; i++) if (low.indexOf(' ' + THEME_KEYS[th][i]) >= 0) n++;
+      if (n > hits) { best = th; hits = n; }
+    }
+    if (hits === 0) {
+      var keys = Object.keys(THEMES);
+      best = keys[hInt(prompt || 'x') % keys.length];
+    }
+    return best;
+  }
+
+  /* ================= abstract styles ================= */
+  var STYLES = {
+    particles: 'Flow Particles', nebula: 'Nebula Clouds', waves: 'Sound Waves',
+    starfield: 'Warp Starfield', matrix: 'Digital Rain', glitch: 'Glitch Type',
+    typewriter: 'Typewriter', fireworks: 'Fireworks', synthwave: 'Synthwave',
+    plasma: 'Liquid Plasma', rings: 'Neon Rings', kaleido: 'Kaleidoscope'
+  };
+
+  function flowFn(u, v, t) {
+    return (Math.sin(u * 2.1 + 1.3 + t * 0.12) + Math.cos(v * 1.7 - 0.6) + Math.sin((u + v) * 1.2)) * 1.9;
+  }
+
+  var IMPL = {
+
+    particles: {
+      init: function (s, env) {
+        var n = Math.min(520, Math.round(env.W * env.H / 2100));
+        s.p = [];
+        for (var i = 0; i < n; i++) {
+          s.p.push({ x: env.rand() * env.W, y: env.rand() * env.H, sp: 0.4 + env.rand() * 1.3, c: env.pal[Math.floor(env.rand() * 4) % 4] });
+        }
+        s.trail = makeOff(env.W, env.H);
+        s.tctx = s.trail.getContext('2d');
+      },
+      draw: function (ctx, s, t, env) {
+        var W = env.W, H = env.H;
+        var tc = s.tctx;
+        tc.globalCompositeOperation = 'source-over';
+        tc.fillStyle = 'rgba(0,0,0,0.075)';
+        tc.fillRect(0, 0, W, H);
+        tc.globalCompositeOperation = 'lighter';
+        for (var i = 0; i < s.p.length; i++) {
+          var p = s.p[i];
+          var ang = flowFn(p.x / W * 4, p.y / H * 4, t);
+          p.x += Math.cos(ang) * p.sp * 2.2;
+          p.y += Math.sin(ang) * p.sp * 2.2;
+          if (p.x < -8 || p.x > W + 8) p.x = ((p.x % W) + W) % W;
+          if (p.y < -8 || p.y > H + 8) p.y = ((p.y % H) + H) % H;
+          tc.fillStyle = rgba(p.c, 0.85);
+          tc.fillRect(p.x, p.y, 2.2, 2.2);
+        }
+        ctx.fillStyle = env.bg;
+        ctx.fillRect(0, 0, W, H);
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.filter = 'blur(9px)';
+        ctx.drawImage(s.trail, 0, 0);
+        ctx.filter = 'blur(1.2px)';
+        ctx.drawImage(s.trail, 0, 0);
+        ctx.filter = 'none';
+        ctx.globalCompositeOperation = 'source-over';
+      }
+    },
+
+    nebula: {
+      init: function (s, env) {
+        s.layers = [];
+        for (var k = 0; k < 3; k++) {
+          var tex = makeOff(18, 12);
+          var g = tex.getContext('2d');
+          for (var y = 0; y < 12; y++) for (var x = 0; x < 18; x++) {
+            var v = Math.floor(40 + env.rand() * 215);
+            g.fillStyle = 'rgb(' + v + ',' + v + ',' + v + ')';
+            g.fillRect(x, y, 1, 1);
+          }
+          var tint = makeOff(18, 12);
+          var tg = tint.getContext('2d');
+          tg.drawImage(tex, 0, 0);
+          tg.globalCompositeOperation = 'multiply';
+          tg.fillStyle = env.pal[k % 4];
+          tg.fillRect(0, 0, 18, 12);
+          s.layers.push({ c: tint, sc: 1.5 + k * 0.55, sp: 0.05 + 0.03 * k, a: 0.55 - k * 0.11 });
+        }
+        s.stars = [];
+        for (var i = 0; i < Math.round(env.W * env.H / 5200); i++) {
+          s.stars.push({ x: env.rand() * env.W, y: env.rand() * env.H, ph: env.rand() * 6.28, r: 0.5 + env.rand() * 1.3 });
+        }
+      },
+      draw: function (ctx, s, t, env) {
+        var W = env.W, H = env.H;
+        ctx.fillStyle = env.bg;
+        ctx.fillRect(0, 0, W, H);
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.imageSmoothingEnabled = true;
+        for (var k = 0; k < s.layers.length; k++) {
+          var L = s.layers[k];
+          ctx.globalAlpha = L.a;
+          ctx.drawImage(L.c, -W * 0.3 + Math.sin(t * L.sp * 3) * W * 0.12, -H * 0.3 + Math.cos(t * L.sp * 2.2) * H * 0.12, W * L.sc + W * 0.6, H * L.sc + H * 0.6);
+        }
+        ctx.globalAlpha = 1;
+        for (var i = 0; i < s.stars.length; i++) {
+          var st = s.stars[i];
+          var tw = 0.5 + 0.5 * Math.sin(t * 2.1 + st.ph);
+          ctx.fillStyle = rgba(env.pal[3], 0.25 + 0.75 * tw);
+          ctx.beginPath();
+          ctx.arc(st.x, st.y, st.r, 0, 6.2832);
+          ctx.fill();
+        }
+        ctx.globalCompositeOperation = 'source-over';
+      }
+    },
+
+    waves: {
+      init: function (s, env) {
+        s.k = [];
+        for (var i = 0; i < 6; i++) s.k.push(env.rand() * 6.2832);
+      },
+      draw: function (ctx, s, t, env) {
+        var W = env.W, H = env.H;
+        ctx.fillStyle = env.bg;
+        ctx.fillRect(0, 0, W, H);
+        for (var k = 0; k < 6; k++) {
+          var col = env.pal[k % 4];
+          ctx.beginPath();
+          for (var x = 0; x <= W; x += 10) {
+            var y = H * (0.22 + 0.11 * k) + Math.sin(x * (0.0035 + 0.0009 * k) + t * (0.7 + 0.17 * k) + s.k[k]) * H * (0.045 + 0.012 * k);
+            if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 2.2;
+          ctx.shadowColor = col;
+          ctx.shadowBlur = 18;
+          ctx.stroke();
+          ctx.shadowBlur = 0;
+          ctx.lineTo(W, H);
+          ctx.lineTo(0, H);
+          ctx.closePath();
+          ctx.fillStyle = rgba(col, 0.10);
+          ctx.fill();
+        }
+      }
+    },
+
+    starfield: {
+      init: function (s, env) {
+        s.st = [];
+        for (var i = 0; i < 420; i++) s.st.push({ th: env.rand() * 6.2832, r0: env.rand(), sp: 0.12 + env.rand() * 0.38, tw: env.rand() * 6.2832 });
+      },
+      draw: function (ctx, s, t, env) {
+        var W = env.W, H = env.H;
+        ctx.fillStyle = env.bg;
+        ctx.fillRect(0, 0, W, H);
+        var R = Math.sqrt(W * W + H * H) * 0.62;
+        var cx = W / 2 + Math.sin(t * 0.4) * W * 0.04;
+        var cy = H / 2 + Math.cos(t * 0.33) * H * 0.04;
+        ctx.globalCompositeOperation = 'lighter';
+        for (var i = 0; i < s.st.length; i++) {
+          var st = s.st[i];
+          var f = (st.r0 + t * st.sp) % 1;
+          var r = Math.pow(f, 1.7) * R;
+          var r2 = Math.max(0, r - st.sp * R * 0.07);
+          var b = Math.pow(r / R, 1.4) * (0.65 + 0.35 * Math.sin(t * 3 + st.tw));
+          if (b <= 0.01) continue;
+          ctx.strokeStyle = rgba(env.pal[i % 4], Math.min(1, b * 1.4));
+          ctx.lineWidth = 1 + (r / R) * 1.8;
+          ctx.beginPath();
+          ctx.moveTo(cx + Math.cos(st.th) * r2, cy + Math.sin(st.th) * r2 * 0.92);
+          ctx.lineTo(cx + Math.cos(st.th) * r, cy + Math.sin(st.th) * r * 0.92);
+          ctx.stroke();
+        }
+        ctx.globalCompositeOperation = 'source-over';
+      }
+    },
+
+    matrix: {
+      init: function (s, env) {
+        s.cols = [];
+        for (var x = 6, i = 0; x < env.W; x += 22, i++) s.cols.push({ i: i, x: x, ph: env.rand() * 1600, sp: 0.55 + env.rand() * 1.05 });
+        s.glyphs = '0123456789ABCDEF#$%&@<>=+*/アイウエオカキクケコサシスセソタチツテト';
+      },
+      draw: function (ctx, s, t, env) {
+        var W = env.W, H = env.H;
+        ctx.fillStyle = env.bg;
+        ctx.fillRect(0, 0, W, H);
+        ctx.font = '17px monospace';
+        ctx.textBaseline = 'top';
+        for (var c = 0; c < s.cols.length; c++) {
+          var col = s.cols[c];
+          var head = (col.ph + t * col.sp * H * 0.42) % (H + 900) - 450;
+          for (var j = 0; j < 15; j++) {
+            var y = head - j * 23;
+            if (y < -23 || y > H) continue;
+            var gi = hInt('g', col.i, Math.floor((head - j * 23) / 23)) % s.glyphs.length;
+            var v = Math.max(0, 1 - j / 15);
+            v = v * v;
+            ctx.fillStyle = j === 0 ? 'rgba(235,255,240,0.95)' : rgba(env.pal[0], v * 1.2);
+            ctx.fillText(s.glyphs.charAt(gi), col.x, y);
+          }
+        }
+        ctx.textBaseline = 'alphabetic';
+      }
+    },
+
+    glitch: {
+      init: function (s, env) {
+        var W = env.W, H = env.H;
+        s.txt = (env.prompt || 'GLITCH').toUpperCase();
+        if (s.txt.length > 28) s.txt = s.txt.slice(0, 28);
+        s.buf = makeOff(W, H);
+        s.ch = [];
+        var cols = [[255, 40, 40], [40, 255, 90], [60, 90, 255]];
+        for (var k = 0; k < 3; k++) {
+          var cv = makeOff(W, H);
+          var g = cv.getContext('2d');
+          g.fillStyle = '#000';
+          g.fillRect(0, 0, W, H);
+          g.fillStyle = 'rgb(' + cols[k][0] + ',' + cols[k][1] + ',' + cols[k][2] + ')';
+          g.textAlign = 'center';
+          g.textBaseline = 'middle';
+          var size = H / 5;
+          g.font = 'bold ' + size + 'px Arial';
+          while (size > 12 && g.measureText(s.txt).width > W * 0.84) {
+            size *= 0.92;
+            g.font = 'bold ' + size + 'px Arial';
+          }
+          g.fillText(s.txt, W / 2, H / 2);
+          s.ch.push(cv);
+        }
+        s.scan = makeOff(4, 3);
+        var sg = s.scan.getContext('2d');
+        sg.fillStyle = 'rgba(0,0,0,0.22)';
+        sg.fillRect(0, 0, 4, 1);
+        sg.fillRect(0, 2, 4, 1);
+        s.seedBase = hInt(env.prompt, env.seed);
+      },
+      draw: function (ctx, s, t, env) {
+        var W = env.W, H = env.H;
+        var rr = mulberry32(s.seedBase + Math.floor(t * 30) * 7919);
+        var g = s.buf.getContext('2d');
+        g.globalCompositeOperation = 'source-over';
+        g.fillStyle = env.bg;
+        g.fillRect(0, 0, W, H);
+        g.globalCompositeOperation = 'lighter';
+        var dx = 2 + rr() * 7;
+        g.drawImage(s.ch[0], dx, 0);
+        g.drawImage(s.ch[1], 0, 1);
+        g.drawImage(s.ch[2], -dx, -1);
+        g.globalCompositeOperation = 'source-over';
+        ctx.fillStyle = env.bg;
+        ctx.fillRect(0, 0, W, H);
+        for (var y = 0; y < H;) {
+          var band = 8 + Math.floor(rr() * H * 0.12);
+          var shift = rr() < 0.4 ? Math.floor((rr() - 0.5) * W * 0.16) : 0;
+          ctx.drawImage(s.buf, 0, y, W, band, shift, y, W, band);
+          y += band;
+        }
+        ctx.fillStyle = ctx.createPattern(s.scan, 'repeat');
+        ctx.fillRect(0, 0, W, H);
+      }
+    },
+
+    typewriter: {
+      init: function (s, env) {
+        s.words = (env.prompt || 'hello world').split(/\s+/);
+        s.lines = [];
+        var cur = '';
+        for (var i = 0; i < s.words.length; i++) {
+          var trial = cur ? cur + ' ' + s.words[i] : s.words[i];
+          if (cur && trial.length > 22) { s.lines.push(cur); cur = s.words[i]; }
+          else cur = trial;
+        }
+        if (cur) s.lines.push(cur);
+        s.lines = s.lines.slice(0, 5);
+        s.total = 0;
+        for (var k = 0; k < s.lines.length; k++) s.total += s.lines[k].length;
+      },
+      draw: function (ctx, s, t, env) {
+        var W = env.W, H = env.H;
+        var grd = ctx.createLinearGradient(0, 0, W, H);
+        grd.addColorStop(0, env.bg);
+        grd.addColorStop(0.5 + 0.2 * Math.sin(t * 0.4), rgba(env.pal[0], 0.55));
+        grd.addColorStop(1, rgba(env.pal[1], 0.4));
+        ctx.fillStyle = grd;
+        ctx.fillRect(0, 0, W, H);
+        var size = Math.round(H / 15);
+        ctx.font = 'bold ' + size + 'px Arial';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        var lh = size * 1.55;
+        var y0 = H / 2 - (s.lines.length - 1) * lh / 2;
+        var shown = Math.floor(easeOut(t / env.dur * 1.25) * s.total);
+        var left = shown;
+        for (var i = 0; i < s.lines.length; i++) {
+          var take = Math.max(0, Math.min(s.lines[i].length, left));
+          left -= take;
+          var seg = s.lines[i].slice(0, take);
+          var y = y0 + i * lh;
+          if (seg) {
+            ctx.shadowColor = rgba(env.pal[2], 0.9);
+            ctx.shadowBlur = 22;
+            ctx.fillStyle = '#ffffff';
+            ctx.fillText(seg, W / 2, y);
+            ctx.shadowBlur = 0;
+          }
+          if (take < s.lines[i].length || (i === s.lines.length - 1 && left <= 0)) {
+            if ((t * 2.4) % 1 < 0.55) {
+              var w = ctx.measureText(seg).width;
+              ctx.fillStyle = env.pal[3];
+              ctx.fillRect(W / 2 + w / 2 + 8, y - size * 0.42, size * 0.14, size * 0.9);
+            }
+            break;
+          }
+        }
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'alphabetic';
+      }
+    },
+
+    fireworks: {
+      init: function (s) { s.period = 1.15; },
+      draw: function (ctx, s, t, env) {
+        var W = env.W, H = env.H;
+        ctx.fillStyle = env.bg;
+        ctx.fillRect(0, 0, W, H);
+        ctx.globalCompositeOperation = 'lighter';
+        var k0 = Math.floor(t / s.period);
+        for (var k = k0 - 1; k <= k0 + 1; k++) {
+          var age = t - (k * s.period + h01('bt', k) * 0.35);
+          if (age < 0.02 || age > 2.2) continue;
+          var cx = (0.12 + 0.76 * h01('bx', k)) * W;
+          var cy = (0.18 + 0.5 * h01('by', k)) * H;
+          var col = env.pal[hInt('bc', k) % 4];
+          var fade = Math.pow(Math.max(0, 1 - age / 2.2), 1.4);
+          for (var j = 0; j < 80; j++) {
+            var th = h01('ft', k, j) * 6.2832;
+            var rr = (0.25 + 0.75 * h01('fs', k, j)) * H * 0.34 * (1 - Math.exp(-age * 3.2));
+            var v = fade * (0.5 + 0.5 * h01('fv', k, j));
+            ctx.fillStyle = rgba(col, v);
+            ctx.beginPath();
+            ctx.arc(cx + Math.cos(th) * rr, cy + Math.sin(th) * rr + 0.11 * H * age * age, 1.7 + v * 1.8, 0, 6.2832);
+            ctx.fill();
+          }
+        }
+        ctx.globalCompositeOperation = 'source-over';
+      }
+    },
+
+    synthwave: {
+      init: function (s, env) {
+        s.k = [];
+        for (var i = 0; i < 5; i++) s.k.push(env.rand() * 6.2832);
+      },
+      draw: function (ctx, s, t, env) {
+        var W = env.W, H = env.H;
+        var sky = ctx.createLinearGradient(0, 0, 0, H);
+        sky.addColorStop(0, env.bg);
+        sky.addColorStop(0.62, rgba(env.pal[0], 0.55));
+        sky.addColorStop(1, rgba(env.pal[1], 0.35));
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, W, H);
+        var cx = W / 2, cy = H * 0.52, R = H * 0.26;
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, cy, R, 0, 6.2832);
+        ctx.clip();
+        var sg = ctx.createLinearGradient(0, cy - R, 0, cy + R);
+        sg.addColorStop(0, env.pal[3]);
+        sg.addColorStop(1, env.pal[1]);
+        ctx.fillStyle = sg;
+        ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
+        ctx.fillStyle = 'rgba(10,8,24,0.85)';
+        for (var k = 0; k < 10; k++) ctx.fillRect(cx - R, cy - R + ((k * 26 + t * 26) % (R * 2)), R * 2, 4 + k * 1.6);
+        ctx.restore();
+        for (var lay = 0; lay < 2; lay++) {
+          ctx.beginPath();
+          ctx.moveTo(0, H);
+          for (var x = 0; x <= W; x += 12) {
+            ctx.lineTo(x, H * (0.52 + 0.08 * lay) + Math.sin(x * 0.24 + lay * 2 + t * 0.2) * H * (0.10 - 0.03 * lay) + Math.sin(x * 0.32 + lay) * H * 0.035);
+          }
+          ctx.lineTo(W, H);
+          ctx.closePath();
+          ctx.fillStyle = lay === 0 ? 'rgba(30,10,60,0.75)' : 'rgba(14,6,34,0.92)';
+          ctx.fill();
+        }
+        var horizon = H * 0.62;
+        ctx.strokeStyle = rgba(env.pal[2], 0.55);
+        ctx.lineWidth = 1.4;
+        for (var k2 = 0; k2 < 13; k2++) {
+          var yl = horizon + H * 0.16 / (((k2 * 0.5 + t * 0.55) % 7) + 0.25);
+          if (yl > H) continue;
+          ctx.beginPath();
+          ctx.moveTo(0, yl);
+          ctx.lineTo(W, yl);
+          ctx.stroke();
+        }
+        for (var k3 = -12; k3 <= 12; k3++) {
+          ctx.beginPath();
+          ctx.moveTo(W / 2 + k3 * W * 0.085, horizon);
+          ctx.lineTo(W / 2 + k3 * W * 0.42, H);
+          ctx.stroke();
+        }
+      }
+    },
+
+    plasma: {
+      init: function (s, env) {
+        s.iw = 128; s.ih = 72;
+        s.off = makeOff(s.iw, s.ih);
+        s.g = s.off.getContext('2d');
+        s.img = s.g.createImageData(s.iw, s.ih);
+        s.rgb = env.pal.map(hexRgb);
+      },
+      draw: function (ctx, s, t, env) {
+        var d = s.img.data;
+        var p = s.rgb;
+        for (var y = 0; y < s.ih; y++) {
+          for (var x = 0; x < s.iw; x++) {
+            var v = (Math.sin(x * 0.11 + t * 0.9) + Math.sin(y * 0.09 - t * 0.7) + Math.sin((x + y) * 0.055 + t * 0.5) + Math.sin(Math.sqrt((x - 64) * (x - 64) + (y - 36) * (y - 36)) * 0.13 - t * 1.1) + 4) / 8;
+            var pos = v * 3;
+            var i0 = Math.min(2, Math.floor(pos));
+            var c = lerpRgb(p[i0], p[i0 + 1], pos - i0);
+            var o = (y * s.iw + x) * 4;
+            d[o] = c[0]; d[o + 1] = c[1]; d[o + 2] = c[2]; d[o + 3] = 255;
+          }
+        }
+        s.g.putImageData(s.img, 0, 0);
+        ctx.imageSmoothingEnabled = true;
+        ctx.drawImage(s.off, 0, 0, env.W, env.H);
+      }
+    },
+
+    rings: {
+      init: function (s, env) {
+        s.ph = [];
+        for (var i = 0; i < 7; i++) s.ph.push(env.rand());
+        s.dots = [];
+        for (var j = 0; j < 26; j++) s.dots.push({ a: env.rand() * 6.2832, r: 0.18 + env.rand() * 0.75, sp: 0.12 + env.rand() * 0.2, c: j % 4 });
+      },
+      draw: function (ctx, s, t, env) {
+        var W = env.W, H = env.H;
+        ctx.fillStyle = env.bg;
+        ctx.fillRect(0, 0, W, H);
+        var cx = W / 2 + Math.sin(t * 0.35) * W * 0.05;
+        var cy = H / 2 + Math.cos(t * 0.28) * H * 0.05;
+        var Rmax = Math.sqrt(W * W + H * H) * 0.62;
+        ctx.globalCompositeOperation = 'lighter';
+        for (var k = 0; k < 7; k++) {
+          var r = ((s.ph[k] + t * 0.16) % 1) * Rmax;
+          if (r < 8) continue;
+          ctx.strokeStyle = rgba(env.pal[k % 4], 0.35 + 0.65 * (1 - r / Rmax));
+          ctx.lineWidth = 2.2;
+          ctx.shadowColor = env.pal[k % 4];
+          ctx.shadowBlur = 16;
+          ctx.beginPath();
+          ctx.arc(cx, cy, r, 0, 6.2832);
+          ctx.stroke();
+          ctx.shadowBlur = 0;
+        }
+        for (var j = 0; j < s.dots.length; j++) {
+          var d = s.dots[j];
+          var a = d.a + t * d.sp;
+          ctx.fillStyle = rgba(env.pal[d.c], 0.85);
+          ctx.beginPath();
+          ctx.arc(cx + Math.cos(a) * d.r * Math.min(W, H) * 0.55, cy + Math.sin(a) * d.r * Math.min(W, H) * 0.425, 2.4, 0, 6.2832);
+          ctx.fill();
+        }
+        ctx.globalCompositeOperation = 'source-over';
+      }
+    },
+
+    kaleido: {
+      init: function (s, env) {
+        s.segs = 8 + 2 * Math.floor(env.rand() * 4);
+        s.off = makeOff(env.W, env.H);
+        s.g = s.off.getContext('2d');
+        s.blobs = [];
+        for (var i = 0; i < 6; i++) s.blobs.push({ a: env.rand() * 6.2832, r: 0.15 + env.rand() * 0.3, sp: 0.2 + env.rand() * 0.5, sz: 0.12 + env.rand() * 0.22, c: env.pal[i % 4] });
+      },
+      draw: function (ctx, s, t, env) {
+        var W = env.W, H = env.H;
+        var g = s.g;
+        g.globalCompositeOperation = 'source-over';
+        g.fillStyle = '#050308';
+        g.fillRect(0, 0, W, H);
+        g.globalCompositeOperation = 'lighter';
+        var cx = W / 2, cy = H / 2;
+        for (var i = 0; i < s.blobs.length; i++) {
+          var b = s.blobs[i];
+          var x = cx + Math.cos(b.a + t * b.sp) * b.r * W;
+          var y = cy + Math.sin(b.a * 1.3 + t * b.sp * 0.8) * b.r * H;
+          var rr = b.sz * Math.min(W, H) * (0.8 + 0.2 * Math.sin(t * 1.7 + b.a));
+          var gr = g.createRadialGradient(x, y, 0, x, y, rr);
+          gr.addColorStop(0, rgba(b.c, 0.85));
+          gr.addColorStop(1, rgba(b.c, 0));
+          g.fillStyle = gr;
+          g.fillRect(x - rr, y - rr, rr * 2, rr * 2);
+        }
+        ctx.fillStyle = env.bg;
+        ctx.fillRect(0, 0, W, H);
+        var Rmax = Math.sqrt(W * W + H * H) / 2;
+        for (var k = 0; k < s.segs; k++) {
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(k * 6.2832 / s.segs);
+          if (k % 2) ctx.scale(1, -1);
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.arc(0, 0, Rmax, 0, 6.2832 / s.segs);
+          ctx.closePath();
+          ctx.clip();
+          ctx.drawImage(s.off, -cx, -cy);
+          ctx.restore();
+        }
+      }
+    }
+  };
+
+  /* ================= looks & motions ================= */
+  var LOOKS = {
+    cinematic: { suffix: ', cinematic lighting, film still, dramatic composition, 35mm', letterbox: true,  grain: 0.5,  leak: 0.25, dust: 0.6 },
+    dreamy:    { suffix: ', dreamy soft focus, ethereal glow, pastel colors, magical',     letterbox: false, grain: 0.25, leak: 0.65, dust: 1.0 },
+    energetic: { suffix: ', vibrant saturated colors, dynamic angle, high energy',          letterbox: false, grain: 0.4,  leak: 0.45, dust: 0.8 },
+    minimal:   { suffix: ', clean minimal composition, soft studio light, elegant',         letterbox: false, grain: 0.15, leak: 0.1,  dust: 0.25 },
+    anime:     { suffix: ', anime style, detailed illustration, studio quality',            letterbox: true,  grain: 0.3,  leak: 0.3,  dust: 0.7 },
+    photoreal: { suffix: ', photorealistic, sharp focus, natural light, high detail',       letterbox: false, grain: 0.35, leak: 0.15, dust: 0.4 }
+  };
+  var MODE_PROMPTS = {
+    cinematic: ['wide establishing shot', 'close-up detail shot', 'aerial view'],
+    dreamy: ['floating dreamlike scene', 'soft glowing scene', 'magical atmosphere scene'],
+    energetic: ['dynamic action shot', 'bold dramatic angle', 'exciting motion scene'],
+    minimal: ['elegant simple scene', 'clean studio scene', 'refined detail scene'],
+    anime: ['beautiful anime scene', 'anime landscape scene', 'anime detail scene'],
+    photoreal: ['professional photo', 'detailed close-up photo', 'scenic wide photo']
+  };
+
+  function drawCover(ctx, img, W, H, zoom, panX, panY) {
+    var iw = img.width, ih = img.height;
+    if (!iw || !ih) return;
+    var ir = iw / ih, cr = W / H, dw, dh;
+    if (ir > cr) { dh = H * zoom; dw = dh * ir; }
+    else { dw = W * zoom; dh = dw / ir; }
+    ctx.drawImage(img, (W - dw) / 2 + panX, (H - dh) / 2 + panY, dw, dh);
+  }
+
+  function sceneMotion(motion, u, i, seedN, W, H) {
+    var m = motion;
+    if (m === 'auto') m = ['zoomin', 'zoomout', 'pan', 'drift'][(i + seedN) % 4];
+    var e = easeInOut(u);
+    if (m === 'zoomin') return { zoom: 1.04 + e * 0.13, panX: 0, panY: 0 };
+    if (m === 'zoomout') return { zoom: 1.18 - e * 0.13, panX: 0, panY: 0 };
+    if (m === 'pan') return { zoom: 1.14, panX: (0.5 - e) * W * 0.13, panY: 0 };
+    return { zoom: 1.10, panX: Math.sin((u + i) * 1.9) * W * 0.035, panY: Math.cos((u + i) * 1.4) * H * 0.035 };
+  }
+
+  /* ================= state ================= */
+  var state = {
+    mode: 'abstract', style: 'particles', theme: 'auto',
+    scenes: [], sceneDur: 3.5, motion: 'auto', look: 'cinematic',
+    title: '', seedN: 1,
+    env: null, W: 960, H: 540, vig: null,
+    startT: 0, recording: false, raf: 0,
+    txtType: 'Write a short creative story about'
+  };
+
+  function buildVignette(W, H) {
+    var c = makeOff(W, H);
+    var g = c.getContext('2d');
+    var gr = g.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.3, W / 2, H / 2, Math.max(W, H) * 0.75);
+    gr.addColorStop(0, 'rgba(0,0,0,0)');
+    gr.addColorStop(1, 'rgba(0,0,0,0.42)');
+    g.fillStyle = gr;
+    g.fillRect(0, 0, W, H);
+    return c;
+  }
+
+  function sizeFor(aspect) {
+    if (aspect === '9:16') return [540, 960];
+    if (aspect === '1:1') return [640, 640];
+    return [960, 540];
+  }
+
+  function applySize(aspect) {
+    var wh = sizeFor(aspect);
+    var canvas = $('pv-canvas');
+    canvas.width = wh[0];
+    canvas.height = wh[1];
+    state.W = wh[0];
+    state.H = wh[1];
+    state.vig = buildVignette(wh[0], wh[1]);
+  }
+
+  /* ================= timeline drawing ================= */
+  function drawTimelineFrame(ctx, t) {
+    var W = state.W, H = state.H;
+    var scenes = state.scenes;
+    var spd = state.sceneDur;
+    var total = scenes.length * spd;
+    if (!scenes.length) return;
+    if (state.recording) t = Math.min(t, total - 0.001);
+    else t = t % total;
+    var i = Math.floor(t / spd) % scenes.length;
+    var u = (t - Math.floor(t / spd) * spd) / spd;
+    var look = LOOKS[state.look] || LOOKS.cinematic;
+    var fadeLen = Math.min(0.9, spd * 0.3);
+
+    ctx.fillStyle = '#000';
+    ctx.fillRect(0, 0, W, H);
+    var m = sceneMotion(state.motion, u, i, state.seedN, W, H);
+    drawCover(ctx, scenes[i], W, H, m.zoom, m.panX, m.panY);
+
+    var fadeStart = 1 - fadeLen / spd;
+    if (u > fadeStart && scenes.length > 1) {
+      var k = (u - fadeStart) / (1 - fadeStart);
+      var ni = (i + 1) % scenes.length;
+      var m2 = sceneMotion(state.motion, (k * fadeLen) / spd, ni, state.seedN, W, H);
+      ctx.globalAlpha = easeInOut(k);
+      drawCover(ctx, scenes[ni], W, H, m2.zoom, m2.panX, m2.panY);
+      ctx.globalAlpha = 1;
+    }
+
+    if (look.dust > 0) {
+      ctx.globalCompositeOperation = 'lighter';
+      for (var d = 0; d < 36; d++) {
+        var dx = (h01('dx', d) + t * 0.012 * (0.4 + h01('dv', d))) % 1;
+        var dy = (h01('dy', d) - t * 0.02 * (0.4 + h01('dv', d)) + 2) % 1;
+        var al = look.dust * (0.12 + 0.2 * Math.sin(t * 1.6 + d));
+        if (al > 0) {
+          ctx.fillStyle = 'rgba(255,244,224,' + al.toFixed(3) + ')';
+          ctx.beginPath();
+          ctx.arc(dx * W, dy * H, 1.2 + h01('ds', d) * 2.6, 0, 6.2832);
+          ctx.fill();
+        }
+      }
+      ctx.globalCompositeOperation = 'source-over';
+    }
+    if (look.leak > 0) {
+      ctx.globalCompositeOperation = 'lighter';
+      var lx = W * (0.2 + 0.6 * (0.5 + 0.5 * Math.sin(t * 0.35)));
+      var ly = H * (0.15 + 0.5 * (0.5 + 0.5 * Math.cos(t * 0.27)));
+      var lg = ctx.createRadialGradient(lx, ly, 0, lx, ly, Math.max(W, H) * 0.7);
+      lg.addColorStop(0, 'rgba(255,170,90,' + (0.16 * look.leak).toFixed(3) + ')');
+      lg.addColorStop(1, 'rgba(255,170,90,0)');
+      ctx.fillStyle = lg;
+      ctx.fillRect(0, 0, W, H);
+      ctx.globalCompositeOperation = 'source-over';
+    }
+    if (look.grain > 0) {
+      if (!state.grainTile) {
+        var gt = makeOff(96, 96);
+        var gg = gt.getContext('2d');
+        var gid = gg.createImageData(96, 96);
+        for (var gi = 0; gi < gid.data.length; gi += 4) {
+          var gv = Math.floor(Math.random() * 255);
+          gid.data[gi] = gv; gid.data[gi + 1] = gv; gid.data[gi + 2] = gv; gid.data[gi + 3] = 255;
+        }
+        gg.putImageData(gid, 0, 0);
+        state.grainTile = gt;
+      }
+      ctx.globalAlpha = 0.05 * look.grain;
+      ctx.fillStyle = ctx.createPattern(state.grainTile, 'repeat');
+      ctx.fillRect(0, 0, W, H);
+      ctx.globalAlpha = 1;
+    }
+    if (look.letterbox) {
+      var bar = Math.round(H * 0.065);
+      ctx.fillStyle = '#000';
+      ctx.fillRect(0, 0, W, bar);
+      ctx.fillRect(0, H - bar, W, bar);
+    }
+    if (state.vig) ctx.drawImage(state.vig, 0, 0);
+    if (state.title) {
+      var fade = Math.min(1, t / 0.8) * (t > total - 1.0 ? Math.max(0, (total - t) / 0.8) : 1);
+      if (fade > 0.01) {
+        var size = Math.round(H / 18);
+        ctx.font = 'bold ' + size + 'px Arial';
+        while (size > 12 && ctx.measureText(state.title).width > W * 0.84) {
+          size *= 0.92;
+          ctx.font = 'bold ' + size + 'px Arial';
+        }
+        ctx.textAlign = 'center';
+        ctx.shadowColor = 'rgba(0,0,0,0.85)';
+        ctx.shadowBlur = 18;
+        ctx.fillStyle = 'rgba(255,255,255,' + (0.95 * fade).toFixed(3) + ')';
+        ctx.fillText(state.title, W / 2, H * 0.88);
+        ctx.shadowBlur = 0;
+        ctx.textAlign = 'left';
+      }
+    }
+  }
+
+  function drawAbstractFrame(ctx, t) {
+    var env = state.env;
+    if (!env) return;
+    env.impl.draw(ctx, env.s, t, env);
+    if (env.vig) ctx.drawImage(env.vig, 0, 0);
+    if (env.title) {
+      var fade = Math.min(1, t / 0.8) * (t > env.dur - 0.9 ? Math.max(0, (env.dur - t) / 0.75) : 1);
+      if (fade > 0.01) {
+        var size = Math.round(env.H / 20);
+        ctx.font = 'bold ' + size + 'px Arial';
+        while (size > 12 && ctx.measureText(env.title).width > env.W * 0.84) {
+          size *= 0.92;
+          ctx.font = 'bold ' + size + 'px Arial';
+        }
+        ctx.textAlign = 'center';
+        ctx.shadowColor = 'rgba(0,0,0,0.8)';
+        ctx.shadowBlur = 16;
+        ctx.fillStyle = 'rgba(255,255,255,' + (0.95 * fade).toFixed(3) + ')';
+        ctx.fillText(env.title, env.W / 2, env.H * 0.86);
+        ctx.shadowBlur = 0;
+        ctx.textAlign = 'left';
+      }
+    }
+  }
+
+  function drawFrame(t) {
+    var ctx = $('pv-canvas').getContext('2d');
+    if (state.mode === 'timeline') drawTimelineFrame(ctx, t);
+    else drawAbstractFrame(ctx, t);
+  }
+
+  function currentDuration() {
+    if (state.mode === 'timeline') return Math.max(1, state.scenes.length * state.sceneDur);
+    return state.env ? state.env.dur : 8;
+  }
+
+  function loop() {
+    var dur = currentDuration();
+    var now = performance.now();
+    var t = (now - state.startT) / 1000;
+    if (state.recording) {
+      t = Math.min(t, dur);
+    } else if (t >= dur) {
+      if (state.mode === 'abstract' && state.env) state.env.impl.init(state.env.s, state.env);
+      state.startT = now;
+      t = 0;
+    }
+    drawFrame(t);
+    state.raf = requestAnimationFrame(loop);
+  }
+
+  /* ================= plugin bridges ================= */
+  function normalizeToCanvas(res) {
+    return new Promise(function (resolve, reject) {
+      function fromImg(img) {
+        var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+        if (!w || !h) return reject(new Error('AI ছবি খালি'));
+        var c = makeOff(w, h);
+        c.getContext('2d').drawImage(img, 0, 0);
+        resolve(c);
+      }
+      try {
+        if (!res) return reject(new Error('ফলাফল খালি'));
+        if (res.getContext && res.width) return resolve(res);
+        if (res.canvas && res.canvas.getContext) return resolve(res.canvas);
+        if (res.tagName === 'IMG') return fromImg(res);
+        if (res.image && res.image.getContext && res.image.width) return resolve(res.image);
+        if (res.image && res.image.tagName === 'IMG') return fromImg(res.image);
+        var url = null;
+        if (typeof res === 'string') {
+          var m = res.match(/data:image\/[^\s"')]+/);
+          url = m ? m[0] : (/^(data|https?):/.test(res.trim()) ? res.trim() : null);
+        } else {
+          url = res.dataURL || res.dataUrl || res.url || res.src || null;
+          if (!url && typeof res.toString === 'function') {
+            var st = res.toString();
+            if (st !== '[object Object]') {
+              var m2 = st.match(/data:image\/[^\s"')]+/);
+              if (m2) url = m2[0];
+            }
+          }
+        }
+        if (!url) {
+          var keys = res && typeof res === 'object' ? Object.keys(res).join(',') : typeof res;
+          return reject(new Error('ফলাফল বুঝতে পারলাম না (' + keys + ')'));
+        }
+        var img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = function () { fromImg(img); };
+        img.onerror = function () { reject(new Error('ছবি লোড করা গেল না')); };
+        img.src = url;
+      } catch (e) {
+        reject(e);
+      }
+    });
+  }
+
+  function aiImage(prompt, seed, aspect) {
+    if (typeof image !== 'function') {
+      return Promise.reject(new Error('code panel-এ "image = {import:text-to-image-plugin}" নেই'));
+    }
+    var opts = { prompt: prompt, seed: seed };
+    opts.resolution = aspect === '9:16' ? '512x768' : (aspect === '1:1' ? '512x512' : '768x512');
+    return Promise.resolve(image(opts)).then(normalizeToCanvas);
+  }
+
+  function fileToCanvas(file) {
+    return new Promise(function (resolve, reject) {
+      var fr = new FileReader();
+      fr.onload = function () {
+        var img = new Image();
+        img.onload = function () {
+          var c = makeOff(img.naturalWidth, img.naturalHeight);
+          c.getContext('2d').drawImage(img, 0, 0);
+          c.dataURL = fr.result;
+          resolve(c);
+        };
+        img.onerror = function () { reject(new Error('ছবি পড়া গেল না')); };
+        img.src = fr.result;
+      };
+      fr.onerror = function () { reject(new Error('ফাইল পড়া গেল না')); };
+      fr.readAsDataURL(file);
+    });
+  }
+
+  function status(id, msg) { $(id).textContent = msg; }
+  function showError(id, msg) {
+    var el = $(id);
+    el.textContent = msg;
+    el.classList.remove('pv-hidden');
+  }
+  function clearError(id) {
+    $(id).classList.add('pv-hidden');
+    $(id).textContent = '';
+  }
+
+  /* ================= generate: timeline ================= */
+  function generateTimeline() {
+    clearError('pv-error');
+    var prompt = ($('pv-prompt').value || '').trim();
+    var photoFile = $('pv-photo').files && $('pv-photo').files[0];
+    if (!prompt && !photoFile) {
+      showError('pv-error', 'একটা প্রম্পট লিখুন অথবা একটা ছবি আপলোড করুন।');
+      return Promise.resolve();
+    }
+    state.mode = 'timeline';
+    state.look = $('pv-look').value;
+    state.motion = $('pv-motion').value;
+    state.sceneDur = parseFloat($('pv-secs').value);
+    state.title = ($('pv-title').value || '').trim().slice(0, 60);
+    state.seedN = hInt(prompt, Date.now() % 100000) % 100;
+    applySize($('pv-aspect').value);
+
+    var nKeys = parseInt($('pv-keys').value, 10);
+    var aspect = $('pv-aspect').value;
+    $('pv-go').disabled = true;
+    status('pv-status', 'শুরু হচ্ছে...');
+
+    var work = Promise.resolve([]);
+    if (photoFile) {
+      status('pv-status', 'আপনার ছবি লোড হচ্ছে...');
+      work = fileToCanvas(photoFile).then(function (c) { return [c]; });
+    }
+
+    return work.then(function (scenes) {
+      if (!prompt) {
+        state.scenes = scenes;
+        finishTimeline();
+        return;
+      }
+      var look = LOOKS[state.look] || LOOKS.cinematic;
+      var variants = MODE_PROMPTS[state.look] || MODE_PROMPTS.cinematic;
+      var chain = Promise.resolve(scenes);
+      var need = photoFile ? Math.max(0, nKeys - 1) : nKeys;
+      for (var k = 0; k < need; k++) {
+        (function (k) {
+          chain = chain.then(function (acc) {
+            status('pv-status', 'AI কীফ্রেম ' + (k + 1) + '/' + need + ' তৈরি হচ্ছে... (১০-৪০ সেকেন্ড)');
+            var kp = prompt + ', ' + variants[k % variants.length] + look.suffix;
+            return aiImage(kp, (hInt(prompt, k) % 100000), aspect).then(function (c) {
+              acc.push(c);
+              return acc;
+            });
+          });
+        })(k);
+      }
+      return chain.then(function (acc) {
+        state.scenes = acc;
+        finishTimeline();
+      });
+    }).catch(function (e) {
+      $('pv-go').disabled = false;
+      status('pv-status', '');
+      showError('pv-error', 'সমস্যা: ' + (e && e.message ? e.message : e) + ' — code panel-এ সব প্লাগিন ইমপোর্ট আছে কিনা দেখুন।');
+    });
+  }
+
+  function finishTimeline() {
+    $('pv-go').disabled = false;
+    state.startT = performance.now();
+    var total = state.scenes.length * state.sceneDur;
+    $('pv-info').textContent = state.scenes.length + ' scene · ' + state.look + ' · ' + state.W + '×' + state.H + ' · ' + total.toFixed(1) + 's';
+    status('pv-status', 'তৈরি ✓ ডাউনলোড করতে ⬇ download চাপুন');
+  }
+
+  function generateAbstract() {
+    state.mode = 'abstract';
+    var prompt = ($('pv-prompt2').value || 'dream beyond the stars').trim().slice(0, 120) || 'dream beyond the stars';
+    var seedEl = $('pv-seed').value;
+    var seed = seedEl === '' ? (hInt(prompt) & 0xFFFF) : (parseInt(seedEl, 10) & 0xFFFF);
+    $('pv-seed').value = seed;
+    applySize($('pv-aspect2').value);
+    var palName = themeFromPrompt(prompt, state.theme);
+    var env = {
+      W: state.W, H: state.H, pal: THEMES[palName], rand: mulberry32(seed * 7919 + 1),
+      prompt: prompt, seed: seed, dur: parseInt($('pv-dur').value, 10),
+      title: ($('pv-title').value || '').trim().slice(0, 60), bg: 'rgb(8,6,16)'
+    };
+    env.ctx = $('pv-canvas').getContext('2d');
+    env.vig = state.vig;
+    env.impl = IMPL[state.style] || IMPL.particles;
+    env.s = {};
+    env.impl.init(env.s, env);
+    state.env = env;
+    state.startT = performance.now();
+    $('pv-info').textContent = state.style + ' · ' + palName + ' · ' + env.W + '×' + env.H + ' · ' + env.dur + 's';
+    status('pv-status', 'প্রিভিউ চলছে ✓');
+  }
+
+  /* ================= generate: AI image tab ================= */
+  function generateAIImage() {
+    clearError('pv-img-error');
+    var prompt = ($('pv-img-prompt').value || '').trim();
+    if (!prompt) { showError('pv-img-error', 'একটা প্রম্পট লিখুন।'); return; }
+    var style = $('pv-img-style').value;
+    var full = style ? prompt + ', ' + style : prompt;
+    var seedEl = $('pv-img-seed').value;
+    var seed = seedEl === '' ? (Math.floor(Math.random() * 100000)) : (parseInt(seedEl, 10) || 1);
+    $('pv-img-seed').value = seed;
+    var neg = ($('pv-img-neg').value || '').trim();
+    $('pv-img-go').disabled = true;
+    status('pv-img-status', 'AI ছবি তৈরি হচ্ছে... (১০-৪০ সেকেন্ড)');
+
+    if (typeof image !== 'function') {
+      $('pv-img-go').disabled = false;
+      showError('pv-img-error', 'code panel-এ "image = {import:text-to-image-plugin}" নেই।');
+      return;
+    }
+    var opts = { prompt: full, seed: seed, resolution: $('pv-img-size').value };
+    if (neg) opts.negativePrompt = neg;
+    Promise.resolve(image(opts)).then(normalizeToCanvas).then(function (c) {
+      $('pv-img-go').disabled = false;
+      var url = c.toDataURL('image/png');
+      var out = $('pv-img-out');
+      out.src = url;
+      out.classList.remove('pv-hidden');
+      var dl = $('pv-img-dl');
+      dl.href = url;
+      dl.classList.remove('pv-hidden');
+      status('pv-img-status', 'তৈরি ✓ ' + c.width + '×' + c.height);
+    }).catch(function (e) {
+      $('pv-img-go').disabled = false;
+      showError('pv-img-error', 'সমস্যা: ' + (e && e.message ? e.message : e));
+    });
+  }
+
+  /* ================= generate: AI text tab ================= */
+  function generateAIText() {
+    clearError('pv-txt-error');
+    var topic = ($('pv-txt-instr').value || '').trim();
+    if (!topic) { showError('pv-txt-error', 'একটা টপিক লিখুন।'); return; }
+    if (typeof ai !== 'function') {
+      showError('pv-txt-error', 'code panel-এ "ai = {import:ai-text-plugin}" নেই।');
+      return;
+    }
+    $('pv-txt-go').disabled = true;
+    status('pv-txt-status', 'AI লিখছে... (৫-২০ সেকেন্ড)');
+    var instruction = state.txtType + ' ' + topic + '.';
+    var opts = { instruction: instruction };
+    var start = ($('pv-txt-start').value || '').trim();
+    if (start) opts.startWith = start;
+    Promise.resolve(ai(opts)).then(function (res) {
+      $('pv-txt-go').disabled = false;
+      var text = '';
+      if (typeof res === 'string') text = res;
+      else if (res && typeof res.text === 'string') text = res.text;
+      else if (res && res.completion) text = String(res.completion);
+      else if (res) text = String(res.text || res.toString && res.toString() || '');
+      if (!text || text === '[object Object]') text = '(ফলাফল পাওয়া যায়নি)';
+      $('pv-txt-out').textContent = text;
+      status('pv-txt-status', 'তৈরি ✓ (' + text.length + ' অক্ষর)');
+    }).catch(function (e) {
+      $('pv-txt-go').disabled = false;
+      showError('pv-txt-error', 'সমস্যা: ' + (e && e.message ? e.message : e));
+    });
+  }
+
+  /* ================= voice & music ================= */
+  function speakText() {
+    var text = ($('pv-tts-text').value || '').trim();
+    if (!text) return;
+    function fallback() {
+      try {
+        var u = new SpeechSynthesisUtterance(text);
+        window.speechSynthesis.speak(u);
+        status('pv-tts-status', 'ব্রাউজারের গলে বলছে...');
+      } catch (e) {
+        status('pv-tts-status', 'এই ব্রাউজারে ভয়েস সাপোর্ট নেই।');
+      }
+    }
+    if (typeof speak !== 'function') { fallback(); return; }
+    status('pv-tts-status', 'তৈরি হচ্ছে...');
+    Promise.resolve(speak({ text: text })).then(function (res) {
+      var box = $('pv-tts-out');
+      box.innerHTML = '';
+      if (res && res.tagName === 'AUDIO') {
+        res.controls = true;
+        box.appendChild(res);
+        status('pv-tts-status', 'তৈরি ✓');
+      } else if (typeof res === 'string' && res.indexOf('data:audio') === 0) {
+        var a = document.createElement('audio');
+        a.controls = true;
+        a.src = res;
+        box.appendChild(a);
+        status('pv-tts-status', 'তৈরি ✓');
+      } else {
+        fallback();
+      }
+    }).catch(fallback);
+  }
+
+  function encodeWav(buf) {
+    var n = buf.length, ch = buf.numberOfChannels, sr = buf.sampleRate;
+    var bytes = 44 + n * ch * 2;
+    var ab = new ArrayBuffer(bytes);
+    var dv = new DataView(ab);
+    var p = 0;
+    function wstr(s) { for (var i = 0; i < s.length; i++) dv.setUint8(p++, s.charCodeAt(i)); }
+    function w32(v) { dv.setUint32(p, v, true); p += 4; }
+    function w16(v) { dv.setUint16(p, v, true); p += 2; }
+    wstr('RIFF'); w32(bytes - 8); wstr('WAVE'); wstr('fmt '); w32(16);
+    w16(1); w16(ch); w32(sr); w32(sr * ch * 2); w16(ch * 2); w16(16);
+    wstr('data'); w32(n * ch * 2);
+    for (var i = 0; i < n; i++) {
+      for (var c = 0; c < ch; c++) {
+        var v = Math.max(-1, Math.min(1, buf.getChannelData(c)[i]));
+        dv.setInt16(p, v < 0 ? v * 32768 : v * 32767, true);
+        p += 2;
+      }
+    }
+    return new Blob([ab], { type: 'audio/wav' });
+  }
+
+  function renderMusic() {
+    clearError('pv-mus-error');
+    var OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+    if (!OAC) { showError('pv-mus-error', 'এই ব্রাউজারে OfflineAudio সাপোর্ট নেই।'); return; }
+    var mood = $('pv-mus-mood').value;
+    var dur = parseFloat($('pv-mus-dur').value);
+    var seedEl = $('pv-mus-seed').value;
+    var seed = seedEl === '' ? Math.floor(Math.random() * 100000) : (parseInt(seedEl, 10) || 1);
+    $('pv-mus-seed').value = seed;
+    status('pv-mus-status', 'মিউজিক তৈরি হচ্ছে...');
+    $('pv-mus-go').disabled = true;
+
+    var sr = 44100;
+    var ac = new OAC(2, Math.ceil(sr * dur), sr);
+    var rand = mulberry32(seed);
+    var SCALES = { calm: [0, 2, 4, 7, 9], epic: [0, 2, 5, 7, 10], dark: [0, 3, 5, 7, 10], upbeat: [0, 2, 4, 7, 9] };
+    var ROOT = { calm: 220, epic: 110, dark: 110, upbeat: 261.6 };
+    var scale = SCALES[mood] || SCALES.calm;
+    var root = ROOT[mood] || 220;
+    var beat = mood === 'upbeat' ? 0.28 : (mood === 'epic' ? 0.42 : 0.6);
+
+    function note(t, f, d, g, type) {
+      var o = ac.createOscillator();
+      o.type = type;
+      o.frequency.value = f;
+      var gn = ac.createGain();
+      gn.gain.setValueAtTime(0, t);
+      gn.gain.linearRampToValueAtTime(g, t + 0.02);
+      gn.gain.exponentialRampToValueAtTime(0.001, t + d);
+      o.connect(gn);
+      gn.connect(ac.destination);
+      o.start(t);
+      o.stop(t + d + 0.05);
+    }
+
+    for (var t = 0; t < dur; t += 2) {
+      var d0 = Math.floor(rand() * scale.length);
+      for (var kk = 0; kk < 3; kk++) {
+        var idx = d0 + kk * 2;
+        var semis = scale[idx % scale.length] + 12 * Math.floor(idx / scale.length);
+        note(t, root * Math.pow(2, semis / 12), 2.2, 0.055, 'triangle');
+      }
+    }
+    for (var t2 = 0; t2 < dur; t2 += beat) {
+      if (rand() < 0.72) {
+        var semis2 = scale[Math.floor(rand() * scale.length)] + (rand() < 0.3 ? 12 : 0);
+        note(t2, root * 2 * Math.pow(2, semis2 / 12), beat * 1.6, 0.11, mood === 'dark' ? 'sawtooth' : 'sine');
+      }
+    }
+    for (var t3 = 0; t3 < dur; t3 += beat * 4) {
+      note(t3, root / 2, beat * 3, 0.15, 'sine');
+    }
+
+    ac.startRendering().then(function (buf) {
+      $('pv-mus-go').disabled = false;
+      var blob = encodeWav(buf);
+      var url = URL.createObjectURL(blob);
+      var box = $('pv-mus-out');
+      box.innerHTML = '';
+      var a = document.createElement('audio');
+      a.controls = true;
+      a.src = url;
+      box.appendChild(a);
+      var dl = document.createElement('a');
+      dl.className = 'pv-btn pv-dl';
+      dl.href = url;
+      dl.download = 'music-' + mood + '-' + seed + '.wav';
+      dl.textContent = '⬇ download .wav';
+      box.appendChild(dl);
+      status('pv-mus-status', 'তৈরি ✓ ' + (blob.size / 1024).toFixed(0) + ' KB');
+    }).catch(function (e) {
+      $('pv-mus-go').disabled = false;
+      showError('pv-mus-error', 'সমস্যা: ' + (e && e.message ? e.message : e));
+    });
+  }
+
+  /* ================= pattern maker ================= */
+  function generatePattern() {
+    clearError('pv-pat-error');
+    var url = ($('pv-pat-url').value || '').trim();
+    if (!url) { showError('pv-pat-error', 'একটা ছবির URL দিন (imgur সরাসরি লিংক)।'); return; }
+    if (typeof patternMaker !== 'function') {
+      showError('pv-pat-error', 'code panel-এ "patternMaker = {import:pattern-maker-plugin}" নেই।');
+      return;
+    }
+    $('pv-pat-go').disabled = true;
+    status('pv-pat-status', 'প্যাটার্ন তৈরি হচ্ছে...');
+    var size = parseInt($('pv-pat-size').value, 10);
+    var opts = {
+      inputImage: url,
+      settings: {
+        width: size,
+        height: size,
+        n: parseInt($('pv-pat-n').value, 10),
+        symmetry: parseInt($('pv-pat-sym').value, 10)
+      }
+    };
+    Promise.resolve(patternMaker(opts)).then(normalizeToCanvas).then(function (c) {
+      $('pv-pat-go').disabled = false;
+      var dataURL = c.toDataURL('image/png');
+      var out = $('pv-pat-out');
+      out.src = dataURL;
+      out.classList.remove('pv-hidden');
+      var dl = $('pv-pat-dl');
+      dl.href = dataURL;
+      dl.classList.remove('pv-hidden');
+      status('pv-pat-status', 'তৈরি ✓');
+    }).catch(function (e) {
+      $('pv-pat-go').disabled = false;
+      showError('pv-pat-error', 'সমস্যা: ' + (e && e.message ? e.message : e) + ' — imgur সরাসরি লিংক (.png/.jpg) ব্যবহার করেছেন তো?');
+    });
+  }
+
+  /* ================= embed tool ================= */
+  function embedGenerator() {
+    var name = ($('pv-embed-name').value || '').trim();
+    if (!name) return;
+    if (typeof embed !== 'function') {
+      status('pv-embed-status', 'code panel-এ "embed = {import:embed-generator-plugin}" নেই।');
+      return;
+    }
+    status('pv-embed-status', 'লোড হচ্ছে...');
+    var box = $('pv-embed-out');
+    Promise.resolve(embed(name)).then(function (r) {
+      box.innerHTML = '';
+      if (!r) throw new Error('ফলাফল খালি');
+      if (r.nodeType) box.appendChild(r);
+      else box.innerHTML = String(r);
+      status('pv-embed-status', 'লোড হয়েছে ✓');
+    }).catch(function (e) {
+      status('pv-embed-status', 'সমস্যা: ' + (e && e.message ? e.message : e));
+    });
+  }
+
+  /* ================= recording ================= */
+  function pickMime() {
+    var list = ['video/mp4;codecs=avc1.42E01E', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
+    if (!window.MediaRecorder) return '';
+    for (var i = 0; i < list.length; i++) if (MediaRecorder.isTypeSupported(list[i])) return list[i];
+    return '';
+  }
+
+  function slug(s) {
+    return (s || 'video').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'video';
+  }
+
+  function scheduleAudio(ac, dest, dur) {
+    var t0 = ac.currentTime;
+    var master = ac.createGain();
+    master.gain.setValueAtTime(0.0001, t0);
+    master.gain.linearRampToValueAtTime(0.32, t0 + 0.7);
+    master.gain.setValueAtTime(0.32, t0 + Math.max(0.8, dur - 1.2));
+    master.gain.linearRampToValueAtTime(0.0001, t0 + dur);
+    master.connect(dest);
+    function mk(type, freq, gain, detune) {
+      var o = ac.createOscillator();
+      o.type = type; o.frequency.value = freq;
+      if (detune) o.detune.value = detune;
+      var g = ac.createGain();
+      g.gain.value = gain;
+      o.connect(g); g.connect(master);
+      o.start(t0); o.stop(t0 + dur + 0.25);
+    }
+    mk('sine', 55, 0.5); mk('sine', 82.4, 0.16);
+    mk('triangle', 110, 0.09, -4); mk('triangle', 164.8, 0.075, 3);
+    mk('triangle', 220, 0.06, -2); mk('triangle', 329.6, 0.045, 5);
+    mk('sine', 880, 0.012); mk('sine', 1318.5, 0.009);
+  }
+
+  function record() {
+    if (state.recording) return;
+    var canvas = $('pv-canvas');
+    if (!window.MediaRecorder || !canvas.captureStream) {
+      status('pv-status', 'এই ব্রাউজারে রেকর্ডিং সাপোর্ট নেই — Chrome/Firefox ব্যবহার করুন।');
+      return;
+    }
+    var mime = pickMime();
+    if (!mime) { status('pv-status', 'MediaRecorder সাপোর্ট নেই।'); return; }
+    state.recording = true;
+    $('pv-dl').disabled = true;
+    var dur = currentDuration();
+    var stream;
+    try {
+      stream = canvas.captureStream(30);
+    } catch (e) {
+      state.recording = false;
+      $('pv-dl').disabled = false;
+      status('pv-status', 'এই ছবি দিয়ে রেকর্ড করা যাচ্ছে না (CORS)। অন্য ছবি/প্রম্পট দিয়ে চেষ্টা করুন।');
+      return;
+    }
+    var ac = null;
+    if ($('pv-audio').checked && (window.AudioContext || window.webkitAudioContext)) {
+      try {
+        ac = new (window.AudioContext || window.webkitAudioContext)();
+        ac.resume();
+        var dest = ac.createMediaStreamDestination();
+        scheduleAudio(ac, dest, dur);
+        var tracks = dest.stream.getAudioTracks();
+        for (var i = 0; i < tracks.length; i++) stream.addTrack(tracks[i]);
+      } catch (e) { ac = null; }
+    }
+    var rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 6000000 });
+    var chunks = [];
+    rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
+    rec.onstop = function () {
+      if (ac) { try { setTimeout(function () { ac.close(); }, 600); } catch (e) {} }
+      var ext = mime.indexOf('mp4') >= 0 ? 'mp4' : 'webm';
+      var blob = new Blob(chunks, { type: mime });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = slug(state.title || 'video') + '.' + ext;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      status('pv-status', 'done ✓ ' + (blob.size / 1e6).toFixed(1) + ' MB সেভ হয়েছে (' + ext + ')');
+      state.recording = false;
+      $('pv-dl').disabled = false;
+    };
+    rec.start();
+    state.startT = performance.now();
+    status('pv-status', 'recording... ' + dur.toFixed(1) + 's');
+    setTimeout(function () { try { rec.stop(); } catch (e) {} }, (dur + 0.4) * 1000);
+  }
+
+  /* ================= UI wiring ================= */
+  function chipGroup(container, items, current, onPick) {
+    container.innerHTML = '';
+    items.forEach(function (it) {
+      var b = document.createElement('button');
+      b.className = 'pv-chip' + (it[0] === current ? ' pv-on' : '');
+      b.textContent = it[1];
+      b.onclick = function () {
+        var all = container.querySelectorAll('.pv-chip');
+        for (var i = 0; i < all.length; i++) all[i].className = 'pv-chip';
+        b.className = 'pv-chip pv-on';
+        onPick(it[0]);
+      };
+      container.appendChild(b);
+    });
+  }
+
+  function boot() {
+    // tabs
+    var tabs = $('pv-tabs').querySelectorAll('.pv-tab');
+    for (var i = 0; i < tabs.length; i++) {
+      tabs[i].onclick = function () {
+        for (var j = 0; j < tabs.length; j++) {
+          tabs[j].className = 'pv-tab';
+          $(tabs[j].getAttribute('data-pane')).classList.add('pv-hidden');
+        }
+        this.className = 'pv-tab pv-on';
+        $(this.getAttribute('data-pane')).classList.remove('pv-hidden');
+      };
+    }
+
+    // abstract chips
+    var styleItems = [];
+    for (var k in STYLES) styleItems.push([k, STYLES[k]]);
+    chipGroup($('pv-styles'), styleItems, state.style, function (v) { state.style = v; generateAbstract(); });
+    var themeItems = [['auto', 'auto ✨']];
+    for (var th in THEMES) themeItems.push([th, th]);
+    chipGroup($('pv-themes'), themeItems, 'auto', function (v) { state.theme = v; generateAbstract(); });
+
+    // text type chips
+    var typeChips = $('pv-txt-types').querySelectorAll('.pv-chip');
+    for (var tc = 0; tc < typeChips.length; tc++) {
+      typeChips[tc].onclick = function () {
+        for (var j = 0; j < typeChips.length; j++) typeChips[j].className = 'pv-chip';
+        this.className = 'pv-chip pv-on';
+        state.txtType = this.getAttribute('data-val');
+      };
+    }
+
+    $('pv-dur').oninput = function () { $('pv-durval').textContent = this.value; };
+    $('pv-pat-n').oninput = function () { $('pv-pat-n-val').textContent = this.value; };
+    $('pv-pat-sym').oninput = function () { $('pv-pat-sym-val').textContent = this.value; };
+
+    $('pv-dice').onclick = function () { $('pv-seed').value = Math.floor(Math.random() * 65536); generateAbstract(); };
+    $('pv-img-dice').onclick = function () { $('pv-img-seed').value = Math.floor(Math.random() * 100000); };
+    $('pv-mus-dice').onclick = function () { $('pv-mus-seed').value = Math.floor(Math.random() * 100000); };
+
+    $('pv-go').onclick = generateTimeline;
+    $('pv-go2').onclick = generateAbstract;
+    $('pv-img-go').onclick = generateAIImage;
+    $('pv-txt-go').onclick = generateAIText;
+    $('pv-tts-go').onclick = speakText;
+    $('pv-mus-go').onclick = renderMusic;
+    $('pv-pat-go').onclick = generatePattern;
+    $('pv-embed-go').onclick = embedGenerator;
+    $('pv-dl').onclick = record;
+
+    $('pv-txt-copy').onclick = function () {
+      var text = $('pv-txt-out').textContent;
+      try {
+        navigator.clipboard.writeText(text);
+        status('pv-txt-status', 'কপি হয়েছে ✓');
+      } catch (e) { status('pv-txt-status', 'কপি করা গেল না — হাতে সিলেক্ট করুন।'); }
+    };
+    $('pv-txt-dl').onclick = function () {
+      var blob = new Blob([$('pv-txt-out').textContent], { type: 'text/plain' });
+      this.href = URL.createObjectURL(blob);
+    };
+
+    $('pv-photo').onchange = function () {
+      var f = this.files && this.files[0];
+      var prev = $('pv-photo-preview');
+      if (!f) { prev.classList.add('pv-hidden'); $('pv-photo-name').textContent = ''; return; }
+      var fr = new FileReader();
+      fr.onload = function () {
+        prev.src = fr.result;
+        prev.classList.remove('pv-hidden');
+      };
+      fr.readAsDataURL(f);
+      $('pv-photo-name').textContent = f.name + ' ✓';
+    };
+
+    state.mode = 'abstract';
+    applySize('16:9');
+    generateAbstract();
+    status('pv-status', 'রেডি! উপরের ট্যাব থেকে যেকোনো কিছু বানান।');
+    loop();
+  }
+
+  /* debug/testing hook */
+  window.PV3 = {
+    state: state, IMPL: IMPL, THEMES: THEMES, LOOKS: LOOKS,
+    normalizeToCanvas: normalizeToCanvas, drawTimelineFrame: drawTimelineFrame,
+    drawAbstractFrame: drawAbstractFrame, generateAbstract: generateAbstract,
+    generateTimeline: generateTimeline, generateAIImage: generateAIImage,
+    generateAIText: generateAIText, generatePattern: generatePattern,
+    encodeWav: encodeWav, themeFromPrompt: themeFromPrompt,
+    applySize: applySize, drawCover: drawCover, sceneMotion: sceneMotion
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+})();
+</script>
