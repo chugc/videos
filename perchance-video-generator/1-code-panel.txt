@@ -1,0 +1,18 @@
+// ============================================================
+// Prompt Video Generator v3 — CODE PANEL (সব প্লাগিন এখানে)
+// কোনো লাইন মুছবেন না — প্রতিটা ট্যাবের জন্য একটা করে প্লাগিন লাগে।
+// (AI প্লাগিনগুলো ফ্রি — বিনিময়ে লগইন-না-করা দর্শকদের নিচে
+//  perchance একটা বিজ্ঞাপন দেখায়, এটাই তাদের GPU খরচের উৎস।)
+// ============================================================
+
+image = {import:text-to-image-plugin}
+ai = {import:ai-text-plugin}
+speak = {import:text-to-speech-plugin}
+patternMaker = {import:pattern-maker-plugin}
+embed = {import:embed-generator-plugin}
+commentsPlugin = {import:comments-plugin}
+dice = {import:dice-plugin}
+
+commentOptions
+width = 100%
+height = 320
