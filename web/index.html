@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prompt video generator</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <h1>🎬 prompt video generator</h1>
+  <p class="sub">prompt dao &rarr; style pick koro &rarr; video nao. free &middot; no sign-up &middot; 100% procedural magic</p>
+</header>
+
+<main>
+  <section class="card">
+    <label class="lbl" for="prompt">your prompt</label>
+    <textarea id="prompt" rows="2" placeholder="e.g. neon city rain at midnight, cosmic ocean waves, golden desert sunset..."></textarea>
+
+    <label class="lbl">style</label>
+    <div id="styles" class="chips"></div>
+
+    <div class="row">
+      <div>
+        <label class="lbl">theme</label>
+        <div id="themes" class="chips small"></div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label class="lbl">aspect</label>
+        <div id="aspects" class="chips small"></div>
+      </div>
+      <div>
+        <label class="lbl">resolution</label>
+        <div id="res" class="chips small"></div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="grow">
+        <label class="lbl" for="dur">duration &mdash; <span id="durval">8</span>s</label>
+        <input type="range" id="dur" min="3" max="15" step="1" value="8">
+      </div>
+      <div>
+        <label class="lbl" for="seed">seed</label>
+        <div class="seedrow">
+          <input type="number" id="seed" placeholder="random">
+          <button id="dice" class="ghost" title="randomize seed">🎲</button>
+        </div>
+      </div>
+    </div>
+
+    <label class="lbl" for="title">title overlay <span class="dim">(optional)</span></label>
+    <input type="text" id="title" maxlength="80" placeholder="text shown on the video">
+
+    <label class="check"><input type="checkbox" id="audio" checked> generated soundtrack 🎵</label>
+
+    <button id="go" class="primary">⚡ generate video</button>
+
+    <div id="progress" class="hidden">
+      <div class="bar"><div id="fill"></div></div>
+      <div id="status" class="status">queued...</div>
+    </div>
+
+    <div id="error" class="error hidden"></div>
+  </section>
+
+  <section id="result" class="card hidden">
+    <h2>your video</h2>
+    <video id="player" controls loop playsinline></video>
+    <div class="row between">
+      <div id="meta" class="dim"></div>
+      <a id="download" class="primary btn-link" download>⬇ download .mp4</a>
+    </div>
+  </section>
+
+  <section id="gallery-sec" class="card hidden">
+    <h2>recent clips</h2>
+    <div id="gallery" class="gallery"></div>
+  </section>
+</main>
+
+<footer>
+  <p>made like <a href="https://perchance.org" target="_blank" rel="noopener">perchance.org</a> &mdash; every video is generated procedurally from your prompt (seeded noise, particles &amp; light). same prompt + seed = same video.</p>
+</footer>
+<script src="/static/app.js"></script>
+</body>
+</html>
