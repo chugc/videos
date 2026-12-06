@@ -5,90 +5,192 @@
      ================================================================ -->
 
 <style>
-.pv-wrap { font-family: ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif; max-width: 860px; margin: 10px auto; color: #17141f; }
+.pv-wrap {
+  font-family: 'Hind Siliguri', 'Noto Sans Bengali', 'Segoe UI', ui-sans-serif, system-ui, Roboto, sans-serif;
+  max-width: 900px; margin: 12px auto; color: #ede9fb;
+  background:
+    radial-gradient(1100px 500px at 12% -8%, rgba(139,92,246,.28), transparent 60%),
+    radial-gradient(900px 480px at 108% 12%, rgba(34,211,238,.18), transparent 55%),
+    linear-gradient(160deg, #0d0b22 0%, #141033 46%, #0c0a1e 100%);
+  border: 1px solid rgba(255,255,255,.09); border-radius: 26px; padding: 18px;
+  box-shadow: 0 30px 80px rgba(10,6,32,.55);
+}
 .pv-wrap * { box-sizing: border-box; }
-.pv-head { text-align: center; padding: 14px 6px 4px; }
-.pv-head h2 { margin: 0 0 6px; font-size: 27px; letter-spacing: -0.5px; }
-.pv-head p { margin: 0; color: #6b6577; font-size: 14.5px; }
-.pv-card { background: #fff; border: 1.5px solid #e8e4f0; border-radius: 16px; padding: 20px; margin: 14px 0; box-shadow: 0 6px 24px rgba(60,30,120,.06); }
-.pv-lbl { display: block; font-weight: 700; font-size: 12.5px; letter-spacing: .6px; text-transform: uppercase; color: #6b6577; margin: 15px 0 7px; }
+.pv-head { text-align: center; padding: 16px 8px 10px; }
+.pv-head h2 {
+  margin: 0 0 8px; font-size: 30px; letter-spacing: -0.5px; font-weight: 800;
+  background: linear-gradient(92deg, #a78bfa, #22d3ee 55%, #f472b6);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.pv-head .pv-badge {
+  display: inline-block; margin: 2px 4px; padding: 5px 13px; border-radius: 999px;
+  font-size: 12px; font-weight: 700; color: #c4b5fd;
+  background: rgba(139,92,246,.16); border: 1px solid rgba(167,139,250,.35);
+}
+.pv-head p { margin: 8px 0 0; color: #b9b2d9; font-size: 14.5px; }
+.pv-card {
+  background: rgba(255,255,255,.055); border: 1px solid rgba(255,255,255,.10);
+  border-radius: 18px; padding: 20px; margin: 14px 0; backdrop-filter: blur(10px);
+}
+.pv-lbl { display: block; font-weight: 700; font-size: 12.5px; letter-spacing: .7px; text-transform: uppercase; color: #a79ed6; margin: 16px 0 8px; }
 .pv-lbl:first-child { margin-top: 0; }
-.pv-dim { color: #6b6577; font-weight: 400; text-transform: none; letter-spacing: 0; }
+.pv-dim { color: #8d84b8; font-weight: 400; text-transform: none; letter-spacing: 0; }
 .pv-wrap textarea, .pv-wrap input, .pv-wrap select {
-  width: 100%; border: 1.5px solid #e8e4f0; border-radius: 10px; padding: 10px 12px;
-  font-size: 15px; font-family: inherit; background: #fdfcff; resize: vertical;
+  width: 100%; border: 1.5px solid rgba(255,255,255,.13); border-radius: 12px; padding: 11px 13px;
+  font-size: 15px; font-family: inherit; background: rgba(9,7,24,.55); color: #ede9fb; resize: vertical;
 }
+.pv-wrap textarea::placeholder, .pv-wrap input::placeholder { color: #7d75a6; }
 .pv-wrap textarea:focus, .pv-wrap input:focus, .pv-wrap select:focus {
-  outline: none; border-color: #7c3aed; box-shadow: 0 0 0 3px rgba(124,58,237,.13);
+  outline: none; border-color: #8b5cf6; box-shadow: 0 0 0 3px rgba(139,92,246,.22);
 }
-.pv-tabs { display: flex; gap: 8px; margin: 16px 0 0; flex-wrap: wrap; }
+.pv-wrap input[type="range"] {
+  padding: 0; border: none; background: transparent; accent-color: #8b5cf6; height: 26px;
+}
+.pv-wrap input[type="file"] { padding: 8px; font-size: 13.5px; color: #b9b2d9; }
+.pv-wrap select option { background: #141033; color: #ede9fb; }
+.pv-tabs { margin: 18px 0 0; display: flex; flex-direction: column; gap: 10px; }
+.pv-tabgroup {
+  display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+  background: rgba(255,255,255,.045); border: 1px solid rgba(255,255,255,.08);
+  border-radius: 15px; padding: 9px;
+}
+.pv-tablabel {
+  font-size: 11.5px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;
+  color: #8d84b8; padding: 4px 10px 4px 6px; white-space: nowrap;
+}
 .pv-tab {
-  border: 1.5px solid #e8e4f0; background: #fdfcff; border-radius: 12px 12px 0 0;
-  padding: 10px 15px; font-size: 14px; cursor: pointer; font-family: inherit; font-weight: 700;
-  border-bottom: none; color: #6b6577;
+  border: 1.5px solid rgba(255,255,255,.12); background: rgba(255,255,255,.05); border-radius: 11px;
+  padding: 9px 14px; font-size: 13.5px; cursor: pointer; font-family: inherit; font-weight: 700; color: #c9c2e8;
+  transition: all .15s;
 }
-.pv-tab.pv-on { background: #7c3aed; border-color: #7c3aed; color: #fff; }
-.pv-pane { border: 1.5px solid #e8e4f0; border-radius: 0 16px 16px 16px; padding: 20px; background: #fff; }
+.pv-tab:hover { transform: translateY(-2px); border-color: #8b5cf6; color: #fff; }
+.pv-tab.pv-on {
+  background: linear-gradient(135deg, #7c3aed, #a855f7); border-color: transparent; color: #fff;
+  box-shadow: 0 8px 22px rgba(124,58,237,.4);
+}
+.pv-pane {
+  border: 1px solid rgba(255,255,255,.10); border-radius: 18px; padding: 20px;
+  background: rgba(255,255,255,.05); margin-top: 12px; backdrop-filter: blur(10px);
+}
 .pv-pane.pv-hidden { display: none; }
 .pv-chips { display: flex; flex-wrap: wrap; gap: 7px; }
 .pv-chip {
-  border: 1.5px solid #e8e4f0; background: #fdfcff; border-radius: 999px;
-  padding: 7px 13px; font-size: 13.5px; cursor: pointer; font-family: inherit; transition: all .15s;
+  border: 1.5px solid rgba(255,255,255,.13); background: rgba(255,255,255,.05); border-radius: 999px;
+  padding: 7px 13px; font-size: 13.5px; cursor: pointer; font-family: inherit; color: #c9c2e8; transition: all .15s;
 }
-.pv-chip:hover { border-color: #7c3aed; transform: translateY(-1px); }
-.pv-chip.pv-on { background: #7c3aed; border-color: #7c3aed; color: #fff; font-weight: 700; }
+.pv-chip:hover { border-color: #8b5cf6; transform: translateY(-1px); color: #fff; }
+.pv-chip.pv-on {
+  background: linear-gradient(135deg, #7c3aed, #a855f7); border-color: transparent; color: #fff; font-weight: 700;
+}
 .pv-row { display: flex; gap: 18px; flex-wrap: wrap; }
 .pv-row > div { flex: 1; min-width: 150px; }
 .pv-seedrow { display: flex; gap: 7px; }
 .pv-btn {
-  border: none; border-radius: 12px; padding: 13px 22px; font-size: 16px; font-weight: 700;
+  border: none; border-radius: 13px; padding: 13px 22px; font-size: 16px; font-weight: 700;
   cursor: pointer; font-family: inherit; display: inline-block; text-align: center; text-decoration: none;
+  color: #fff; transition: transform .12s, box-shadow .12s;
 }
 .pv-primary {
-  background: linear-gradient(135deg, #7c3aed, #ec4899); color: #fff; width: 100%; margin-top: 18px;
-  box-shadow: 0 8px 20px rgba(124,58,237,.25); transition: transform .12s;
+  background: linear-gradient(135deg, #7c3aed, #ec4899); width: 100%; margin-top: 18px;
+  box-shadow: 0 10px 26px rgba(124,58,237,.38);
 }
-.pv-primary:hover { transform: translateY(-2px); }
+.pv-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(124,58,237,.5); }
 .pv-primary:disabled { opacity: .55; cursor: wait; transform: none; }
-.pv-ghost { background: #f3f0fa; border: 1.5px solid #e8e4f0; padding: 8px 12px; font-size: 15px; }
+.pv-ghost {
+  background: rgba(255,255,255,.07); border: 1.5px solid rgba(255,255,255,.14); padding: 9px 13px; font-size: 14.5px;
+}
+.pv-ghost:hover { border-color: #8b5cf6; transform: translateY(-1px); }
 .pv-check { display: flex; align-items: center; gap: 8px; margin-top: 14px; font-size: 14.5px; cursor: pointer; }
-.pv-check input { width: 17px; height: 17px; accent-color: #7c3aed; }
-.pv-status { margin-top: 11px; font-size: 13px; color: #6b6577; font-family: ui-monospace, Menlo, monospace; min-height: 18px; }
-.pv-error { background: #fff1f2; color: #be123c; border: 1px solid #fecdd3; border-radius: 10px; padding: 10px 13px; font-size: 13.5px; margin-top: 10px; }
-.pv-canvas-box { border-radius: 12px; overflow: hidden; background: #000; }
+.pv-check input { width: 17px; height: 17px; accent-color: #8b5cf6; }
+.pv-status { margin-top: 11px; font-size: 13px; color: #9a91c9; font-family: ui-monospace, Menlo, monospace; min-height: 18px; }
+.pv-error {
+  background: rgba(244,63,94,.14); color: #fda4af; border: 1px solid rgba(244,63,94,.35);
+  border-radius: 11px; padding: 10px 13px; font-size: 13.5px; margin-top: 10px;
+}
+.pv-canvas-box {
+  border-radius: 14px; overflow: hidden; background: #000;
+  border: 1px solid rgba(139,92,246,.35); box-shadow: 0 14px 40px rgba(88,28,180,.28);
+}
 .pv-canvas-box canvas { width: 100%; height: auto; display: block; }
-.pv-foot { text-align: center; color: #6b6577; font-size: 12.5px; padding: 2px 10px 20px; }
+.pv-foot { text-align: center; color: #8d84b8; font-size: 12.5px; padding: 6px 10px 12px; }
 .pv-dlrow { display: flex; gap: 12px; align-items: center; justify-content: space-between; margin-top: 12px; flex-wrap: wrap; }
-.pv-dl { background: #111827; color: #fff; }
+.pv-dl { background: linear-gradient(135deg, #0ea5e9, #22d3ee); color: #06222c; }
+.pv-dl:hover { transform: translateY(-2px); }
 .pv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; margin-top: 12px; }
-.pv-cell { background: #0b1020; border: 1px solid #24304d; border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
-.pv-cell img, .pv-cell video { width: 100%; border-radius: 8px; display: block; background: #000; }
+.pv-cell {
+  background: rgba(8,6,22,.6); border: 1px solid rgba(255,255,255,.10); border-radius: 14px;
+  padding: 10px; display: flex; flex-direction: column; gap: 8px;
+}
+.pv-cell img, .pv-cell video { width: 100%; border-radius: 9px; display: block; background: #000; }
 .pv-cell .pv-btn { text-align: center; text-decoration: none; }
-.pv-vnote { font-size: 12px; color: #9aa4c0; line-height: 1.6; }
+.pv-vnote { font-size: 12px; color: #9a91c9; line-height: 1.6; }
 .pv-thumbrow { display: flex; gap: 12px; align-items: center; margin-top: 8px; }
-.pv-thumb { max-width: 150px; max-height: 90px; border-radius: 8px; border: 1.5px solid #e8e4f0; }
-.pv-note { background: #f5f3ff; border: 1px solid #ddd6fe; border-radius: 10px; padding: 10px 13px; font-size: 13px; color: #5b21b6; margin-top: 12px; }
-.pv-frame { width: 100%; height: 560px; border: 1.5px solid #e8e4f0; border-radius: 12px; background: #0b0b12; }
-.pv-out-img { max-width: 100%; border-radius: 12px; border: 1.5px solid #e8e4f0; margin-top: 12px; }
-.pv-out-box { width: 100%; min-height: 180px; border: 1.5px solid #e8e4f0; border-radius: 12px; padding: 14px; margin-top: 12px; background: #faf9fd; font-size: 15px; white-space: pre-wrap; }
+.pv-thumb { max-width: 150px; max-height: 90px; border-radius: 8px; border: 1.5px solid rgba(255,255,255,.14); }
+.pv-note {
+  background: rgba(139,92,246,.13); border: 1px solid rgba(167,139,250,.30); border-radius: 12px;
+  padding: 11px 14px; font-size: 13px; color: #c4b5fd; margin-top: 12px; line-height: 1.75;
+}
+.pv-frame {
+  width: 100%; height: 560px; border: 1px solid rgba(139,92,246,.3); border-radius: 14px;
+  background: #0b0b12; margin-top: 10px;
+}
+.pv-out-img { max-width: 100%; border-radius: 12px; border: 1px solid rgba(255,255,255,.12); margin-top: 12px; }
+.pv-out-box {
+  width: 100%; min-height: 180px; border: 1px solid rgba(255,255,255,.11); border-radius: 13px;
+  padding: 14px; margin-top: 12px; background: rgba(9,7,24,.5); font-size: 15px; white-space: pre-wrap;
+}
 .pv-embed-out { min-height: 120px; }
+.pv-pal-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+.pv-swatch {
+  flex: 1; min-width: 110px; border-radius: 12px; padding: 12px 10px; text-align: center; cursor: pointer;
+  font-family: ui-monospace, Menlo, monospace; font-size: 13px; font-weight: 700;
+  border: 1px solid rgba(255,255,255,.18); transition: transform .12s;
+}
+.pv-swatch:hover { transform: translateY(-3px); }
+.pv-fx-canvas-box { border-radius: 14px; overflow: hidden; background: #000; margin-top: 12px; border: 1px solid rgba(255,255,255,.12); }
+.pv-fx-canvas-box canvas { width: 100%; height: auto; display: block; }
+.pv-slider-row { display: flex; align-items: center; gap: 10px; margin: 8px 0; }
+.pv-slider-row .pv-sl-name { flex: 0 0 130px; font-size: 13px; color: #b9b2d9; }
+.pv-slider-row input[type="range"] { flex: 1; }
+.pv-slider-row .pv-sl-val { flex: 0 0 44px; text-align: right; font-size: 12px; color: #8d84b8; font-family: ui-monospace, monospace; }
+@media (max-width: 640px) {
+  .pv-head h2 { font-size: 23px; }
+  .pv-row > div { min-width: 120px; }
+  .pv-frame { height: 420px; }
+}
 </style>
+
 
 <div class="pv-wrap">
   <div class="pv-head">
-    <h2>🎬 prompt video generator <span style="font-size:15px;color:#7c3aed;">v3 studio</span></h2>
-    <p>এক জায়গা থেকে ভিডিও, ছবি, লেখা, ভয়েস, মিউজিক, প্যাটার্ন — সব বানান</p>
+    <h2>🎬 Perchance Video Studio</h2>
+    <p>এক জায়গা থেকে ভিডিও, ছবি, লেখা, ভয়েস, মিউজিক, থাম্বনেইল — সব বানান</p>
+    <div>
+      <span class="pv-badge">✨ ১১ ট্যাব</span>
+      <span class="pv-badge">🤖 ৭টা AI প্লাগিন</span>
+      <span class="pv-badge">🆓 সম্পূর্ণ ফ্রি</span>
+      <span class="pv-badge">⚡ v4 studio</span>
+    </div>
   </div>
 
   <div class="pv-tabs" id="pv-tabs">
-    <button class="pv-tab pv-on" data-pane="pv-pane-ai">🎬 AI Video</button>
-    <button class="pv-tab" data-pane="pv-pane-img">🖼️ AI Image</button>
-    <button class="pv-tab" data-pane="pv-pane-txt">💬 AI Text</button>
-    <button class="pv-tab" data-pane="pv-pane-aud">🔊 Voice &amp; Music</button>
-    <button class="pv-tab" data-pane="pv-pane-pat">🎨 Pattern</button>
-    <button class="pv-tab" data-pane="pv-pane-real">🎥 Real AI Video</button>
-    <button class="pv-tab" data-pane="pv-pane-abs">✨ Abstract</button>
-    <button class="pv-tab" data-pane="pv-pane-tools">🧩 Tools</button>
+    <div class="pv-tabgroup">
+      <span class="pv-tablabel">✨ তৈরি করুন</span>
+      <button class="pv-tab pv-on" data-pane="pv-pane-ai">🎬 AI Video</button>
+      <button class="pv-tab" data-pane="pv-pane-slide">📸 Photo → Video</button>
+      <button class="pv-tab" data-pane="pv-pane-img">🖼️ AI Image</button>
+      <button class="pv-tab" data-pane="pv-pane-thumb">📰 Thumbnail</button>
+      <button class="pv-tab" data-pane="pv-pane-real">🎥 Real AI Video</button>
+    </div>
+    <div class="pv-tabgroup">
+      <span class="pv-tablabel">🛠️ স্টুডিও ও টুলস</span>
+      <button class="pv-tab" data-pane="pv-pane-txt">💬 AI Text</button>
+      <button class="pv-tab" data-pane="pv-pane-aud">🔊 Voice &amp; Music</button>
+      <button class="pv-tab" data-pane="pv-pane-fx">🎨 Photo FX</button>
+      <button class="pv-tab" data-pane="pv-pane-pat">🌈 Pattern</button>
+      <button class="pv-tab" data-pane="pv-pane-abs">✨ Abstract</button>
+      <button class="pv-tab" data-pane="pv-pane-tools">🧩 Tools</button>
+    </div>
   </div>
 
   <!-- ================= 1. AI VIDEO ================= -->
@@ -155,10 +257,58 @@
     </div>
 
     <label class="pv-check"><input type="checkbox" id="pv-audio" checked> generated soundtrack 🎵</label>
+
+    <div class="pv-row" style="margin-top:14px;">
+      <div>
+        <label class="pv-lbl" for="pv-audio-file">🎵 নিজের গান/অডিও দিন <span class="pv-dim">(optional — ভিডিওর দৈর্ঘ্য অডিওর সাথে মিলে যাবে, ভিডিওতেও বাজবে)</span></label>
+        <input type="file" id="pv-audio-file" accept="audio/*">
+        <div class="pv-status" id="pv-audio-info"></div>
+      </div>
+    </div>
     <button class="pv-btn pv-primary" id="pv-go">⚡ generate video</button>
     <div class="pv-status" id="pv-status"></div>
     <div class="pv-error pv-hidden" id="pv-error"></div>
     <div class="pv-grid" id="pv-vid-out"></div>
+  </div>
+
+  <!-- ================= 1b. PHOTO -> VIDEO ================= -->
+  <div class="pv-pane pv-hidden" id="pv-pane-slide">
+    <label class="pv-lbl" for="pv-slide-files">📸 আপনার ছবিগুলো বেছে নিন <span class="pv-dim">(একাধিক — Ctrl/Command চেপে; ক্রম অনুযায়ী ভিডিও হবে)</span></label>
+    <input type="file" id="pv-slide-files" accept="image/*" multiple>
+    <div class="pv-status" id="pv-slide-list"></div>
+    <div class="pv-row">
+      <div>
+        <label class="pv-lbl">aspect</label>
+        <select id="pv-slide-aspect">
+          <option value="16:9">16:9 landscape</option>
+          <option value="9:16">9:16 vertical</option>
+          <option value="1:1">1:1 square</option>
+        </select>
+      </div>
+      <div>
+        <label class="pv-lbl" for="pv-slide-secs">প্রতি ছবির সময় (সে.) <span class="pv-dim">(1–10)</span></label>
+        <input type="number" id="pv-slide-secs" min="1" max="10" step="0.5" value="3">
+      </div>
+      <div>
+        <label class="pv-lbl">motion</label>
+        <select id="pv-slide-motion">
+          <option value="auto">🎥 Auto (mixed)</option>
+          <option value="zoomin">🔍 Zoom In</option>
+          <option value="zoomout">🔎 Zoom Out</option>
+          <option value="pan">↔️ Pan</option>
+          <option value="drift">🌊 Drift</option>
+        </select>
+      </div>
+      <div>
+        <label class="pv-lbl" for="pv-slide-title">title overlay</label>
+        <input type="text" id="pv-slide-title" maxlength="60" placeholder="optional">
+      </div>
+    </div>
+    <label class="pv-check"><input type="checkbox" id="pv-slide-audio" checked> generated soundtrack 🎵</label>
+    <button class="pv-btn pv-primary" id="pv-slide-go">⚡ স্লাইডশো ভিডিও বানান</button>
+    <div class="pv-status" id="pv-slide-status"></div>
+    <div class="pv-error pv-hidden" id="pv-slide-error"></div>
+    <div class="pv-grid" id="pv-slide-out"></div>
   </div>
 
   <!-- ================= 2. AI IMAGE ================= -->
@@ -204,6 +354,70 @@
     <div class="pv-status" id="pv-img-status"></div>
     <div class="pv-error pv-hidden" id="pv-img-error"></div>
     <div class="pv-grid" id="pv-img-grid"></div>
+  </div>
+
+  <!-- ================= 2b. THUMBNAIL ================= -->
+  <div class="pv-pane pv-hidden" id="pv-pane-thumb">
+    <label class="pv-lbl">📰 YouTube থাম্বনেইল বানান (1280×720 PNG)</label>
+    <div class="pv-row">
+      <div>
+        <label class="pv-lbl" for="pv-thumb-prompt">background prompt <span class="pv-dim">(ছবি না দিলে AI বানাবে)</span></label>
+        <textarea id="pv-thumb-prompt" rows="2">a dramatic neon city at night, cinematic lighting</textarea>
+      </div>
+      <div>
+        <label class="pv-lbl">style</label>
+        <select id="pv-thumb-style">
+          <option value="cinematic film still, dramatic lighting">🎬 Cinematic</option>
+          <option value="photographic, photorealistic">📷 Photoreal</option>
+          <option value="anime style, detailed illustration">🎨 Anime</option>
+          <option value="3d render, octane, detailed">🧊 3D Render</option>
+          <option value="digital art, vibrant colors">🌈 Digital Art</option>
+        </select>
+        <label class="pv-lbl" for="pv-thumb-file">অথবা নিজের ছবি</label>
+        <input type="file" id="pv-thumb-file" accept="image/*">
+      </div>
+    </div>
+    <div class="pv-row">
+      <div>
+        <label class="pv-lbl" for="pv-thumb-title">title</label>
+        <input type="text" id="pv-thumb-title" maxlength="60" value="MY AWESOME VIDEO">
+      </div>
+      <div>
+        <label class="pv-lbl" for="pv-thumb-sub">subtitle <span class="pv-dim">(optional)</span></label>
+        <input type="text" id="pv-thumb-sub" maxlength="80" placeholder="new episode • 2026">
+      </div>
+    </div>
+    <label class="pv-lbl">text style</label>
+    <div class="pv-chips" id="pv-thumb-tstyle">
+      <button class="pv-chip pv-on" data-val="gradient">🌈 Gradient</button>
+      <button class="pv-chip" data-val="outline">✏️ Outline</button>
+      <button class="pv-chip" data-val="glow">✨ Glow</button>
+      <button class="pv-chip" data-val="banner">🏷️ Banner</button>
+    </div>
+    <label class="pv-lbl">badge</label>
+    <div class="pv-chips" id="pv-thumb-badge">
+      <button class="pv-chip pv-on" data-val="">∅ নেই</button>
+      <button class="pv-chip" data-val="🔥">🔥</button>
+      <button class="pv-chip" data-val="▶️">▶️</button>
+      <button class="pv-chip" data-val="⭐">⭐</button>
+      <button class="pv-chip" data-val="😂">😂</button>
+      <button class="pv-chip" data-val="😱">😱</button>
+      <button class="pv-chip" data-val="💯">💯</button>
+      <button class="pv-chip" data-val="👑">👑</button>
+    </div>
+    <div class="pv-row">
+      <div>
+        <label class="pv-lbl">text position</label>
+        <select id="pv-thumb-pos">
+          <option value="bottom">নিচে</option>
+          <option value="top">উপরে</option>
+        </select>
+      </div>
+    </div>
+    <button class="pv-btn pv-primary" id="pv-thumb-go">📰 থাম্বনেইল বানান</button>
+    <div class="pv-status" id="pv-thumb-status"></div>
+    <div class="pv-error pv-hidden" id="pv-thumb-error"></div>
+    <div class="pv-grid" id="pv-thumb-out"></div>
   </div>
 
   <!-- ================= 3. AI TEXT ================= -->
@@ -274,6 +488,37 @@
     <div class="pv-status" id="pv-mus-status"></div>
     <div class="pv-error pv-hidden" id="pv-mus-error"></div>
     <div id="pv-mus-out"></div>
+  </div>
+
+  <!-- ================= 4b. PHOTO FX ================= -->
+  <div class="pv-pane pv-hidden" id="pv-pane-fx">
+    <label class="pv-lbl">🎨 ছবিতে ফিল্টার/ইফেক্ট — লাইভ প্রিভিউ, ডাউনলোড করে নিন</label>
+    <input type="file" id="pv-fx-file" accept="image/*">
+    <label class="pv-lbl">presets</label>
+    <div class="pv-chips" id="pv-fx-presets">
+      <button class="pv-chip" data-val="original">⚪ Original</button>
+      <button class="pv-chip" data-val="vintage">📜 Vintage</button>
+      <button class="pv-chip" data-val="bw">🖤 B&amp;W</button>
+      <button class="pv-chip" data-val="vivid">🌈 Vivid</button>
+      <button class="pv-chip" data-val="cold">❄️ Cold</button>
+      <button class="pv-chip" data-val="warm">🔥 Warm</button>
+      <button class="pv-chip" data-val="dreamy">💭 Dreamy</button>
+    </div>
+    <div class="pv-slider-row"><span class="pv-sl-name">☀️ Brightness</span><input type="range" id="pv-fx-bright" min="50" max="150" value="100"><span class="pv-sl-val" id="pv-fx-bright-v">100</span></div>
+    <div class="pv-slider-row"><span class="pv-sl-name">◐ Contrast</span><input type="range" id="pv-fx-contrast" min="50" max="150" value="100"><span class="pv-sl-val" id="pv-fx-contrast-v">100</span></div>
+    <div class="pv-slider-row"><span class="pv-sl-name">🎨 Saturation</span><input type="range" id="pv-fx-sat" min="0" max="200" value="100"><span class="pv-sl-val" id="pv-fx-sat-v">100</span></div>
+    <div class="pv-slider-row"><span class="pv-sl-name">💧 Blur</span><input type="range" id="pv-fx-blur" min="0" max="8" step="0.5" value="0"><span class="pv-sl-val" id="pv-fx-blur-v">0</span></div>
+    <div class="pv-slider-row"><span class="pv-sl-name">📜 Sepia</span><input type="range" id="pv-fx-sepia" min="0" max="100" value="0"><span class="pv-sl-val" id="pv-fx-sepia-v">0</span></div>
+    <div class="pv-slider-row"><span class="pv-sl-name">🌀 Hue</span><input type="range" id="pv-fx-hue" min="0" max="360" value="0"><span class="pv-sl-val" id="pv-fx-hue-v">0</span></div>
+    <div class="pv-slider-row"><span class="pv-sl-name">🕶️ Vignette</span><input type="range" id="pv-fx-vig" min="0" max="100" value="25"><span class="pv-sl-val" id="pv-fx-vig-v">25</span></div>
+    <div class="pv-slider-row"><span class="pv-sl-name">🌾 Grain</span><input type="range" id="pv-fx-grain" min="0" max="100" value="8"><span class="pv-sl-val" id="pv-fx-grain-v">8</span></div>
+    <div class="pv-fx-canvas-box"><canvas id="pv-fx-canvas" width="960" height="540"></canvas></div>
+    <div class="pv-dlrow">
+      <button class="pv-btn pv-ghost" id="pv-fx-reset">↺ reset</button>
+      <a id="pv-fx-dl" class="pv-btn pv-dl" download="photo-fx.png">⬇ download PNG</a>
+    </div>
+    <div class="pv-status" id="pv-fx-status"></div>
+    <div class="pv-error pv-hidden" id="pv-fx-error"></div>
   </div>
 
   <!-- ================= 5. PATTERN MAKER ================= -->
@@ -382,6 +627,14 @@
     <div class="pv-status" id="pv-embed-status"></div>
     <div class="pv-out-box pv-embed-out" id="pv-embed-out"></div>
 
+    <label class="pv-lbl">🌈 কালার প্যালেট জেনারেটর <span class="pv-dim">(রং-এ ক্লিক করলে কপি হবে)</span></label>
+    <div class="pv-row">
+      <div><input type="text" id="pv-pal-prompt" placeholder="থিম/প্রম্পট — যেমন neon city, ocean sunset"></div>
+      <div style="flex:0;"><button class="pv-btn pv-ghost" id="pv-pal-go">🎨 বানান</button></div>
+    </div>
+    <div class="pv-pal-row" id="pv-pal-out"></div>
+    <div class="pv-status" id="pv-pal-status"></div>
+
     <label class="pv-lbl">⚄ ডাইস রোলার</label>
     <div class="pv-out-box" id="pv-dice-out">[dice("2d6")]</div>
     <button class="pv-btn pv-ghost" onclick="update(document.getElementById('pv-dice-out'))">🎲 roll again</button>
@@ -391,7 +644,7 @@
   </div>
 
   <!-- ================= shared video preview ================= -->
-  <div class="pv-card">
+  <div class="pv-card" id="pv-preview">
     <div class="pv-canvas-box"><canvas id="pv-canvas" width="960" height="540"></canvas></div>
     <div class="pv-dlrow">
       <div class="pv-status" id="pv-info">ভিডিও প্রিভিউ এখানে দেখা যাবে</div>
@@ -1036,7 +1289,11 @@
     title: '', seedN: 1,
     env: null, W: 960, H: 540, vig: null,
     startT: 0, recording: false, raf: 0,
-    txtType: 'Write a short creative story about'
+    txtType: 'Write a short creative story about',
+    userAudio: null,
+    thumbTStyle: 'gradient', thumbBadge: '', thumbPos: 'bottom',
+    fx: { bright: 100, contrast: 100, sat: 100, blur: 0, sepia: 0, hue: 0, vig: 25, grain: 8 },
+    fxSrc: null
   };
 
   function buildVignette(W, H) {
@@ -1193,7 +1450,23 @@
   function drawFrame(t) {
     var ctx = $('pv-canvas').getContext('2d');
     if (state.mode === 'timeline') drawTimelineFrame(ctx, t);
+    else if (state.mode === 'idle') drawIdleFrame(ctx, t);
     else drawAbstractFrame(ctx, t);
+  }
+
+  function drawIdleFrame(ctx, t) {
+    var W = state.W, H = state.H;
+    var g = ctx.createLinearGradient(0, 0, W, H);
+    g.addColorStop(0, '#0b1020'); g.addColorStop(0.5, '#181240'); g.addColorStop(1, '#0b1020');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ctx.textAlign = 'center';
+    ctx.fillStyle = 'rgba(167,139,250,0.45)';
+    ctx.font = 'bold 31px Arial';
+    ctx.fillText('P R E V I E W', W / 2, H / 2 - 10);
+    ctx.fillStyle = 'rgba(154,145,201,0.55)';
+    ctx.font = '17px Arial';
+    ctx.fillText('video preview will show up here', W / 2, H / 2 + 26);
+    ctx.textAlign = 'left';
   }
 
   function currentDuration() {
@@ -1320,6 +1593,10 @@
     state.look = $('pv-look').value;
     state.motion = $('pv-motion').value;
     state.sceneDur = Math.max(1, Math.min(10, parseFloat($('pv-secs').value) || 3.5));
+    if (state.userAudio && state.userAudio.dur > 0 && $('pv-audio-file') && $('pv-audio-file').files && $('pv-audio-file').files.length) {
+      var nKaudio = clampInt($('pv-keys'), 1, 6, 2);
+      state.sceneDur = Math.max(1, Math.min(10, state.userAudio.dur / nKaudio));
+    }
     state.title = ($('pv-title').value || '').trim().slice(0, 60);
     state.seedN = hInt(prompt, Date.now() % 100000) % 100;
     applySize($('pv-aspect').value);
@@ -1390,8 +1667,8 @@
     return chain;
   }
 
-  function addVideoCard(idx, total, blob) {
-    var box = $('pv-vid-out');
+  function addVideoCard(idx, total, blob, boxId) {
+    var box = $(boxId || 'pv-vid-out');
     if (!box) return;
     var card = document.createElement('div');
     card.className = 'pv-cell';
@@ -1496,7 +1773,7 @@
     });
   }
 
-  function addImageCell(grid, c, k) {
+  function addImageCell(grid, c, k, name) {
     if (!grid) return;
     var url = c.toDataURL('image/png');
     var cell = document.createElement('div');
@@ -1508,8 +1785,8 @@
     var dl = document.createElement('a');
     dl.className = 'pv-btn pv-dl';
     dl.href = url;
-    dl.download = 'ai-image-' + (k + 1) + '.png';
-    dl.textContent = '⬇ ছবি ' + (k + 1);
+    dl.download = name || ('ai-image-' + (k + 1) + '.png');
+    dl.textContent = name ? '⬇ download' : ('⬇ ছবি ' + (k + 1));
     cell.appendChild(dl);
     grid.appendChild(cell);
   }
@@ -1770,7 +2047,7 @@
     mk('sine', 880, 0.012); mk('sine', 1318.5, 0.009);
   }
 
-  function recordToBlob(dur) {
+  function recordToBlob(dur, useGenMusic) {
     return new Promise(function (resolve) {
       var canvas = $('pv-canvas');
       if (!window.MediaRecorder || !canvas.captureStream) { resolve(null); return; }
@@ -1784,7 +2061,22 @@
         return;
       }
       var ac = null;
-      if ($('pv-audio').checked && (window.AudioContext || window.webkitAudioContext)) {
+      var ua = state.userAudio;
+      var gotUserTrack = false;
+      if (ua && ua.el) {
+        try {
+          ua.el.currentTime = 0;
+          ua.el.play();
+          var uStream = ua.el.captureStream ? ua.el.captureStream() : (ua.el.mozCaptureStream ? ua.el.mozCaptureStream() : null);
+          if (uStream) {
+            var uTracks = uStream.getAudioTracks();
+            for (var ui = 0; ui < uTracks.length; ui++) stream.addTrack(uTracks[ui]);
+            gotUserTrack = uTracks.length > 0;
+          }
+        } catch (e) {}
+      }
+      var wantMusic = (useGenMusic === undefined) ? !!( $('pv-audio') && $('pv-audio').checked ) : !!useGenMusic;
+      if (!gotUserTrack && wantMusic && (window.AudioContext || window.webkitAudioContext)) {
         try {
           ac = new (window.AudioContext || window.webkitAudioContext)();
           ac.resume();
@@ -1799,6 +2091,7 @@
       rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
       rec.onstop = function () {
         if (ac) { try { setTimeout(function () { ac.close(); }, 600); } catch (e) {} }
+        if (ua && ua.el) { try { ua.el.pause(); } catch (e) {} }
         resolve(new Blob(chunks, { type: mime }));
       };
       rec.start();
@@ -1838,6 +2131,230 @@
     });
   }
 
+  /* ================= slideshow: photo -> video ================= */
+  function generateSlideshow() {
+    clearError('pv-slide-error');
+    var files = $('pv-slide-files').files;
+    if (!files || !files.length) {
+      showError('pv-slide-error', 'এক বা একাধিক ছবি বেছে নিন।');
+      return Promise.resolve();
+    }
+    state.mode = 'timeline';
+    state.look = 'cinematic';
+    state.motion = $('pv-slide-motion').value;
+    state.sceneDur = Math.max(1, Math.min(10, parseFloat($('pv-slide-secs').value) || 3));
+    state.title = ($('pv-slide-title').value || '').trim().slice(0, 60);
+    state.seedN = hInt(state.title, files.length) % 100;
+    applySize($('pv-slide-aspect').value);
+    $('pv-slide-go').disabled = true;
+    var box = $('pv-slide-out');
+    if (box) box.innerHTML = '';
+    status('pv-slide-status', 'ছবি লোড হচ্ছে...');
+    var chain = Promise.resolve([]);
+    for (var i = 0; i < files.length; i++) {
+      (function (f) {
+        chain = chain.then(function (acc) {
+          return fileToCanvas(f).then(function (c) { acc.push(c); return acc; });
+        });
+      })(files[i]);
+    }
+    return chain.then(function (scenes) {
+      state.scenes = scenes;
+      state.startT = performance.now();
+      var total = scenes.length * state.sceneDur;
+      status('pv-slide-status', 'স্লাইডশো রেকর্ড হচ্ছে... ' + total.toFixed(1) + 's');
+      return recordToBlob(total, $('pv-slide-audio').checked).then(function (blob) {
+        $('pv-slide-go').disabled = false;
+        addVideoCard(0, 1, blob, 'pv-slide-out');
+        status('pv-slide-status', 'তৈরি ✓ ' + scenes.length + 'টা ছবির স্লাইডশো');
+      });
+    }).catch(function (e) {
+      $('pv-slide-go').disabled = false;
+      showError('pv-slide-error', 'সমস্যা: ' + (e && e.message ? e.message : e));
+    });
+  }
+
+  /* ================= thumbnail maker ================= */
+  function renderThumb(bg) {
+    var c = makeOff(1280, 720);
+    var ctx = c.getContext('2d');
+    drawCover(ctx, bg, 1280, 720, 1.04, 0, 0);
+    var g = ctx.createLinearGradient(0, 0, 0, 720);
+    if (state.thumbPos === 'top') {
+      g.addColorStop(0, 'rgba(6,4,18,0.78)'); g.addColorStop(0.52, 'rgba(6,4,18,0)');
+    } else {
+      g.addColorStop(0.44, 'rgba(6,4,18,0)'); g.addColorStop(1, 'rgba(6,4,18,0.82)');
+    }
+    ctx.fillStyle = g; ctx.fillRect(0, 0, 1280, 720);
+    var title = ($('pv-thumb-title') && $('pv-thumb-title').value || 'MY VIDEO').slice(0, 60);
+    var sub = ($('pv-thumb-sub') && $('pv-thumb-sub').value || '').slice(0, 80);
+    var yBase = state.thumbPos === 'top' ? 150 : 560;
+    ctx.textAlign = 'center';
+    if (sub) {
+      ctx.font = 'bold 34px Arial';
+      ctx.shadowColor = 'rgba(0,0,0,0.8)'; ctx.shadowBlur = 12;
+      ctx.fillStyle = 'rgba(255,255,255,0.92)';
+      ctx.fillText(sub, 640, yBase - 74);
+      ctx.shadowBlur = 0;
+    }
+    ctx.font = 'bold 84px Arial';
+    var tw = ctx.measureText(title).width;
+    if (state.thumbTStyle === 'banner') {
+      ctx.fillStyle = 'rgba(124,58,237,0.92)';
+      ctx.fillRect(640 - tw / 2 - 26, yBase - 66, tw + 52, 96);
+      ctx.fillStyle = '#fff';
+      ctx.fillText(title, 640, yBase + 4);
+    } else if (state.thumbTStyle === 'glow') {
+      ctx.shadowColor = 'rgba(168,85,247,0.95)'; ctx.shadowBlur = 42;
+      ctx.fillStyle = '#fff';
+      ctx.fillText(title, 640, yBase);
+      ctx.shadowBlur = 0;
+    } else if (state.thumbTStyle === 'outline') {
+      ctx.lineWidth = 12; ctx.strokeStyle = '#0b0b16';
+      ctx.strokeText(title, 640, yBase);
+      ctx.fillStyle = '#fff';
+      ctx.fillText(title, 640, yBase);
+    } else {
+      var tg = ctx.createLinearGradient(640 - tw / 2, 0, 640 + tw / 2, 0);
+      tg.addColorStop(0, '#a78bfa'); tg.addColorStop(0.5, '#22d3ee'); tg.addColorStop(1, '#f472b6');
+      ctx.lineWidth = 10; ctx.strokeStyle = 'rgba(8,6,20,0.9)';
+      ctx.strokeText(title, 640, yBase);
+      ctx.fillStyle = tg;
+      ctx.fillText(title, 640, yBase);
+    }
+    if (state.thumbBadge) {
+      ctx.font = '150px Arial';
+      ctx.textAlign = 'right';
+      ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 18;
+      ctx.fillText(state.thumbBadge, 1230, 215);
+      ctx.shadowBlur = 0;
+    }
+    ctx.textAlign = 'left';
+    return c;
+  }
+
+  function generateThumb() {
+    clearError('pv-thumb-error');
+    state.thumbTStyle = state.thumbTStyle || 'gradient';
+    state.thumbPos = ($('pv-thumb-pos') && $('pv-thumb-pos').value) || 'bottom';
+    $('pv-thumb-go').disabled = true;
+    status('pv-thumb-status', 'background তৈরি হচ্ছে... (AI হলে ১০-৪০ সেকেন্ড)');
+    var file = $('pv-thumb-file').files && $('pv-thumb-file').files[0];
+    var bgP;
+    if (file) {
+      bgP = fileToCanvas(file);
+    } else {
+      var prompt = (($('pv-thumb-prompt').value || '').trim() || 'a dramatic scene, cinematic lighting') + ', ' + $('pv-thumb-style').value;
+      bgP = aiImage(prompt, hInt(prompt) % 100000, '16:9');
+    }
+    return bgP.then(function (bg) {
+      var c = renderThumb(bg);
+      $('pv-thumb-go').disabled = false;
+      var grid = $('pv-thumb-out');
+      if (grid) grid.innerHTML = '';
+      addImageCell(grid, c, 0, 'thumbnail.png');
+      status('pv-thumb-status', 'তৈরি ✓ 1280×720');
+    }).catch(function (e) {
+      $('pv-thumb-go').disabled = false;
+      showError('pv-thumb-error', 'সমস্যা: ' + (e && e.message ? e.message : e));
+    });
+  }
+
+  /* ================= photo fx ================= */
+  var FX_PRESETS = {
+    original: { bright: 100, contrast: 100, sat: 100, blur: 0, sepia: 0, hue: 0, vig: 0, grain: 0 },
+    vintage: { bright: 105, contrast: 92, sat: 70, blur: 0, sepia: 55, hue: 10, vig: 55, grain: 30 },
+    bw: { bright: 102, contrast: 118, sat: 0, blur: 0, sepia: 0, hue: 0, vig: 45, grain: 18 },
+    vivid: { bright: 108, contrast: 122, sat: 165, blur: 0, sepia: 0, hue: 0, vig: 18, grain: 6 },
+    cold: { bright: 102, contrast: 108, sat: 92, blur: 0, sepia: 0, hue: 190, vig: 30, grain: 8 },
+    warm: { bright: 108, contrast: 104, sat: 125, blur: 0, sepia: 22, hue: -12, vig: 28, grain: 8 },
+    dreamy: { bright: 112, contrast: 88, sat: 118, blur: 2.2, sepia: 12, hue: 8, vig: 22, grain: 6 }
+  };
+
+  function renderFx(src) {
+    if (!src) return;
+    var c = $('pv-fx-canvas');
+    c.width = src.width; c.height = src.height;
+    var ctx = c.getContext('2d');
+    var f = state.fx;
+    ctx.filter = 'brightness(' + f.bright + '%) contrast(' + f.contrast + '%) saturate(' + f.sat + '%) blur(' + f.blur + 'px) sepia(' + f.sepia + '%) hue-rotate(' + f.hue + 'deg)';
+    ctx.drawImage(src, 0, 0);
+    ctx.filter = 'none';
+    if (f.vig > 0) {
+      var vg = ctx.createRadialGradient(c.width / 2, c.height / 2, Math.min(c.width, c.height) * 0.32, c.width / 2, c.height / 2, Math.max(c.width, c.height) * 0.72);
+      vg.addColorStop(0, 'rgba(0,0,0,0)');
+      vg.addColorStop(1, 'rgba(0,0,0,' + Math.min(0.85, f.vig / 130).toFixed(3) + ')');
+      ctx.fillStyle = vg;
+      ctx.fillRect(0, 0, c.width, c.height);
+    }
+    if (f.grain > 0) {
+      var n = Math.floor((c.width * c.height) / 900 * (f.grain / 100));
+      ctx.fillStyle = 'rgba(255,255,255,0.07)';
+      for (var i = 0; i < n; i++) ctx.fillRect(Math.random() * c.width, Math.random() * c.height, 1.6, 1.6);
+      ctx.fillStyle = 'rgba(0,0,0,0.07)';
+      for (var j = 0; j < n; j++) ctx.fillRect(Math.random() * c.width, Math.random() * c.height, 1.6, 1.6);
+    }
+    $('pv-fx-dl').href = c.toDataURL('image/png');
+  }
+
+  function syncFxSliders() {
+    var map = { bright: 'pv-fx-bright', contrast: 'pv-fx-contrast', sat: 'pv-fx-sat', blur: 'pv-fx-blur', sepia: 'pv-fx-sepia', hue: 'pv-fx-hue', vig: 'pv-fx-vig', grain: 'pv-fx-grain' };
+    for (var k in map) {
+      var el = $(map[k]);
+      if (el) {
+        el.value = state.fx[k];
+        var v = $(map[k] + '-v');
+        if (v) v.textContent = state.fx[k];
+      }
+    }
+  }
+
+  function applyFxPreset(name) {
+    var pr = FX_PRESETS[name];
+    if (!pr) return;
+    for (var k in pr) state.fx[k] = pr[k];
+    syncFxSliders();
+    renderFx(state.fxSrc);
+  }
+
+  /* ================= palette ================= */
+  function hslToHex(h, s, l) {
+    h = ((h % 360) + 360) % 360; s /= 100; l /= 100;
+    var k = function (n) { return (n + h / 30) % 12; };
+    var a = s * Math.min(l, 1 - l);
+    var f = function (n) {
+      var v = l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
+      var hex = Math.round(255 * v).toString(16);
+      return hex.length < 2 ? '0' + hex : hex;
+    };
+    return '#' + f(0) + f(8) + f(4);
+  }
+
+  function genPalette() {
+    var txt = ($('pv-pal-prompt').value || 'dream').trim() || 'dream';
+    var base = hInt(txt) % 360;
+    var mode = hInt(txt, 'm') % 3;
+    var deltas = mode === 0 ? [0, 30, 210, 180, 330] : (mode === 1 ? [0, 120, 240, 60, 300] : [0, 20, 340, 200, 160]);
+    var out = $('pv-pal-out');
+    out.innerHTML = '';
+    for (var i = 0; i < deltas.length; i++) {
+      var hex = hslToHex(base + deltas[i], 72, i === 0 ? 58 : (i === 3 ? 66 : 52));
+      var sw = document.createElement('div');
+      sw.className = 'pv-swatch';
+      sw.style.background = hex;
+      sw.style.color = (hInt(hex) % 2) ? '#fff' : '#0b0b16';
+      sw.textContent = hex.toUpperCase();
+      (function (hx) {
+        sw.onclick = function () {
+          try { navigator.clipboard.writeText(hx); } catch (e) {}
+          status('pv-pal-status', hx + ' কপি হয়েছে ✓');
+        };
+      })(hex.toUpperCase());
+      out.appendChild(sw);
+    }
+    status('pv-pal-status', '৫টা রং তৈরি ✓ — কপি করতে ক্লিক করুন');
+  }
+
   /* ================= UI wiring ================= */
   function chipGroup(container, items, current, onPick) {
     container.innerHTML = '';
@@ -1853,6 +2370,19 @@
       };
       container.appendChild(b);
     });
+  }
+
+  function bindChips(id, onPick) {
+    var box = $(id);
+    if (!box) return;
+    var chips = box.querySelectorAll('.pv-chip');
+    for (var i = 0; i < chips.length; i++) {
+      chips[i].onclick = function () {
+        for (var j = 0; j < chips.length; j++) chips[j].className = 'pv-chip';
+        this.className = 'pv-chip pv-on';
+        onPick(this.getAttribute('data-val'));
+      };
+    }
   }
 
   function toggleReal(which) {
@@ -1878,7 +2408,10 @@
           $(tabs[j].getAttribute('data-pane')).classList.add('pv-hidden');
         }
         this.className = 'pv-tab pv-on';
-        $(this.getAttribute('data-pane')).classList.remove('pv-hidden');
+        var pane = this.getAttribute('data-pane');
+        $(pane).classList.remove('pv-hidden');
+        var prev = $('pv-preview');
+        if (prev) prev.classList.toggle('pv-hidden', ['pv-pane-ai', 'pv-pane-slide', 'pv-pane-abs'].indexOf(pane) < 0);
       };
     }
 
@@ -1900,6 +2433,50 @@
       };
     }
 
+    bindChips('pv-thumb-tstyle', function (v) { state.thumbTStyle = v; });
+    bindChips('pv-thumb-badge', function (v) { state.thumbBadge = v; });
+    bindChips('pv-fx-presets', function (v) { applyFxPreset(v); });
+
+    var fxMap = { 'pv-fx-bright': 'bright', 'pv-fx-contrast': 'contrast', 'pv-fx-sat': 'sat', 'pv-fx-blur': 'blur', 'pv-fx-sepia': 'sepia', 'pv-fx-hue': 'hue', 'pv-fx-vig': 'vig', 'pv-fx-grain': 'grain' };
+    for (var fid in fxMap) {
+      (function (fid) {
+        var el = $(fid);
+        if (!el) return;
+        el.oninput = function () {
+          state.fx[fxMap[fid]] = parseFloat(this.value);
+          var v = $(fid + '-v');
+          if (v) v.textContent = this.value;
+          renderFx(state.fxSrc);
+        };
+      })(fid);
+    }
+    $('pv-fx-file').onchange = function () {
+      var f = this.files && this.files[0];
+      if (!f) return;
+      fileToCanvas(f).then(function (c) {
+        state.fxSrc = c;
+        renderFx(c);
+        status('pv-fx-status', 'ছবি লোড ✓ — স্লাইডার নাড়িয়ে দেখুন');
+      }).catch(function (e) { showError('pv-fx-error', 'সমস্যা: ' + (e && e.message ? e.message : e)); });
+    };
+    $('pv-fx-dl').onclick = function () {
+      if (!state.fxSrc) return;
+      this.href = $('pv-fx-canvas').toDataURL('image/png');
+    };
+    $('pv-slide-files').onchange = function () {
+      var n = this.files ? this.files.length : 0;
+      $('pv-slide-list').textContent = n ? ('✓ ' + n + 'টা ছবি বাছাই হয়েছে') : '';
+    };
+    $('pv-audio-file').onchange = function () {
+      var f = this.files && this.files[0];
+      if (!f) { state.userAudio = null; $('pv-audio-info').textContent = ''; return; }
+      var url = URL.createObjectURL(f);
+      var el = new Audio(url);
+      el.onloadedmetadata = function () {
+        state.userAudio = { el: el, dur: el.duration || 8, name: f.name };
+        $('pv-audio-info').textContent = '🎵 ' + f.name + ' ✓ — ভিডিওর দৈর্ঘ্য হবে ~' + (el.duration || 0).toFixed(1) + 's';
+      };
+    };
     $('pv-dur').oninput = function () { $('pv-durval').textContent = this.value; };
     $('pv-pat-n').oninput = function () { $('pv-pat-n-val').textContent = this.value; };
     $('pv-pat-sym').oninput = function () { $('pv-pat-sym-val').textContent = this.value; };
@@ -1910,6 +2487,10 @@
 
     $('pv-go').onclick = generateTimeline;
     $('pv-go2').onclick = generateAbstract;
+    $('pv-slide-go').onclick = generateSlideshow;
+    $('pv-thumb-go').onclick = generateThumb;
+    $('pv-pal-go').onclick = genPalette;
+    $('pv-fx-reset').onclick = function () { applyFxPreset('original'); };
     $('pv-real-ltx-btn').onclick = function () { toggleReal('ltx'); };
     $('pv-real-wan-btn').onclick = function () { toggleReal('wan'); };
     $('pv-real-both-btn').onclick = function () { toggleReal('both'); };
@@ -1946,9 +2527,8 @@
       $('pv-photo-name').textContent = f.name + ' ✓';
     };
 
-    state.mode = 'abstract';
+    state.mode = 'idle';
     applySize('16:9');
-    generateAbstract();
     status('pv-status', 'রেডি! উপরের ট্যাব থেকে যেকোনো কিছু বানান।');
     loop();
   }
@@ -1964,7 +2544,10 @@
     applySize: applySize, drawCover: drawCover, sceneMotion: sceneMotion,
     buildScenes: buildScenes, recordToBlob: recordToBlob,
     addVideoCard: addVideoCard, addImageCell: addImageCell, clampInt: clampInt,
-    toggleReal: toggleReal
+    toggleReal: toggleReal, drawIdleFrame: drawIdleFrame,
+    generateSlideshow: generateSlideshow, renderThumb: renderThumb, generateThumb: generateThumb,
+    renderFx: renderFx, applyFxPreset: applyFxPreset, syncFxSliders: syncFxSliders,
+    FX_PRESETS: FX_PRESETS, genPalette: genPalette, hslToHex: hslToHex, bindChips: bindChips
   };
 
   if (document.readyState === 'loading') {
