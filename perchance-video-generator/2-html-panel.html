@@ -423,22 +423,61 @@
 
   <!-- ================= 2c. PHOTO MAKER ================= -->
   <div class="pv-pane pv-hidden" id="pv-pane-girl">
-    <label class="pv-lbl">📸 Photo Maker <span class="pv-dim">— সব অপশন থেকে বেছে নিন, প্রম্পট অটো তৈরি হবে; একসাথে ১৫০টা পর্যন্ত ছবি</span></label>
+    <label class="pv-lbl">📸 Photo Maker <span class="pv-dim">— মানুষ, অলৌকিক প্রাণী আর সব পশু-পাখির ছবি; প্রম্পট অটো তৈরি হবে; একসাথে ১৫০টা পর্যন্ত</span></label>
     <div class="pv-note" style="margin-top:0;">⚡ একসাথে অনেকগুলো ছবি নিলে সময় লাগবে (প্রতি ছবি ১০-৪০ সেকেন্ড)। আগে ২-৪টা দিয়ে দেখুন, তারপর বড় ব্যাচ দিন। চাইলে ⏹ দিয়ে যেকোনো সময় বন্ধ করা যাবে।</div>
     <div class="pv-row">
       <div>
-        <label class="pv-lbl">subject</label>
+        <label class="pv-lbl">subject <span class="pv-dim">(সবার জন্য!)</span></label>
         <select id="gv-subject">
-          <option value="portrait of a beautiful girl|1">👩 Girl</option>
-          <option value="portrait of a handsome young man|1">🧔 Boy</option>
-          <option value="a beautiful couple|1">👫 Couple</option>
-          <option value="a fantasy character|1">🦸 Character</option>
-          <option value="a cute animal|0">🐱 Animal</option>
-          <option value="a breathtaking landscape|0">🏞️ Landscape</option>
-          <option value="a city skyline at night|0">🏙️ City</option>
-          <option value="abstract art|0">🎨 Abstract</option>
-          <option value="a professional product photo|0">📦 Product</option>
-          <option value="an anime scene|0">🎭 Anime Scene</option>
+          <optgroup label="👩🧑 মানুষ">
+            <option value="portrait of a beautiful girl|p">👩 Girl (মেয়ে)</option>
+            <option value="portrait of a handsome young man|p">🧔 Boy (ছেলে)</option>
+            <option value="a beautiful woman|p">👩 Woman</option>
+            <option value="a charming man|p">🧑 Man</option>
+            <option value="a beautiful couple|p">👫 Couple</option>
+            <option value="a fantasy warrior princess|p">⚔️ Warrior Princess</option>
+          </optgroup>
+          <optgroup label="🧚 অলৌকিক প্রাণী">
+            <option value="a glowing fairy|p">🧚 Fairy (পরী)</option>
+            <option value="a mystical djinn|p">🧞 Djinn (জিন)</option>
+            <option value="a powerful witch|p">🧙 Witch (ডাইনি)</option>
+            <option value="a spooky ghost|p">👻 Ghost (ভূত)</option>
+            <option value="a fierce demon|p">😈 Demon (রাক্ষস)</option>
+            <option value="a giant ogre|p">🗿 Giant (দৈত্য)</option>
+            <option value="a radiant angel|p">👼 Angel (ফেরেশতা)</option>
+            <option value="a beautiful mermaid|p">🧜 Mermaid (জলপরী)</option>
+            <option value="a mysterious vampire|p">🧛 Vampire</option>
+          </optgroup>
+          <optgroup label="🐾 পশু-পাখি">
+            <option value="a majestic cow|a">🐄 Cow (গরু)</option>
+            <option value="a goat|a">🐐 Goat (ছাগল)</option>
+            <option value="a tiger|a">🐅 Tiger (বাঘ)</option>
+            <option value="a lion|a">🦁 Lion (সিংহ)</option>
+            <option value="a cat|a">🐈 Cat</option>
+            <option value="a dog|a">🐕 Dog</option>
+            <option value="a horse|a">🐎 Horse</option>
+            <option value="an elephant|a">🐘 Elephant</option>
+            <option value="a wolf|a">🐺 Wolf</option>
+            <option value="a fox|a">🦊 Fox</option>
+            <option value="a deer|a">🦌 Deer</option>
+            <option value="a bear|a">🐻 Bear</option>
+            <option value="an eagle|a">🦅 Eagle</option>
+            <option value="an owl|a">🦉 Owl</option>
+            <option value="a rabbit|a">🐇 Rabbit</option>
+            <option value="a monkey|a">🐒 Monkey</option>
+            <option value="a snake|a">🐍 Snake</option>
+            <option value="a butterfly|a">🦋 Butterfly</option>
+            <option value="a fish|a">🐟 Fish</option>
+            <option value="a dragon|a">🐉 Dragon</option>
+            <option value="a dinosaur|a">🦖 Dinosaur</option>
+          </optgroup>
+          <optgroup label="🏞️ দৃশ্য">
+            <option value="a breathtaking landscape|s">🏞️ Landscape</option>
+            <option value="a city skyline at night|s">🏙️ City</option>
+            <option value="abstract art|s">🎨 Abstract</option>
+            <option value="a professional product photo|s">📦 Product</option>
+            <option value="an anime scene|s">🎭 Anime Scene</option>
+          </optgroup>
         </select>
       </div>
       <div>
@@ -506,6 +545,9 @@
           <option value="warm tan skin">Tan</option>
           <option value="deep rich skin">Deep</option>
           <option value="porcelain skin">Porcelain</option>
+          <option value="blue mystical skin">🔵 Blue Mystical</option>
+          <option value="green mystical skin">🟢 Green Mystical</option>
+          <option value="ashen grey skin">🩶 Ashen</option>
         </select>
       </div>
       <div class="gv-person">
@@ -517,6 +559,9 @@
           <option value="warm hazel">Hazel</option>
           <option value="mysterious gray">Gray</option>
           <option value="violet">Violet</option>
+          <option value="glowing red">Glowing Red</option>
+          <option value="glowing golden">Glowing Golden</option>
+          <option value="solid white glowing">White Glow</option>
           <option value="heterochromia, one blue and one brown">Heterochromia</option>
         </select>
       </div>
@@ -532,6 +577,8 @@
           <option value="voluminous curly">Curly</option>
           <option value="afro">Afro</option>
           <option value="hime cut">Hime Cut</option>
+          <option value="wild flowing">Wild Flowing</option>
+          <option value="bald">Bald</option>
         </select>
       </div>
     </div>
@@ -547,6 +594,8 @@
           <option value="blue">Blue</option>
           <option value="purple">Purple</option>
           <option value="silver">Silver</option>
+          <option value="white">White</option>
+          <option value="fiery orange">Fiery</option>
           <option value="ombre">Ombre</option>
         </select>
       </div>
@@ -565,6 +614,12 @@
           <option value="a sporty outfit">Sporty</option>
           <option value="a winter coat">Winter Coat</option>
           <option value="a summer dress">Summer Dress</option>
+          <option value="shining golden armor">Golden Armor</option>
+          <option value="dark battle armor">Battle Armor</option>
+          <option value="a mystical wizard robe">Wizard Robe</option>
+          <option value="a flowing white toga">White Toga</option>
+          <option value="royal king robes">Royal Robes</option>
+          <option value="tribal warrior clothing">Tribal Wear</option>
         </select>
       </div>
       <div class="gv-person">
@@ -579,8 +634,31 @@
           <option value="with a flower crown">Flower Crown</option>
           <option value="wearing a silk scarf">Scarf</option>
           <option value="wearing a shining tiara">Tiara</option>
+          <option value="holding a magic staff">Magic Staff</option>
+          <option value="holding a sword">Sword</option>
+          <option value="holding a lantern">Lantern</option>
         </select>
       </div>
+      <div class="gv-person">
+        <label class="pv-lbl">✨ trait <span class="pv-dim">(অলৌকিক গুণ)</span></label>
+        <select id="gv-trait">
+          <option value="">None</option>
+          <option value="with a glowing magical aura">Magical Aura</option>
+          <option value="surrounded by fire and embers">Fire</option>
+          <option value="surrounded by ice crystals">Ice</option>
+          <option value="floating with smoke beneath">Smoke/Float</option>
+          <option value="with large feathered wings">Feather Wings</option>
+          <option value="with dragon wings">Dragon Wings</option>
+          <option value="with delicate fairy wings">Fairy Wings</option>
+          <option value="with horns and a tail">Horns &amp; Tail</option>
+          <option value="with a holy halo">Halo</option>
+          <option value="with a ghostly translucent body">Ghostly Body</option>
+          <option value="with tribal markings">Tribal Marks</option>
+          <option value="wearing a shining crown">Crown</option>
+        </select>
+      </div>
+    </div>
+    <div class="pv-row">
       <div class="gv-person">
         <label class="pv-lbl">pose</label>
         <select id="gv-pose">
@@ -591,10 +669,11 @@
           <option value="waving hello">Waving</option>
           <option value="flipping her hair">Hair Flip</option>
           <option value="leaning on a wall">Leaning</option>
+          <option value="casting a magical spell">Casting Spell</option>
+          <option value="flying in the sky">Flying</option>
+          <option value="floating in the air">Floating</option>
         </select>
       </div>
-    </div>
-    <div class="pv-row">
       <div class="gv-person">
         <label class="pv-lbl">expression</label>
         <select id="gv-expr">
@@ -605,6 +684,52 @@
           <option value="with a dreamy look">Dreamy</option>
           <option value="laughing">Laughing</option>
           <option value="with a shy look">Shy</option>
+          <option value="with a menacing glare">Menacing</option>
+          <option value="with a serene peaceful look">Serene</option>
+          <option value="with a mysterious look">Mysterious</option>
+        </select>
+      </div>
+      <div class="gv-animal">
+        <label class="pv-lbl">coat / color</label>
+        <select id="gv-coat">
+          <option value="with golden fur">Golden</option>
+          <option value="with black fur">Black</option>
+          <option value="with white fur">White</option>
+          <option value="with brown fur">Brown</option>
+          <option value="with a striped coat">Striped</option>
+          <option value="with a spotted coat">Spotted</option>
+          <option value="with grey fur">Grey</option>
+          <option value="with reddish fur">Reddish</option>
+          <option value="with colorful feathers">Colorful Feathers</option>
+          <option value="with shiny scales">Shiny Scales</option>
+        </select>
+      </div>
+      <div class="gv-animal">
+        <label class="pv-lbl">action</label>
+        <select id="gv-action">
+          <option value="walking">Walking</option>
+          <option value="running">Running</option>
+          <option value="sitting">Sitting</option>
+          <option value="roaring majestically">Roaring</option>
+          <option value="sleeping peacefully">Sleeping</option>
+          <option value="hunting in the wild">Hunting</option>
+          <option value="jumping">Jumping</option>
+          <option value="flying with spread wings">Flying</option>
+          <option value="close-up portrait">Close-up</option>
+          <option value="with its family">With Family</option>
+        </select>
+      </div>
+    </div>
+    <div class="pv-row">
+      <div class="gv-animal">
+        <label class="pv-lbl">mood</label>
+        <select id="gv-amood">
+          <option value="with a fierce look">Fierce</option>
+          <option value="with a cute look">Cute</option>
+          <option value="with a calm look">Calm</option>
+          <option value="with a curious look">Curious</option>
+          <option value="looking majestic">Majestic</option>
+          <option value="looking playful">Playful</option>
         </select>
       </div>
       <div>
@@ -624,6 +749,14 @@
           <option value="underwater scene">Underwater</option>
           <option value="outer space">Space</option>
           <option value="an autumn park">Autumn Park</option>
+          <option value="a farm field">Farm</option>
+          <option value="savanna grassland">Savanna</option>
+          <option value="dense green jungle">Jungle</option>
+          <option value="snowy mountains">Snow</option>
+          <option value="desert dunes">Desert</option>
+          <option value="a river bank">River</option>
+          <option value="a dark haunted house">Haunted House</option>
+          <option value="an enchanted garden">Enchanted Garden</option>
           <option value="a soft gradient background">Gradient</option>
         </select>
       </div>
@@ -638,6 +771,7 @@
           <option value="dreamy glowing light">Dreamy Glow</option>
           <option value="bright daylight">Daylight</option>
           <option value="dramatic chiaroscuro lighting">Dramatic</option>
+          <option value="moonlight">Moonlight</option>
         </select>
       </div>
       <div>
@@ -675,7 +809,7 @@
 
     <label class="pv-lbl">✨ AI প্রম্পট অ্যাসিস্ট্যান্ট <span class="pv-dim">— কী চান বলুন, AI ভালো প্রম্পট বানিয়ে দেবে</span></label>
     <div class="pv-row">
-      <div><input type="text" id="gv-ai-say" placeholder="যেমন: বৃষ্টির রাতে নিয়ন সিটিতে একটা মেয়ে, সিনেম্যাটিক"></div>
+      <div><input type="text" id="gv-ai-say" placeholder="যেমন: বৃষ্টির রাতে নিয়ন সিটিতে একটা জিন, সিনেম্যাটিক"></div>
       <div style="flex:0;"><button class="pv-btn pv-ghost" id="gv-ai-make">✨ প্রম্পট বানান</button></div>
       <div style="flex:0;"><button class="pv-btn pv-ghost" id="gv-ai-improve">🪄 উন্নত করুন</button></div>
     </div>
@@ -2630,20 +2764,28 @@
   }
 
   /* ================= photo maker ================= */
-  var GIRL_SELECTS = ['gv-subject', 'gv-style', 'gv-camera', 'gv-mood', 'gv-face', 'gv-skin', 'gv-eyes', 'gv-hair-style', 'gv-hair-color', 'gv-outfit', 'gv-acc', 'gv-pose', 'gv-expr', 'gv-bg', 'gv-light', 'gv-aspect', 'gv-quality'];
+  var GIRL_SELECTS = ['gv-subject', 'gv-style', 'gv-camera', 'gv-mood', 'gv-face', 'gv-skin', 'gv-eyes', 'gv-hair-style', 'gv-hair-color', 'gv-outfit', 'gv-acc', 'gv-trait', 'gv-pose', 'gv-expr', 'gv-coat', 'gv-action', 'gv-amood', 'gv-bg', 'gv-light', 'gv-aspect', 'gv-quality'];
   var girlStop = false;
+
+  function girlMode() {
+    var el = $('gv-subject');
+    var m = (el && el.value) ? el.value.split('|')[1] : 'p';
+    if (m === 'a' || m === 's') return m;
+    return 'p';
+  }
 
   function buildGirlPrompt() {
     function val(id) {
       var el = $(id);
       return el && el.value ? el.value : '';
     }
-    var subjRaw = val('gv-subject') || 'portrait of a beautiful girl|1';
+    var el = $('gv-subject');
+    var subjRaw = (el && el.value) ? el.value : 'portrait of a beautiful girl|p';
     var bits = subjRaw.split('|');
     var subject = bits[0] || 'portrait of a beautiful girl';
-    var isPerson = bits[1] !== '0';
+    var mode = girlMode();
     var parts = [subject];
-    if (isPerson) {
+    if (mode === 'p') {
       parts.push(val('gv-face'), val('gv-skin'));
       var eyes = val('gv-eyes');
       if (eyes) parts.push(eyes + ' eyes');
@@ -2651,7 +2793,9 @@
       if (hair && hair !== 'hair') parts.push(hair);
       var outfit = val('gv-outfit');
       if (outfit) parts.push('wearing ' + outfit);
-      parts.push(val('gv-acc'), val('gv-pose'), val('gv-expr'));
+      parts.push(val('gv-acc'), val('gv-trait'), val('gv-pose'), val('gv-expr'));
+    } else if (mode === 'a') {
+      parts.push(val('gv-coat'), val('gv-action'), val('gv-amood'));
     }
     parts.push('in ' + val('gv-bg'), val('gv-light'), val('gv-camera'), val('gv-mood'), val('gv-style'), val('gv-quality'));
     return parts.filter(function (s) {
@@ -2666,14 +2810,17 @@
   }
 
   function setGirlPersonVis() {
-    var el = $('gv-subject');
-    var isPerson = !el || !el.value || el.value.split('|')[1] !== '0';
+    var mode = girlMode();
     var pane = $('pv-pane-girl');
     if (!pane || !pane.querySelectorAll) return;
-    var nodes = pane.querySelectorAll('.gv-person');
-    for (var i = 0; i < nodes.length; i++) {
-      nodes[i].style.display = isPerson ? '' : 'none';
+    function setVis(cls, show) {
+      var nodes = pane.querySelectorAll(cls);
+      for (var i = 0; i < nodes.length; i++) {
+        nodes[i].style.display = show ? '' : 'none';
+      }
     }
+    setVis('.gv-person', mode === 'p');
+    setVis('.gv-animal', mode === 'a');
   }
 
   function girlSubjectChanged() {
