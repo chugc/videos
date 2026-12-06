@@ -317,15 +317,27 @@
   <!-- ================= 6. REAL AI VIDEO ================= -->
   <div class="pv-pane pv-hidden" id="pv-pane-real">
     <div class="pv-note" style="margin-top:0;">
-      🎥 এখানে সত্যিকারের AI ভিডিও মডেল চলে — <b>LTX-Video</b> (টেক্সট/ছবি → ভিডিও) আর
-      <b>Wan 2.2</b> (ছবি → ভিডিও)। ফ্রি, তবে Hugging Face-এর দৈনিক GPU সীমা আছে।
-      না চললে <b>new tab</b> লিংকে খুলুন।
+      🎥 এখানে সত্যিকারের AI ভিডিও মডেল চলে (Hugging Face ZeroGPU) — <b>LTX-Video 0.9.8 13B Distilled</b>
+      (টেক্সট/ছবি → ভিডিও, ০.৩–৮.৫ সে.) আর <b>Wan 2.2 I2V 14B</b> (ছবি → ভিডিও, ০.৫–৫ সে.)।
+      ফ্রি, তবে Hugging Face-এর দৈনিক GPU সীমা (লগইন ছাড়া ~২ মিনিট, ফ্রি অ্যাকাউন্টে ~৫ মিনিট)।
+      ভিডিও নিঃশব্দ — প্লেয়ারের ডাউনলোড বোতাম থেকে ফাইলটা সেভ করে নিন।
     </div>
-    <div class="pv-row" style="margin:12px 0;">
-      <div><a class="pv-btn pv-ghost" href="https://huggingface.co/spaces/Lightricks/LTX-Video" target="_blank" rel="noopener">↗ LTX-Video — new tab</a></div>
-      <div><a class="pv-btn pv-ghost" href="https://huggingface.co/spaces/Wan-AI/Wan2.2" target="_blank" rel="noopener">↗ Wan 2.2 — new tab</a></div>
+    <div class="pv-chips" style="margin:12px 0;">
+      <button class="pv-chip pv-on" id="pv-real-ltx-btn">🎬 LTX-Video — text/image → video</button>
+      <button class="pv-chip" id="pv-real-wan-btn">🖼️ Wan 2.2 — image → video</button>
+      <button class="pv-chip" id="pv-real-both-btn">🗂️ দুটোই</button>
     </div>
-    <iframe class="pv-frame" id="pv-ltx" src="https://huggingface.co/spaces/Lightricks/LTX-Video" allow="camera; microphone; fullscreen" loading="lazy"></iframe>
+    <div class="pv-row" style="margin:8px 0;">
+      <div><a class="pv-btn pv-ghost" href="https://lightricks-ltx-video-distilled.hf.space" target="_blank" rel="noopener">↗ LTX — new tab</a></div>
+      <div><a class="pv-btn pv-ghost" href="https://zerogpu-aoti-wan2-2-fp8da-aoti-faster.hf.space" target="_blank" rel="noopener">↗ Wan 2.2 — new tab</a></div>
+      <div><a class="pv-btn pv-ghost" href="https://perchance.org/ltx-video" target="_blank" rel="noopener">↗ perchance.org/ltx-video</a></div>
+    </div>
+    <iframe class="pv-frame" id="pv-real-ltx" src="https://lightricks-ltx-video-distilled.hf.space" allow="camera; microphone; fullscreen; clipboard-write; autoplay" loading="lazy" title="LTX-Video"></iframe>
+    <iframe class="pv-frame pv-hidden" id="pv-real-wan" src="https://zerogpu-aoti-wan2-2-fp8da-aoti-faster.hf.space" allow="camera; microphone; fullscreen; clipboard-write; autoplay" loading="lazy" title="Wan 2.2"></iframe>
+    <div class="pv-note">
+      ⚠️ যদি নিচের প্যানেল খালি দেখায় — উপরের <b>new tab</b> বোতামে সরাসরি খুলুন (একই মডেল, একই ফল)।
+      "try again in 24 hours" দেখালে GPU কোটা শেষ — পরের দিন চেষ্টা করুন, অথবা Hugging Face-এ ফ্রি সাইন-আপ করলে বেশি পাবেন।
+    </div>
   </div>
 
   <!-- ================= 7. ABSTRACT ================= -->
@@ -1843,6 +1855,19 @@
     });
   }
 
+  function toggleReal(which) {
+    var ltx = $('pv-real-ltx'), wan = $('pv-real-wan');
+    var lb = $('pv-real-ltx-btn'), wb = $('pv-real-wan-btn'), bb = $('pv-real-both-btn');
+    if (!ltx || !wan) return;
+    ltx.classList.add('pv-hidden'); wan.classList.add('pv-hidden');
+    lb.className = 'pv-chip'; wb.className = 'pv-chip'; bb.className = 'pv-chip';
+    if (which === 'ltx' || which === 'both') ltx.classList.remove('pv-hidden');
+    if (which === 'wan' || which === 'both') wan.classList.remove('pv-hidden');
+    if (which === 'ltx') lb.className = 'pv-chip pv-on';
+    else if (which === 'wan') wb.className = 'pv-chip pv-on';
+    else bb.className = 'pv-chip pv-on';
+  }
+
   function boot() {
     // tabs
     var tabs = $('pv-tabs').querySelectorAll('.pv-tab');
@@ -1885,6 +1910,9 @@
 
     $('pv-go').onclick = generateTimeline;
     $('pv-go2').onclick = generateAbstract;
+    $('pv-real-ltx-btn').onclick = function () { toggleReal('ltx'); };
+    $('pv-real-wan-btn').onclick = function () { toggleReal('wan'); };
+    $('pv-real-both-btn').onclick = function () { toggleReal('both'); };
     $('pv-img-go').onclick = generateAIImage;
     $('pv-txt-go').onclick = generateAIText;
     $('pv-tts-go').onclick = speakText;
@@ -1935,7 +1963,8 @@
     encodeWav: encodeWav, themeFromPrompt: themeFromPrompt,
     applySize: applySize, drawCover: drawCover, sceneMotion: sceneMotion,
     buildScenes: buildScenes, recordToBlob: recordToBlob,
-    addVideoCard: addVideoCard, addImageCell: addImageCell, clampInt: clampInt
+    addVideoCard: addVideoCard, addImageCell: addImageCell, clampInt: clampInt,
+    toggleReal: toggleReal
   };
 
   if (document.readyState === 'loading') {
