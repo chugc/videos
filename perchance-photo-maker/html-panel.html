@@ -1,0 +1,863 @@
+<!doctype html>
+<!-- ================================================================
+     📸 Photo Maker — HTML PANEL (perchance.org)
+     এটা একটা আলাদা জেনারেটর: মানুষ, অলৌকিক প্রাণী, পশু-পাখির ছবি।
+     code panel-এর সাথে এই panel-টুকু perchance-এ পেস্ট করুন।
+     ================================================================ -->
+<style>
+
+.pv-wrap {
+  font-family: 'Hind Siliguri', 'Noto Sans Bengali', 'Segoe UI', ui-sans-serif, system-ui, Roboto, sans-serif;
+  max-width: 900px; margin: 12px auto; color: #ede9fb;
+  background:
+    radial-gradient(1100px 500px at 12% -8%, rgba(139,92,246,.28), transparent 60%),
+    radial-gradient(900px 480px at 108% 12%, rgba(34,211,238,.18), transparent 55%),
+    linear-gradient(160deg, #0d0b22 0%, #141033 46%, #0c0a1e 100%);
+  border: 1px solid rgba(255,255,255,.09); border-radius: 26px; padding: 18px;
+  box-shadow: 0 30px 80px rgba(10,6,32,.55);
+}
+.pv-wrap * { box-sizing: border-box; }
+.pv-head { text-align: center; padding: 16px 8px 10px; }
+.pv-head h2 {
+  margin: 0 0 8px; font-size: 30px; letter-spacing: -0.5px; font-weight: 800;
+  background: linear-gradient(92deg, #a78bfa, #22d3ee 55%, #f472b6);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.pv-head .pv-badge {
+  display: inline-block; margin: 2px 4px; padding: 5px 13px; border-radius: 999px;
+  font-size: 12px; font-weight: 700; color: #c4b5fd;
+  background: rgba(139,92,246,.16); border: 1px solid rgba(167,139,250,.35);
+}
+.pv-head p { margin: 8px 0 0; color: #b9b2d9; font-size: 14.5px; }
+.pv-card {
+  background: rgba(255,255,255,.055); border: 1px solid rgba(255,255,255,.10);
+  border-radius: 18px; padding: 20px; margin: 14px 0; backdrop-filter: blur(10px);
+}
+.pv-lbl { display: block; font-weight: 700; font-size: 12.5px; letter-spacing: .7px; text-transform: uppercase; color: #a79ed6; margin: 16px 0 8px; }
+.pv-lbl:first-child { margin-top: 0; }
+.pv-dim { color: #8d84b8; font-weight: 400; text-transform: none; letter-spacing: 0; }
+.pv-wrap textarea, .pv-wrap input, .pv-wrap select {
+  width: 100%; border: 1.5px solid rgba(255,255,255,.13); border-radius: 12px; padding: 11px 13px;
+  font-size: 15px; font-family: inherit; background: rgba(9,7,24,.55); color: #ede9fb; resize: vertical;
+}
+.pv-wrap textarea::placeholder, .pv-wrap input::placeholder { color: #7d75a6; }
+.pv-wrap textarea:focus, .pv-wrap input:focus, .pv-wrap select:focus {
+  outline: none; border-color: #8b5cf6; box-shadow: 0 0 0 3px rgba(139,92,246,.22);
+}
+.pv-wrap input[type="range"] {
+  padding: 0; border: none; background: transparent; accent-color: #8b5cf6; height: 26px;
+}
+.pv-wrap input[type="file"] { padding: 8px; font-size: 13.5px; color: #b9b2d9; }
+.pv-wrap select option { background: #141033; color: #ede9fb; }
+.pv-tabs { margin: 18px 0 0; display: flex; flex-direction: column; gap: 10px; }
+.pv-tabgroup {
+  display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+  background: rgba(255,255,255,.045); border: 1px solid rgba(255,255,255,.08);
+  border-radius: 15px; padding: 9px;
+}
+.pv-tablabel {
+  font-size: 11.5px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;
+  color: #8d84b8; padding: 4px 10px 4px 6px; white-space: nowrap;
+}
+.pv-tab {
+  border: 1.5px solid rgba(255,255,255,.12); background: rgba(255,255,255,.05); border-radius: 11px;
+  padding: 9px 14px; font-size: 13.5px; cursor: pointer; font-family: inherit; font-weight: 700; color: #c9c2e8;
+  transition: all .15s;
+}
+.pv-tab:hover { transform: translateY(-2px); border-color: #8b5cf6; color: #fff; }
+.pv-tab.pv-on {
+  background: linear-gradient(135deg, #7c3aed, #a855f7); border-color: transparent; color: #fff;
+  box-shadow: 0 8px 22px rgba(124,58,237,.4);
+}
+.pv-pane {
+  border: 1px solid rgba(255,255,255,.10); border-radius: 18px; padding: 20px;
+  background: rgba(255,255,255,.05); margin-top: 12px; backdrop-filter: blur(10px);
+}
+.pv-pane.pv-hidden { display: none; }
+.pv-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.pv-chip {
+  border: 1.5px solid rgba(255,255,255,.13); background: rgba(255,255,255,.05); border-radius: 999px;
+  padding: 7px 13px; font-size: 13.5px; cursor: pointer; font-family: inherit; color: #c9c2e8; transition: all .15s;
+}
+.pv-chip:hover { border-color: #8b5cf6; transform: translateY(-1px); color: #fff; }
+.pv-chip.pv-on {
+  background: linear-gradient(135deg, #7c3aed, #a855f7); border-color: transparent; color: #fff; font-weight: 700;
+}
+.pv-row { display: flex; gap: 18px; flex-wrap: wrap; }
+.pv-row > div { flex: 1; min-width: 150px; }
+.pv-seedrow { display: flex; gap: 7px; }
+.pv-btn {
+  border: none; border-radius: 13px; padding: 13px 22px; font-size: 16px; font-weight: 700;
+  cursor: pointer; font-family: inherit; display: inline-block; text-align: center; text-decoration: none;
+  color: #fff; transition: transform .12s, box-shadow .12s;
+}
+.pv-primary {
+  background: linear-gradient(135deg, #7c3aed, #ec4899); width: 100%; margin-top: 18px;
+  box-shadow: 0 10px 26px rgba(124,58,237,.38);
+}
+.pv-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(124,58,237,.5); }
+.pv-primary:disabled { opacity: .55; cursor: wait; transform: none; }
+.pv-ghost {
+  background: rgba(255,255,255,.07); border: 1.5px solid rgba(255,255,255,.14); padding: 9px 13px; font-size: 14.5px;
+}
+.pv-ghost:hover { border-color: #8b5cf6; transform: translateY(-1px); }
+.pv-check { display: flex; align-items: center; gap: 8px; margin-top: 14px; font-size: 14.5px; cursor: pointer; }
+.pv-check input { width: 17px; height: 17px; accent-color: #8b5cf6; }
+.pv-status { margin-top: 11px; font-size: 13px; color: #9a91c9; font-family: ui-monospace, Menlo, monospace; min-height: 18px; }
+.pv-error {
+  background: rgba(244,63,94,.14); color: #fda4af; border: 1px solid rgba(244,63,94,.35);
+  border-radius: 11px; padding: 10px 13px; font-size: 13.5px; margin-top: 10px;
+}
+.pv-canvas-box {
+  border-radius: 14px; overflow: hidden; background: #000;
+  border: 1px solid rgba(139,92,246,.35); box-shadow: 0 14px 40px rgba(88,28,180,.28);
+}
+.pv-canvas-box canvas { width: 100%; height: auto; display: block; }
+.pv-foot { text-align: center; color: #8d84b8; font-size: 12.5px; padding: 6px 10px 12px; }
+.pv-dlrow { display: flex; gap: 12px; align-items: center; justify-content: space-between; margin-top: 12px; flex-wrap: wrap; }
+.pv-dl { background: linear-gradient(135deg, #0ea5e9, #22d3ee); color: #06222c; }
+.pv-dl:hover { transform: translateY(-2px); }
+.pv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; margin-top: 12px; }
+.pv-cell {
+  background: rgba(8,6,22,.6); border: 1px solid rgba(255,255,255,.10); border-radius: 14px;
+  padding: 10px; display: flex; flex-direction: column; gap: 8px;
+}
+.pv-cell img, .pv-cell video { width: 100%; border-radius: 9px; display: block; background: #000; }
+.pv-cell .pv-btn { text-align: center; text-decoration: none; }
+.pv-vnote { font-size: 12px; color: #9a91c9; line-height: 1.6; }
+.pv-thumbrow { display: flex; gap: 12px; align-items: center; margin-top: 8px; }
+.pv-thumb { max-width: 150px; max-height: 90px; border-radius: 8px; border: 1.5px solid rgba(255,255,255,.14); }
+.pv-note {
+  background: rgba(139,92,246,.13); border: 1px solid rgba(167,139,250,.30); border-radius: 12px;
+  padding: 11px 14px; font-size: 13px; color: #c4b5fd; margin-top: 12px; line-height: 1.75;
+}
+.pv-frame {
+  width: 100%; height: 560px; border: 1px solid rgba(139,92,246,.3); border-radius: 14px;
+  background: #0b0b12; margin-top: 10px;
+}
+.pv-out-img { max-width: 100%; border-radius: 12px; border: 1px solid rgba(255,255,255,.12); margin-top: 12px; }
+.pv-out-box {
+  width: 100%; min-height: 180px; border: 1px solid rgba(255,255,255,.11); border-radius: 13px;
+  padding: 14px; margin-top: 12px; background: rgba(9,7,24,.5); font-size: 15px; white-space: pre-wrap;
+}
+.pv-embed-out { min-height: 120px; }
+.pv-pal-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+.pv-swatch {
+  flex: 1; min-width: 110px; border-radius: 12px; padding: 12px 10px; text-align: center; cursor: pointer;
+  font-family: ui-monospace, Menlo, monospace; font-size: 13px; font-weight: 700;
+  border: 1px solid rgba(255,255,255,.18); transition: transform .12s;
+}
+.pv-swatch:hover { transform: translateY(-3px); }
+.pv-fx-canvas-box { border-radius: 14px; overflow: hidden; background: #000; margin-top: 12px; border: 1px solid rgba(255,255,255,.12); }
+.pv-fx-canvas-box canvas { width: 100%; height: auto; display: block; }
+.pv-slider-row { display: flex; align-items: center; gap: 10px; margin: 8px 0; }
+.pv-slider-row .pv-sl-name { flex: 0 0 130px; font-size: 13px; color: #b9b2d9; }
+.pv-slider-row input[type="range"] { flex: 1; }
+.pv-slider-row .pv-sl-val { flex: 0 0 44px; text-align: right; font-size: 12px; color: #8d84b8; font-family: ui-monospace, monospace; }
+@media (max-width: 640px) {
+  .pv-head h2 { font-size: 23px; }
+  .pv-row > div { min-width: 120px; }
+  .pv-frame { height: 420px; }
+}
+</style>
+<div class="pv-wrap">
+  <div style="text-align:center;padding:22px 10px 2px;">
+    <div style="font-size:34px;line-height:1;">📸</div>
+    <h1 style="margin:8px 0 4px;font-size:24px;">Photo Maker</h1>
+    <div style="opacity:.75;font-size:13px;">মানুষ, অলৌকিক প্রাণী (পরী, জিন, ভূত...) ও সব পশু-পাখির (গরু, বাঘ, সিংহ...) ছবি — অটো প্রম্পট, AI অ্যাসিস্ট্যান্ট, একসাথে ১৫০টা পর্যন্ত</div>
+  </div>
+  <!-- ================= 2c. PHOTO MAKER ================= -->
+  <div class="pv-pane" id="pv-pane-girl">
+    <label class="pv-lbl">📸 Photo Maker <span class="pv-dim">— মানুষ, অলৌকিক প্রাণী আর সব পশু-পাখির ছবি; প্রম্পট অটো তৈরি হবে; একসাথে ১৫০টা পর্যন্ত</span></label>
+    <div class="pv-note" style="margin-top:0;">⚡ একসাথে অনেকগুলো ছবি নিলে সময় লাগবে (প্রতি ছবি ১০-৪০ সেকেন্ড)। আগে ২-৪টা দিয়ে দেখুন, তারপর বড় ব্যাচ দিন। চাইলে ⏹ দিয়ে যেকোনো সময় বন্ধ করা যাবে।</div>
+    <div class="pv-row">
+      <div>
+        <label class="pv-lbl">subject <span class="pv-dim">(সবার জন্য!)</span></label>
+        <select id="gv-subject">
+          <optgroup label="👩🧑 মানুষ">
+            <option value="portrait of a beautiful girl|p">👩 Girl (মেয়ে)</option>
+            <option value="portrait of a handsome young man|p">🧔 Boy (ছেলে)</option>
+            <option value="a beautiful woman|p">👩 Woman</option>
+            <option value="a charming man|p">🧑 Man</option>
+            <option value="a beautiful couple|p">👫 Couple</option>
+            <option value="a fantasy warrior princess|p">⚔️ Warrior Princess</option>
+          </optgroup>
+          <optgroup label="🧚 অলৌকিক প্রাণী">
+            <option value="a glowing fairy|p">🧚 Fairy (পরী)</option>
+            <option value="a mystical djinn|p">🧞 Djinn (জিন)</option>
+            <option value="a powerful witch|p">🧙 Witch (ডাইনি)</option>
+            <option value="a spooky ghost|p">👻 Ghost (ভূত)</option>
+            <option value="a fierce demon|p">😈 Demon (রাক্ষস)</option>
+            <option value="a giant ogre|p">🗿 Giant (দৈত্য)</option>
+            <option value="a radiant angel|p">👼 Angel (ফেরেশতা)</option>
+            <option value="a beautiful mermaid|p">🧜 Mermaid (জলপরী)</option>
+            <option value="a mysterious vampire|p">🧛 Vampire</option>
+          </optgroup>
+          <optgroup label="🐾 পশু-পাখি">
+            <option value="a majestic cow|a">🐄 Cow (গরু)</option>
+            <option value="a goat|a">🐐 Goat (ছাগল)</option>
+            <option value="a tiger|a">🐅 Tiger (বাঘ)</option>
+            <option value="a lion|a">🦁 Lion (সিংহ)</option>
+            <option value="a cat|a">🐈 Cat</option>
+            <option value="a dog|a">🐕 Dog</option>
+            <option value="a horse|a">🐎 Horse</option>
+            <option value="an elephant|a">🐘 Elephant</option>
+            <option value="a wolf|a">🐺 Wolf</option>
+            <option value="a fox|a">🦊 Fox</option>
+            <option value="a deer|a">🦌 Deer</option>
+            <option value="a bear|a">🐻 Bear</option>
+            <option value="an eagle|a">🦅 Eagle</option>
+            <option value="an owl|a">🦉 Owl</option>
+            <option value="a rabbit|a">🐇 Rabbit</option>
+            <option value="a monkey|a">🐒 Monkey</option>
+            <option value="a snake|a">🐍 Snake</option>
+            <option value="a butterfly|a">🦋 Butterfly</option>
+            <option value="a fish|a">🐟 Fish</option>
+            <option value="a dragon|a">🐉 Dragon</option>
+            <option value="a dinosaur|a">🦖 Dinosaur</option>
+          </optgroup>
+          <optgroup label="🏞️ দৃশ্য">
+            <option value="a breathtaking landscape|s">🏞️ Landscape</option>
+            <option value="a city skyline at night|s">🏙️ City</option>
+            <option value="abstract art|s">🎨 Abstract</option>
+            <option value="a professional product photo|s">📦 Product</option>
+            <option value="an anime scene|s">🎭 Anime Scene</option>
+          </optgroup>
+        </select>
+      </div>
+      <div>
+        <label class="pv-lbl">style</label>
+        <select id="gv-style">
+          <option value="photorealistic, sharp focus, DSLR photo">📷 Photoreal</option>
+          <option value="anime style, detailed illustration">🎨 Anime</option>
+          <option value="3d render, octane, detailed">🧊 3D Render</option>
+          <option value="digital painting, artstation">🖌️ Digital Art</option>
+          <option value="watercolor painting, soft colors">💧 Watercolor</option>
+          <option value="oil painting, classical art">🖼️ Oil Painting</option>
+          <option value="fantasy art, magical, detailed">🐉 Fantasy</option>
+          <option value="cyberpunk style, neon, futuristic">🌃 Cyberpunk</option>
+          <option value="k-pop idol photo, professional photoshoot">🎤 K-pop</option>
+          <option value="pixel art, retro game style">👾 Pixel Art</option>
+          <option value="comic book style, bold lines">💥 Comic</option>
+          <option value="cinematic film still, dramatic">🎬 Cinematic</option>
+          <option value="minimalist clean design">⬜ Minimal</option>
+          <option value="retro vintage style, 80s">📼 Retro</option>
+        </select>
+      </div>
+      <div>
+        <label class="pv-lbl">camera</label>
+        <select id="gv-camera">
+          <option value="eye level shot">Eye Level</option>
+          <option value="low angle shot">Low Angle</option>
+          <option value="high angle shot">High Angle</option>
+          <option value="close-up portrait shot">Close-up</option>
+          <option value="wide shot">Wide Shot</option>
+          <option value="macro shot">Macro</option>
+          <option value="shot from behind">From Behind</option>
+          <option value="three-quarter view">Three-quarter</option>
+        </select>
+      </div>
+      <div>
+        <label class="pv-lbl">color mood</label>
+        <select id="gv-mood">
+          <option value="natural colors">Natural</option>
+          <option value="warm tones">Warm</option>
+          <option value="cool tones">Cool</option>
+          <option value="pastel colors">Pastel</option>
+          <option value="vibrant colors">Vibrant</option>
+          <option value="monochrome">Monochrome</option>
+          <option value="neon colors">Neon</option>
+          <option value="muted earth tones">Earth</option>
+        </select>
+      </div>
+    </div>
+    <div class="pv-row">
+      <div class="gv-person">
+        <label class="pv-lbl">face</label>
+        <select id="gv-face">
+          <option value="elegant face">Elegant</option>
+          <option value="cute round face">Cute</option>
+          <option value="sharp defined face">Sharp</option>
+          <option value="soft gentle face">Soft</option>
+          <option value="anime-style big expressive eyes face">Anime Face</option>
+        </select>
+      </div>
+      <div class="gv-person">
+        <label class="pv-lbl">skin</label>
+        <select id="gv-skin">
+          <option value="glowing fair skin">✨ Glowing Fair</option>
+          <option value="light skin">Light</option>
+          <option value="warm tan skin">Tan</option>
+          <option value="deep rich skin">Deep</option>
+          <option value="porcelain skin">Porcelain</option>
+          <option value="blue mystical skin">🔵 Blue Mystical</option>
+          <option value="green mystical skin">🟢 Green Mystical</option>
+          <option value="ashen grey skin">🩶 Ashen</option>
+        </select>
+      </div>
+      <div class="gv-person">
+        <label class="pv-lbl">eyes</label>
+        <select id="gv-eyes">
+          <option value="beautiful brown">Brown</option>
+          <option value="striking blue">Blue</option>
+          <option value="emerald green">Green</option>
+          <option value="warm hazel">Hazel</option>
+          <option value="mysterious gray">Gray</option>
+          <option value="violet">Violet</option>
+          <option value="glowing red">Glowing Red</option>
+          <option value="glowing golden">Glowing Golden</option>
+          <option value="solid white glowing">White Glow</option>
+          <option value="heterochromia, one blue and one brown">Heterochromia</option>
+        </select>
+      </div>
+      <div class="gv-person">
+        <label class="pv-lbl">hair style</label>
+        <select id="gv-hair-style">
+          <option value="long straight">Long Straight</option>
+          <option value="long wavy">Long Wavy</option>
+          <option value="twin tails">Twin Tails</option>
+          <option value="high ponytail">Ponytail</option>
+          <option value="short bob">Short Bob</option>
+          <option value="long braided">Braids</option>
+          <option value="voluminous curly">Curly</option>
+          <option value="afro">Afro</option>
+          <option value="hime cut">Hime Cut</option>
+          <option value="wild flowing">Wild Flowing</option>
+          <option value="bald">Bald</option>
+        </select>
+      </div>
+    </div>
+    <div class="pv-row">
+      <div class="gv-person">
+        <label class="pv-lbl">hair color</label>
+        <select id="gv-hair-color">
+          <option value="black">Black</option>
+          <option value="brown">Brown</option>
+          <option value="blonde">Blonde</option>
+          <option value="red">Red</option>
+          <option value="pink">Pink</option>
+          <option value="blue">Blue</option>
+          <option value="purple">Purple</option>
+          <option value="silver">Silver</option>
+          <option value="white">White</option>
+          <option value="fiery orange">Fiery</option>
+          <option value="ombre">Ombre</option>
+        </select>
+      </div>
+      <div class="gv-person">
+        <label class="pv-lbl">outfit</label>
+        <select id="gv-outfit">
+          <option value="an elegant dress">Elegant Dress</option>
+          <option value="a casual streetwear outfit">Streetwear</option>
+          <option value="a cozy hoodie">Hoodie</option>
+          <option value="a traditional kimono">Kimono</option>
+          <option value="a traditional saree">Saree</option>
+          <option value="a fantasy gown">Fantasy Gown</option>
+          <option value="a leather jacket">Leather Jacket</option>
+          <option value="a soft sweater">Sweater</option>
+          <option value="a smart blazer">Blazer</option>
+          <option value="a sporty outfit">Sporty</option>
+          <option value="a winter coat">Winter Coat</option>
+          <option value="a summer dress">Summer Dress</option>
+          <option value="shining golden armor">Golden Armor</option>
+          <option value="dark battle armor">Battle Armor</option>
+          <option value="a mystical wizard robe">Wizard Robe</option>
+          <option value="a flowing white toga">White Toga</option>
+          <option value="royal king robes">Royal Robes</option>
+          <option value="tribal warrior clothing">Tribal Wear</option>
+        </select>
+      </div>
+      <div class="gv-person">
+        <label class="pv-lbl">accessories</label>
+        <select id="gv-acc">
+          <option value="">None</option>
+          <option value="wearing stylish glasses">Glasses</option>
+          <option value="with elegant earrings">Earrings</option>
+          <option value="with a delicate necklace">Necklace</option>
+          <option value="wearing a cute hat">Hat</option>
+          <option value="wearing headphones">Headphones</option>
+          <option value="with a flower crown">Flower Crown</option>
+          <option value="wearing a silk scarf">Scarf</option>
+          <option value="wearing a shining tiara">Tiara</option>
+          <option value="holding a magic staff">Magic Staff</option>
+          <option value="holding a sword">Sword</option>
+          <option value="holding a lantern">Lantern</option>
+        </select>
+      </div>
+      <div class="gv-person">
+        <label class="pv-lbl">✨ trait <span class="pv-dim">(অলৌকিক গুণ)</span></label>
+        <select id="gv-trait">
+          <option value="">None</option>
+          <option value="with a glowing magical aura">Magical Aura</option>
+          <option value="surrounded by fire and embers">Fire</option>
+          <option value="surrounded by ice crystals">Ice</option>
+          <option value="floating with smoke beneath">Smoke/Float</option>
+          <option value="with large feathered wings">Feather Wings</option>
+          <option value="with dragon wings">Dragon Wings</option>
+          <option value="with delicate fairy wings">Fairy Wings</option>
+          <option value="with horns and a tail">Horns &amp; Tail</option>
+          <option value="with a holy halo">Halo</option>
+          <option value="with a ghostly translucent body">Ghostly Body</option>
+          <option value="with tribal markings">Tribal Marks</option>
+          <option value="wearing a shining crown">Crown</option>
+        </select>
+      </div>
+    </div>
+    <div class="pv-row">
+      <div class="gv-person">
+        <label class="pv-lbl">pose</label>
+        <select id="gv-pose">
+          <option value="standing confidently">Standing</option>
+          <option value="sitting gracefully">Sitting</option>
+          <option value="walking">Walking</option>
+          <option value="looking back over her shoulder">Looking Back</option>
+          <option value="waving hello">Waving</option>
+          <option value="flipping her hair">Hair Flip</option>
+          <option value="leaning on a wall">Leaning</option>
+          <option value="casting a magical spell">Casting Spell</option>
+          <option value="flying in the sky">Flying</option>
+          <option value="floating in the air">Floating</option>
+        </select>
+      </div>
+      <div class="gv-person">
+        <label class="pv-lbl">expression</label>
+        <select id="gv-expr">
+          <option value="with a warm smile">Warm Smile</option>
+          <option value="with a cute smile">Cute Smile</option>
+          <option value="with a confident look">Confident</option>
+          <option value="with a serious look">Serious</option>
+          <option value="with a dreamy look">Dreamy</option>
+          <option value="laughing">Laughing</option>
+          <option value="with a shy look">Shy</option>
+          <option value="with a menacing glare">Menacing</option>
+          <option value="with a serene peaceful look">Serene</option>
+          <option value="with a mysterious look">Mysterious</option>
+        </select>
+      </div>
+      <div class="gv-animal">
+        <label class="pv-lbl">coat / color</label>
+        <select id="gv-coat">
+          <option value="with golden fur">Golden</option>
+          <option value="with black fur">Black</option>
+          <option value="with white fur">White</option>
+          <option value="with brown fur">Brown</option>
+          <option value="with a striped coat">Striped</option>
+          <option value="with a spotted coat">Spotted</option>
+          <option value="with grey fur">Grey</option>
+          <option value="with reddish fur">Reddish</option>
+          <option value="with colorful feathers">Colorful Feathers</option>
+          <option value="with shiny scales">Shiny Scales</option>
+        </select>
+      </div>
+      <div class="gv-animal">
+        <label class="pv-lbl">action</label>
+        <select id="gv-action">
+          <option value="walking">Walking</option>
+          <option value="running">Running</option>
+          <option value="sitting">Sitting</option>
+          <option value="roaring majestically">Roaring</option>
+          <option value="sleeping peacefully">Sleeping</option>
+          <option value="hunting in the wild">Hunting</option>
+          <option value="jumping">Jumping</option>
+          <option value="flying with spread wings">Flying</option>
+          <option value="close-up portrait">Close-up</option>
+          <option value="with its family">With Family</option>
+        </select>
+      </div>
+    </div>
+    <div class="pv-row">
+      <div class="gv-animal">
+        <label class="pv-lbl">mood</label>
+        <select id="gv-amood">
+          <option value="with a fierce look">Fierce</option>
+          <option value="with a cute look">Cute</option>
+          <option value="with a calm look">Calm</option>
+          <option value="with a curious look">Curious</option>
+          <option value="looking majestic">Majestic</option>
+          <option value="looking playful">Playful</option>
+        </select>
+      </div>
+      <div>
+        <label class="pv-lbl">background</label>
+        <select id="gv-bg">
+          <option value="a studio backdrop">Studio</option>
+          <option value="a city at night">City Night</option>
+          <option value="cherry blossom trees">Cherry Blossom</option>
+          <option value="a beach at sunset">Beach Sunset</option>
+          <option value="a magical forest">Forest</option>
+          <option value="a cozy cafe">Cafe</option>
+          <option value="a cyberpunk street">Cyberpunk Street</option>
+          <option value="a fantasy castle">Fantasy Castle</option>
+          <option value="a starry night sky">Starry Sky</option>
+          <option value="a rainy street">Rainy Street</option>
+          <option value="mountain peaks">Mountains</option>
+          <option value="underwater scene">Underwater</option>
+          <option value="outer space">Space</option>
+          <option value="an autumn park">Autumn Park</option>
+          <option value="a farm field">Farm</option>
+          <option value="savanna grassland">Savanna</option>
+          <option value="dense green jungle">Jungle</option>
+          <option value="snowy mountains">Snow</option>
+          <option value="desert dunes">Desert</option>
+          <option value="a river bank">River</option>
+          <option value="a dark haunted house">Haunted House</option>
+          <option value="an enchanted garden">Enchanted Garden</option>
+          <option value="a soft gradient background">Gradient</option>
+        </select>
+      </div>
+      <div>
+        <label class="pv-lbl">lighting</label>
+        <select id="gv-light">
+          <option value="golden hour lighting">Golden Hour</option>
+          <option value="soft studio lighting">Soft Studio</option>
+          <option value="neon lighting">Neon</option>
+          <option value="cinematic lighting">Cinematic</option>
+          <option value="rim light">Rim Light</option>
+          <option value="dreamy glowing light">Dreamy Glow</option>
+          <option value="bright daylight">Daylight</option>
+          <option value="dramatic chiaroscuro lighting">Dramatic</option>
+          <option value="moonlight">Moonlight</option>
+        </select>
+      </div>
+      <div>
+        <label class="pv-lbl">quality</label>
+        <select id="gv-quality">
+          <option value="">Standard</option>
+          <option value="high quality, sharp focus" selected>✨ High</option>
+          <option value="masterpiece, ultra detailed, 8k, professional photography">💎 Ultra</option>
+        </select>
+      </div>
+    </div>
+    <div class="pv-row">
+      <div>
+        <label class="pv-lbl">aspect</label>
+        <select id="gv-aspect">
+          <option value="2:3" selected>2:3 portrait</option>
+          <option value="1:1">1:1 square</option>
+          <option value="3:2">3:2 landscape</option>
+        </select>
+      </div>
+      <div>
+        <label class="pv-lbl">seed</label>
+        <div class="pv-seedrow">
+          <input type="number" id="gv-seed" placeholder="random">
+          <button class="pv-btn pv-ghost" id="gv-dice">🎲</button>
+        </div>
+      </div>
+      <div>
+        <label class="pv-lbl">ছবি কতটা? <span class="pv-dim">(1–150)</span></label>
+        <input type="number" id="gv-count" min="1" max="150" step="1" value="1">
+      </div>
+    </div>
+    <label class="pv-lbl">negative prompt</label>
+    <input type="text" id="gv-neg" value="ugly, deformed, blurry, low quality, bad anatomy, extra fingers, watermark, text, nsfw">
+
+    <label class="pv-lbl">✨ AI প্রম্পট অ্যাসিস্ট্যান্ট <span class="pv-dim">— কী চান বলুন, AI ভালো প্রম্পট বানিয়ে দেবে</span></label>
+    <div class="pv-row">
+      <div><input type="text" id="gv-ai-say" placeholder="যেমন: বৃষ্টির রাতে নিয়ন সিটিতে একটা জিন, সিনেম্যাটিক"></div>
+      <div style="flex:0;"><button class="pv-btn pv-ghost" id="gv-ai-make">✨ প্রম্পট বানান</button></div>
+      <div style="flex:0;"><button class="pv-btn pv-ghost" id="gv-ai-improve">🪄 উন্নত করুন</button></div>
+    </div>
+    <div class="pv-status" id="gv-ai-status"></div>
+
+    <label class="pv-lbl">প্রম্পট প্রিভিউ <span class="pv-dim">(অটো তৈরি হয় — নিজেও বদলাতে পারেন; generate এটাই ব্যবহার করবে)</span></label>
+    <textarea id="gv-prompt" rows="3"></textarea>
+    <div class="pv-row" style="margin-top:12px;">
+      <div style="flex:0;"><button class="pv-btn pv-ghost" id="gv-random">🎲 সব র‍্যান্ডম</button></div>
+      <div style="flex:0;"><button class="pv-btn pv-ghost" id="gv-stop">⏹ বন্ধ করুন</button></div>
+    </div>
+    <button class="pv-btn pv-primary" id="gv-go">⚡ ছবি বানান</button>
+    <div class="pv-status" id="gv-status"></div>
+    <div class="pv-error pv-hidden" id="gv-error"></div>
+    <div class="pv-grid" id="gv-out"></div>
+  </div>
+
+</div>
+<script>
+(function () {
+  'use strict';
+  /* ================= utils ================= */
+  function $(id) { return document.getElementById(id); }
+  function makeOff(w, h) {
+    var c = document.createElement('canvas');
+    c.width = w; c.height = h;
+    return c;
+  }
+  function status(id, msg) { $(id).textContent = msg; }
+  function showError(id, msg) {
+    var el = $(id);
+    el.textContent = msg;
+    el.classList.remove('pv-hidden');
+  }
+  function clearError(id) {
+    $(id).classList.add('pv-hidden');
+    $(id).textContent = '';
+  }
+  function clampInt(el, lo, hi, dflt) {
+    var v = parseInt(el.value, 10);
+    if (isNaN(v)) v = dflt;
+    return Math.max(lo, Math.min(hi, v));
+  }
+  function normalizeToCanvas(res) {
+    return new Promise(function (resolve, reject) {
+      function fromImg(img) {
+        var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+        if (!w || !h) return reject(new Error('AI ছবি খালি'));
+        var c = makeOff(w, h);
+        c.getContext('2d').drawImage(img, 0, 0);
+        resolve(c);
+      }
+      try {
+        if (!res) return reject(new Error('ফলাফল খালি'));
+        if (res.getContext && res.width) return resolve(res);
+        if (res.canvas && res.canvas.getContext) return resolve(res.canvas);
+        if (res.tagName === 'IMG') return fromImg(res);
+        if (res.image && res.image.getContext && res.image.width) return resolve(res.image);
+        if (res.image && res.image.tagName === 'IMG') return fromImg(res.image);
+        var url = null;
+        if (typeof res === 'string') {
+          var m = res.match(/data:image\/[^\s"')]+/);
+          url = m ? m[0] : (/^(data|https?):/.test(res.trim()) ? res.trim() : null);
+        } else {
+          url = res.dataURL || res.dataUrl || res.url || res.src || null;
+          if (!url && typeof res.toString === 'function') {
+            var st = res.toString();
+            if (st !== '[object Object]') {
+              var m2 = st.match(/data:image\/[^\s"')]+/);
+              if (m2) url = m2[0];
+            }
+          }
+        }
+        if (!url) {
+          var keys = res && typeof res === 'object' ? Object.keys(res).join(',') : typeof res;
+          return reject(new Error('ফলাফল বুঝতে পারলাম না (' + keys + ')'));
+        }
+        var img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = function () { fromImg(img); };
+        img.onerror = function () { reject(new Error('ছবি লোড করা গেল না')); };
+        img.src = url;
+      } catch (e) {
+        reject(e);
+      }
+    });
+  }
+  function addImageCell(grid, c, k, name) {
+    if (!grid) return;
+    var url = c.toDataURL('image/png');
+    var cell = document.createElement('div');
+    cell.className = 'pv-cell';
+    var img = document.createElement('img');
+    img.src = url;
+    img.alt = '';
+    cell.appendChild(img);
+    var dl = document.createElement('a');
+    dl.className = 'pv-btn pv-dl';
+    dl.href = url;
+    dl.download = name || ('photo-' + (k + 1) + '.png');
+    dl.textContent = name ? '⬇ download' : ('⬇ ছবি ' + (k + 1));
+    cell.appendChild(dl);
+    grid.appendChild(cell);
+  }
+  /* ================= photo maker ================= */
+  var GIRL_SELECTS = ['gv-subject', 'gv-style', 'gv-camera', 'gv-mood', 'gv-face', 'gv-skin', 'gv-eyes', 'gv-hair-style', 'gv-hair-color', 'gv-outfit', 'gv-acc', 'gv-trait', 'gv-pose', 'gv-expr', 'gv-coat', 'gv-action', 'gv-amood', 'gv-bg', 'gv-light', 'gv-aspect', 'gv-quality'];
+  var girlStop = false;
+
+  function girlMode() {
+    var el = $('gv-subject');
+    var m = (el && el.value) ? el.value.split('|')[1] : 'p';
+    if (m === 'a' || m === 's') return m;
+    return 'p';
+  }
+
+  function buildGirlPrompt() {
+    function val(id) {
+      var el = $(id);
+      return el && el.value ? el.value : '';
+    }
+    var el = $('gv-subject');
+    var subjRaw = (el && el.value) ? el.value : 'portrait of a beautiful girl|p';
+    var bits = subjRaw.split('|');
+    var subject = bits[0] || 'portrait of a beautiful girl';
+    var mode = girlMode();
+    var parts = [subject];
+    if (mode === 'p') {
+      parts.push(val('gv-face'), val('gv-skin'));
+      var eyes = val('gv-eyes');
+      if (eyes) parts.push(eyes + ' eyes');
+      var hair = (val('gv-hair-style') + ' ' + val('gv-hair-color') + ' hair').trim();
+      if (hair && hair !== 'hair') parts.push(hair);
+      var outfit = val('gv-outfit');
+      if (outfit) parts.push('wearing ' + outfit);
+      parts.push(val('gv-acc'), val('gv-trait'), val('gv-pose'), val('gv-expr'));
+    } else if (mode === 'a') {
+      parts.push(val('gv-coat'), val('gv-action'), val('gv-amood'));
+    }
+    parts.push('in ' + val('gv-bg'), val('gv-light'), val('gv-camera'), val('gv-mood'), val('gv-style'), val('gv-quality'));
+    return parts.filter(function (s) {
+      s = (s || '').trim();
+      return s && s !== 'wearing' && s !== 'in';
+    }).join(', ');
+  }
+
+  function girlPreview() {
+    var el = $('gv-prompt');
+    if (el) el.value = buildGirlPrompt();
+  }
+
+  function setGirlPersonVis() {
+    var mode = girlMode();
+    var pane = $('pv-pane-girl');
+    if (!pane || !pane.querySelectorAll) return;
+    function setVis(cls, show) {
+      var nodes = pane.querySelectorAll(cls);
+      for (var i = 0; i < nodes.length; i++) {
+        nodes[i].style.display = show ? '' : 'none';
+      }
+    }
+    setVis('.gv-person', mode === 'p');
+    setVis('.gv-animal', mode === 'a');
+  }
+
+  function girlSubjectChanged() {
+    setGirlPersonVis();
+    girlPreview();
+  }
+
+  function randomizeGirl() {
+    for (var i = 0; i < GIRL_SELECTS.length; i++) {
+      var el = $(GIRL_SELECTS[i]);
+      if (!el || !el.options || !el.options.length) continue;
+      var idx = Math.floor(Math.random() * el.options.length);
+      el.value = el.options[idx].value;
+    }
+    girlSubjectChanged();
+    status('gv-status', '🎲 সব অপশন র‍্যান্ডম করা হয়েছে — চাইলে এখনই generate করুন!');
+  }
+
+  function stopGirl() {
+    girlStop = true;
+    status('gv-status', '⏹ চলমান ব্যাচ বন্ধ হচ্ছে...');
+  }
+
+  function generateGirl() {
+    clearError('gv-error');
+    var prompt = ($('gv-prompt').value || '').trim() || buildGirlPrompt();
+    if (!prompt) { showError('gv-error', 'একটা প্রম্পট দিন।'); return Promise.resolve(); }
+    if (typeof image !== 'function') {
+      showError('gv-error', 'code panel-এ "image = {import:text-to-image-plugin}" নেই।');
+      return Promise.resolve();
+    }
+    var seedEl = $('gv-seed').value;
+    var seed = seedEl === '' ? Math.floor(Math.random() * 100000) : (parseInt(seedEl, 10) || 1);
+    $('gv-seed').value = seed;
+    var neg = ($('gv-neg').value || '').trim();
+    var count = clampInt($('gv-count'), 1, 150, 1);
+    $('gv-count').value = count;
+    var asp = $('gv-aspect').value;
+    var res = asp === '1:1' ? '512x512' : (asp === '3:2' ? '768x512' : '512x768');
+    $('gv-go').disabled = true;
+    girlStop = false;
+    var grid = $('gv-out');
+    if (grid) grid.innerHTML = '';
+    var ok = 0;
+    var chain = Promise.resolve();
+    for (var k = 0; k < count; k++) {
+      (function (k) {
+        chain = chain.then(function () {
+          if (girlStop) return;
+          status('gv-status', 'ছবি ' + (k + 1) + '/' + count + ' তৈরি হচ্ছে... (সফল: ' + ok + ')');
+          var opts = { prompt: prompt, seed: seed + k, resolution: res };
+          if (neg) opts.negativePrompt = neg;
+          function attempt() { return Promise.resolve(image(opts)).then(normalizeToCanvas); }
+          return attempt().catch(attempt).then(function (c) {
+            ok++;
+            addImageCell(grid, c, k);
+          }).catch(function (e) {
+            var cell = document.createElement('div');
+            cell.className = 'pv-cell';
+            cell.textContent = 'ছবি ' + (k + 1) + ' ব্যর্থ: ' + (e && e.message ? e.message : e);
+            if (grid) grid.appendChild(cell);
+          });
+        });
+      })(k);
+    }
+    return chain.then(function () {
+      $('gv-go').disabled = false;
+      status('gv-status', girlStop
+        ? ('⏹ বন্ধ করা হয়েছে — ' + ok + 'টা ছবি তৈরি হয়েছে')
+        : ('তৈরি ✓ ' + ok + '/' + count + 'টা ছবি সফল'));
+    });
+  }
+
+  /* ---------- AI prompt assistant ---------- */
+  function aiMakePrompt() {
+    var say = ($('gv-ai-say').value || '').trim();
+    if (!say) { status('gv-ai-status', 'আগে লিখুন কী চান।'); return Promise.resolve(); }
+    if (typeof ai !== 'function') {
+      status('gv-ai-status', 'code panel-এ "ai = {import:ai-text-plugin}" নেই।');
+      return Promise.resolve();
+    }
+    status('gv-ai-status', 'AI প্রম্পট লিখছে... (৫-২০ সেকেন্ড)');
+    return Promise.resolve(ai({ instruction: 'You are an expert Stable Diffusion prompt engineer. Write ONE detailed image generation prompt in English (under 70 words) for this idea. Include subject, style, lighting, colors and quality tags. Return ONLY the prompt text, no quotes, no explanation: ' + say })).then(function (res) {
+      var t = (res && typeof res.text === 'string') ? res.text : String((res && res.completion) || res || '');
+      t = (t || '').trim();
+      if (!t || t === '[object Object]') throw new Error('ফলাফল পাওয়া যায়নি');
+      $('gv-prompt').value = t;
+      status('gv-ai-status', 'প্রম্পট তৈরি ✓ — নিচে দেখুন, চাইলে এডিট করে generate করুন');
+      return t;
+    }).catch(function (e) {
+      status('gv-ai-status', 'সমস্যা: ' + (e && e.message ? e.message : e));
+    });
+  }
+
+  function aiImprovePrompt() {
+    var cur = ($('gv-prompt').value || '').trim();
+    if (!cur) { status('gv-ai-status', 'আগে একটা প্রম্পট থাকুক।'); return Promise.resolve(); }
+    if (typeof ai !== 'function') {
+      status('gv-ai-status', 'code panel-এ "ai = {import:ai-text-plugin}" নেই।');
+      return Promise.resolve();
+    }
+    status('gv-ai-status', 'AI প্রম্পট উন্নত করছে... (৫-২০ সেকেন্ড)');
+    return Promise.resolve(ai({ instruction: 'Improve and enrich this image generation prompt. Add vivid detail, lighting, composition and quality tags. Keep it under 90 words. Return ONLY the improved prompt, no quotes, no explanation: ' + cur })).then(function (res) {
+      var t = (res && typeof res.text === 'string') ? res.text : String((res && res.completion) || res || '');
+      t = (t || '').trim();
+      if (!t || t === '[object Object]') throw new Error('ফলাফল পাওয়া যায়নি');
+      $('gv-prompt').value = t;
+      status('gv-ai-status', 'প্রম্পট উন্নত হয়েছে ✓');
+      return t;
+    }).catch(function (e) {
+      status('gv-ai-status', 'সমস্যা: ' + (e && e.message ? e.message : e));
+    });
+  }
+
+
+  /* ================= boot ================= */
+  function boot() {
+    for (var gi = 0; gi < GIRL_SELECTS.length; gi++) {
+      var gel = $(GIRL_SELECTS[gi]);
+      if (gel) gel.onchange = girlSubjectChanged;
+    }
+    $('gv-random').onclick = randomizeGirl;
+    $('gv-go').onclick = generateGirl;
+    $('gv-stop').onclick = stopGirl;
+    $('gv-ai-make').onclick = aiMakePrompt;
+    $('gv-ai-improve').onclick = aiImprovePrompt;
+    $('gv-dice').onclick = function () { $('gv-seed').value = Math.floor(Math.random() * 100000); };
+    girlSubjectChanged();
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+
+  /* ================= test hook ================= */
+  window.PV3 = {
+    buildGirlPrompt: buildGirlPrompt, girlPreview: girlPreview, randomizeGirl: randomizeGirl,
+    generateGirl: generateGirl, GIRL_SELECTS: GIRL_SELECTS,
+    aiMakePrompt: aiMakePrompt, aiImprovePrompt: aiImprovePrompt,
+    stopGirl: stopGirl, setGirlPersonVis: setGirlPersonVis, girlSubjectChanged: girlSubjectChanged
+  };
+})();
+</script>
